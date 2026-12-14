@@ -211,6 +211,47 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .plate .lock svg{width:14px;height:14px}
 .plate .n+.lock{right:52px}
 .lockbtn.on{color:var(--gold);border-color:#5a4a33}
+.sky{position:relative;height:calc(100svh - 236px - env(safe-area-inset-bottom,0px));min-height:420px;margin-top:14px;background:radial-gradient(ellipse at 50% 35%,#1d2233,#0d0f15 72%);border-top:1px solid var(--line);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.sky svg{display:block;touch-action:none}
+.star{cursor:pointer}
+.star.sel circle:nth-child(2){animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.6}}
+.lb-star{fill:#ece2cf;font-family:Cinzel,serif;font-weight:600;paint-order:stroke;stroke:#0d0f15;stroke-width:4px;pointer-events:none}
+.lb-sel{fill:#f2b6c5}
+.lb-const{fill:#cf9f62;font-family:'Crimson Pro',serif;font-style:italic;paint-order:stroke;stroke:#0d0f15;stroke-width:5px;cursor:pointer}
+.lb-super{fill:#c87b8e;font-family:Cinzel,serif;font-weight:600;letter-spacing:.08em;paint-order:stroke;stroke:#0d0f15;stroke-width:6px;cursor:pointer}
+.lb-wander{fill:#6f6c78;font-family:'Crimson Pro',serif;font-style:italic;paint-order:stroke;stroke:#0d0f15;stroke-width:4px;pointer-events:none}
+.sky-tools{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.sky-tools .ibtn{width:42px;height:42px}
+.sky-hint{position:absolute;left:16px;right:70px;top:14px;margin:0;padding:10px 14px;border-radius:14px;background:rgba(38,40,52,.92);border:1px solid #3b2c36;font-style:italic;font-size:16px;line-height:1.35}
+.sky-panel{position:absolute;left:10px;right:10px;bottom:10px;background:#1f212b;border:1px solid #3b2c36;border-radius:22px;padding:16px;box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+.sky-panel.in{animation:sheetup .4s cubic-bezier(.2,1,.3,1)}
+.sp-x{position:absolute;right:10px;top:10px;width:36px;height:36px}
+.sp-top{display:flex;gap:14px;align-items:center;padding-right:40px}
+.sp-img{width:72px;height:72px;border-radius:16px;object-fit:cover;border:1px solid var(--line);flex:none;background:var(--card)}
+.sp-top h2{font-size:21px}
+.sp-links{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:16px;font-style:italic;color:var(--ink2)}
+.sp-links b{font-style:normal;color:var(--ink);font-weight:600}
+.lk-types{display:flex;flex-wrap:wrap;gap:8px}
+.lk-types .chip{height:38px;font-size:16px}
+.row.lkrow.on{border-color:var(--rose);background:#2a2128}
+.ln-card{margin-top:14px}
+.ln-tree,.ln-tree ul{list-style:none;margin:0;padding:0}
+.ln-tree{margin-top:14px}
+.ln-tree ul{margin-left:22px;padding-left:16px;border-left:1px solid #5a4a33}
+.ln-tree li{position:relative;padding:5px 0}
+.ln-tree ul>li::before{content:"";position:absolute;left:-16px;top:30px;width:14px;border-top:1px solid #5a4a33}
+.ln-node{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:8px 12px;transition:transform .15s}
+.ln-node:active{transform:scale(.97)}
+.ln-node img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:1px solid #5a4a33;background:var(--card)}
+.ln-node b{display:block;font:600 15px Cinzel,serif}
+.ln-node small{display:block;font-style:italic;color:var(--ink2);font-size:14px;line-height:1.3}
+.fam{margin:30px 0 4px;padding-top:18px;border-top:1px solid var(--line)}
+.fam-l{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:6px}
+.fam-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-style:italic;color:var(--ink2);font-size:18px}
+.fam-l .link{font:600 15px 'Crimson Pro',serif;letter-spacing:0;text-transform:none;font-style:normal;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}
+.fam-x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink3);display:grid;place-items:center}
+.fam-x svg{width:14px;height:14px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 18px}
 .sugg button{border:1px solid #2f4a44;background:#1a2826;color:#8fcab8;border-radius:999px;padding:6px 14px;font-size:16px;animation:rise .3s both}
@@ -288,6 +329,7 @@ textarea.sorcier::placeholder{color:var(--ink3)}
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></symbol>
     <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="15" r="2.5"/><circle cx="19" cy="15" r="2.5"/><path d="M8.5 21c.6-2.6 1.9-4 3.5-4s2.9 1.4 3.5 4M1.5 21c.4-1.6 1.6-2.6 3.5-2.6M22.5 21c-.4-1.6-1.6-2.6-3.5-2.6"/></symbol>
+    <symbol id="i-const" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.6" fill="currentColor"/><circle cx="18" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="6" cy="19" r="1.6" fill="currentColor"/><circle cx="19" cy="17" r="1.6" fill="currentColor"/><path d="M5 6l7 6 6-7M12 12l-6 7M12 12l7 5"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
   </defs>
 </svg>
@@ -299,9 +341,8 @@ textarea.sorcier::placeholder{color:var(--ink3)}
         <div><h1 class="inv">Inventarium</h1><p class="lead" style="margin-top:6px">Ici, un pigeon a autant de dignité qu’une comète.</p></div>
         <button class="addbtn" type="button" id="topadd" aria-label="Nouvelle entrée"><svg class="ico"><use href="#i-plus"/></svg></button>
       </header>
-      <div class="search" id="searchbox"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chercher une page…" autocomplete="off" aria-label="Chercher une page"></div>
-      <div id="moon"></div>
-      <div id="portrait"></div>
+      <div id="moon" style="margin-top:22px"></div>
+      <div class="search" id="searchbox" style="margin-top:0"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chercher une page…" autocomplete="off" aria-label="Chercher une page"></div>
       <div class="chips" id="chips" aria-label="Catégories"></div>
       <div id="catedit" class="catedit"></div>
       <div id="home-body"></div>
@@ -312,15 +353,15 @@ textarea.sorcier::placeholder{color:var(--ink3)}
   <section class="view" id="v-scribe" hidden><div class="wrap" id="scribe-body"></div></section>
   <section class="view" id="v-ext" hidden></section>
   <section class="view" id="v-cercle" hidden></section>
-  <section class="view" id="v-parchemins" hidden></section>
+  <section class="view" id="v-arbre" hidden></section>
   <section class="view" id="v-friend" hidden></section>
 </main>
 
 <nav class="bar" aria-label="Navigation">
-  <button class="tab on" id="t-home" type="button"><svg class="ico"><use href="#i-book"/></svg>Inventarium</button>
-  <button class="tab" id="t-cercle" type="button"><svg class="ico"><use href="#i-circle"/></svg>Cercle</button>
+  <button class="tab on" id="t-home" type="button"><svg class="ico"><use href="#i-book"/></svg>Codex</button>
+  <button class="tab" id="t-arbre" type="button"><svg class="ico"><use href="#i-const"/></svg>Arbre</button>
   <button class="tab" id="t-cap" type="button" aria-label="Consigner une chose"><span class="ring"><svg class="ico"><use href="#i-quill"/></svg></span>Consigner</button>
-  <button class="tab" id="t-parch" type="button"><svg class="ico"><use href="#i-scroll"/></svg>Parchemins</button>
+  <button class="tab" id="t-cercle" type="button"><svg class="ico"><use href="#i-circle"/></svg>Cercle</button>
   <button class="tab" id="t-scribe" type="button"><svg class="ico"><use href="#i-scribe"/></svg>Scribe</button>
 </nav>
 
@@ -437,17 +478,17 @@ const specNo=f=>String(fiches.slice().sort((a,b)=>a.created-b.created).indexOf(f
 
 /* ---------- Navigation ---------- */
 let cur={v:'home'};
-function show(state,push=true){cur=state;document.body.classList.toggle('capturing',state.v==='capture');$('nav.bar').classList.remove('hide');['home','fiche','capture','scribe','ext','friend','cercle','parchemins'].forEach(v=>{const el=$('#v-'+v);el.hidden=v!==state.v;if(v===state.v){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});
- $('#t-home').classList.toggle('on',state.v==='home'||state.v==='fiche');$('#t-scribe').classList.toggle('on',state.v==='scribe');$('#t-cercle').classList.toggle('on',state.v==='cercle'||state.v==='friend'||(state.v==='ext'&&!(ext&&ext.share)));$('#t-parch').classList.toggle('on',state.v==='parchemins'||(state.v==='ext'&&!!(ext&&ext.share)));$('#t-cap').classList.toggle('on',state.v==='capture');
+function show(state,push=true){cur=state;document.body.classList.toggle('capturing',state.v==='capture');$('nav.bar').classList.remove('hide');['home','fiche','capture','scribe','ext','friend','cercle','arbre'].forEach(v=>{const el=$('#v-'+v);el.hidden=v!==state.v;if(v===state.v){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});
+ $('#t-home').classList.toggle('on',state.v==='home'||state.v==='fiche');$('#t-scribe').classList.toggle('on',state.v==='scribe');$('#t-cercle').classList.toggle('on',state.v==='cercle'||state.v==='friend'||state.v==='ext');$('#t-arbre').classList.toggle('on',state.v==='arbre');$('#t-cap').classList.toggle('on',state.v==='capture');
  if(push){try{history.pushState(state,'')}catch(e){}}
- if(state.v==='home')renderHome();if(state.v==='fiche')renderFiche(state.id);if(state.v==='scribe')renderScribe();if(state.v==='ext')renderExt();if(state.v==='friend')renderFriend(state.id);if(state.v==='cercle')renderCercle();if(state.v==='parchemins')renderParchemins();
+ if(state.v==='home')renderHome();if(state.v==='fiche')renderFiche(state.id);if(state.v==='scribe')renderScribe();if(state.v==='ext')renderExt();if(state.v==='friend')renderFriend(state.id);if(state.v==='cercle')renderCercle();if(state.v==='arbre')renderArbre();
  window.scrollTo(0,0)}
 addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(s.v==='capture'&&!cap)return show({v:'home'},false);if(s.v==='ext'&&!ext)return show({v:'cercle'},false);show(s,false)});
 let lastY=0;addEventListener('scroll',()=>{const y=scrollY,nb=$('nav.bar');if(Math.abs(y-lastY)<8)return;nb.classList.toggle('hide',y>lastY&&y>120&&innerHeight+y<document.body.scrollHeight-40);lastY=y},{passive:true});
 $('#t-home').onclick=()=>show({v:'home'});
 $('#t-scribe').onclick=()=>show({v:'scribe'});
 $('#t-cercle').onclick=()=>show({v:'cercle'});
-$('#t-parch').onclick=()=>show({v:'parchemins'});
+$('#t-arbre').onclick=()=>show({v:'arbre'});
 $('#t-cap').onclick=()=>newEntry(null);
 $('#topadd').onclick=()=>newEntry(null);
 
@@ -492,9 +533,6 @@ function renderHome(){
  const bestTitle=best&&best.n?rank(best.L.l)+' '+best.c.de:'Scribe sans titre';
  const ranksSum=CATS.reduce((a,c)=>a+levelOf(m[c.k]).l-1,0);
  const R=repOf(tot);
- $('#portrait').innerHTML=`<div class="card portrait"><svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="40"/></g><path d="M100 50 150 140H50z" fill="var(--rose)" opacity=".35"/></svg><p class="eyebrow">Portrait du scribe</p><div class="ph"><button class="pa" type="button" id="pav" aria-label="Changer le portrait" style="padding:0;border:0;background:none;border-radius:50%">${avatarHTML('',medal('var(--rose)','?'))}</button><h2>${esc(scribe.nom||'Scribe sans nom')}</h2></div><p class="lead">${esc(bestTitle)}. ${esc(R.t)}.</p>${scribe.nom?'':`<button class="link" type="button" id="pres" style="position:relative">Se présenter aux archives</button>`}<div class="stats"><div><small>Pages</small><b>${fiches.length}</b></div><div><small>Images</small><b>${tot}</b></div><div><small>Rangs</small><b>${ranksSum}</b></div></div></div>`;
- if($('#pres'))$('#pres').onclick=editScribe;
- $('#pav').onclick=pickAvatar;
  $('#chips').innerHTML=`<button type="button" class="chip all ${filter?'':'on'}" data-c="">Tout</button>`+CATS.map(c=>`<button type="button" class="chip ${filter===c.k?'on':''}" data-c="${esc(c.k)}">${esc(c.k)}${m[c.k]?` <i>${m[c.k]}</i>`:''}</button>`).join('')+`<button type="button" class="chip new" id="chipnew">+ Catégorie</button>`;
  $('#chips').querySelectorAll('.chip[data-c]').forEach(b=>b.onclick=()=>{filter=b.dataset.c;renderHome();const on=$('#chips .chip.on');on&&on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
  $('#chipnew').onclick=()=>newCategory(c=>{filter=c.k;renderHome()});
@@ -524,7 +562,7 @@ function renderFiche(id){
  <div id="vnote"></div>
  <div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><textarea class="sorcier" id="sorc" rows="3" placeholder="Que dit le sorcier de cette chose ? Une tasse à cœurs, par exemple, invoque la magie de l’amour et des boissons chaudes.">${esc(f.sorcier||'')}</textarea><div class="saved" id="svd"></div></div>
  <p class="eyebrow">La définition savante</p><div id="wiki">${wikiHTML(f)}</div>
- <div style="height:26px"></div><button class="btn outline wide" type="button" id="addv">${ico('i-star')}Ajouter une variante</button>
+ ${familyHTML(f)}<div style="height:26px"></div><button class="btn outline wide" type="button" id="addv">${ico('i-star')}Ajouter une variante</button>
  <div class="acts"><button class="btn ghost small" type="button" id="sendf">${ico('i-send')}Envoyer</button><button class="btn ghost small lockbtn ${f.private?'on':''}" type="button" id="lockf">${ico(f.private?'i-lock':'i-unlock')}${f.private?'Secrète':'Visible'}</button><button class="btn ghost small" type="button" id="editf">Modifier la page</button><button class="btn ghost small" type="button" id="editv">Modifier l’image</button></div>
  <p class="quote">« ${esc(QUOTES[hash(f.id)%QUOTES.length])} »<small>Proverbe du scribe</small></p></div>`;
  hydrate(b);
@@ -544,6 +582,7 @@ function renderFiche(id){
  bindWiki(f);
  $('#addv').onclick=()=>newEntry(f.id);
  $('#editf').onclick=()=>editFiche(f);
+ bindFamily(f);
  $('#sendf').onclick=()=>sendSheet(f);
  $('#lockf').onclick=async e=>{const b=e.currentTarget;f.private=!f.private;f.updated=Date.now();await Store.put(f);b.classList.toggle('on',f.private);b.innerHTML=ico(f.private?'i-lock':'i-unlock')+(f.private?'Secrète':'Visible');b.classList.remove('wiggle');void b.offsetWidth;b.classList.add('wiggle');burst(...center(b),8,f.private?'var(--gold)':'var(--rose)');toast(f.private?'Page scellée. Vos amis ne la verront pas.':'Page visible par votre cercle.')};
  $('#editv').onclick=()=>editVariant(f,f.variants[idx])}
@@ -694,15 +733,15 @@ function renderScribe(){
  const best=CATS.map(c=>({c,L:levelOf(m[c.k]),n:m[c.k]})).sort((a,x)=>x.L.l-a.L.l||x.n-a.n)[0];
  const hasDemo=fiches.some(f=>f.demo);const R=repOf(tot);
  b.innerHTML=`<header class="scribe-hero"><p class="eyebrow">Scribe</p><button class="avbtn" type="button" id="sav" aria-label="Changer le portrait">${avatarHTML('',medal(best.n?best.c.c:'var(--rose)',roman(best.L.l)))}<span class="pen">${ico('i-cam')}</span></button><h1>${esc(scribe.nom||'Scribe sans nom')}.</h1><p class="lead">${best.n?esc(rank(best.L.l)+' '+best.c.de):'Sans titre pour l’instant'}. ${plural(fiches.length,'page','pages')}, ${plural(tot,'image','images')}.</p></header>
- ${circleHTML()}<div class="card" style="margin-bottom:22px"><p class="eyebrow">Réputation</p><h2 style="font-size:24px">${esc(R.t)}</h2><div class="meter"><i data-w="${R.next?Math.round(R.have/R.need*100):100}"></i></div><small class="note">${R.next?`${R.have} sur ${R.need} images avant « ${esc(R.next)} »`:'Plus haut, il n’y a que la lune.'}</small></div>
+ <div class="card" style="margin-bottom:22px"><p class="eyebrow">Réputation</p><h2 style="font-size:24px">${esc(R.t)}</h2><div class="meter"><i data-w="${R.next?Math.round(R.have/R.need*100):100}"></i></div><small class="note">${R.next?`${R.have} sur ${R.need} images avant « ${esc(R.next)} »`:'Plus haut, il n’y a que la lune.'}</small></div>
  <div class="card" style="margin-bottom:22px"><p class="eyebrow">Le carnet du scribe</p>${SCRIBE_FIELDS.some(([k])=>scribe[k])?`<div class="carnet">${SCRIBE_FIELDS.filter(([k])=>k!=='nom'&&k!=='devise').map(([k,l])=>`<div><small>${esc(l)}</small><b>${esc(scribe[k]||'—')}</b></div>`).join('')}</div>${scribe.devise?`<p class="devise">« ${esc(scribe.devise)} »</p>`:''}`:'<p class="note" style="margin-top:0">Les archives ne savent rien de vous. Ni votre âge, ni votre encre préférée. C’est inquiétant.</p>'}<button class="btn outline wide" type="button" id="carnet">${ico('i-quill')}${SCRIBE_FIELDS.some(([k])=>scribe[k])?'Modifier le carnet':'Remplir le carnet'}</button></div>
  <p class="eyebrow dim">Vos rangs</p><div class="ranks">${CATS.map(c=>{const L=levelOf(m[c.k]);return `<div class="card rk">${medal(c.c,roman(L.l))}<div><h3>${esc(rank(L.l)+' '+c.de)}</h3><div class="meter"><i data-w="${Math.round(L.r/L.n*100)}"></i></div><small>${L.r} sur ${L.n} images vers ${esc(rank(L.l+1))}</small></div></div>`}).join('')}</div>
  <div class="card" style="margin-top:22px"><p class="eyebrow">L’Inventarium</p><p class="note" style="margin-top:0">${Cloud.user?'Il vit sur ce téléphone et dans les archives célestes.':'Il vit sur ce téléphone. Exportez-le de temps en temps, les grimoires sont fragiles.'}</p>
- <div class="acts"><button class="btn ghost small" type="button" id="exp">Exporter</button><button class="btn ghost small" type="button" id="imp">Importer</button>${hasDemo?'<button class="btn danger small" type="button" id="undemo">Retirer les exemples</button>':''}</div><div id="dl"></div></div>`;
+ <div class="acts"><button class="btn ghost small" type="button" id="exp">Exporter</button><button class="btn ghost small" type="button" id="imp">Importer</button>${hasDemo?'<button class="btn danger small" type="button" id="undemo">Retirer les exemples</button>':''}</div><div id="dl"></div></div><div style="height:22px"></div>${circleHTML()}`;
  requestAnimationFrame(()=>setTimeout(()=>b.querySelectorAll('.meter i').forEach(i=>i.style.width=i.dataset.w+'%'),60));
  $('#carnet').onclick=editScribe;$('#sav').onclick=pickAvatar;bindCircle(b);
  $('#exp').onclick=exportAll;$('#imp').onclick=()=>{$('#f-imp').value='';$('#f-imp').click()};
- if($('#undemo'))$('#undemo').onclick=async()=>{for(const f of fiches.filter(x=>x.demo)){for(const v of f.variants)await Store.delPhoto(v.photo);await Store.del(f.id)}fiches=fiches.filter(x=>!x.demo);renderScribe();toast('Exemples retirés. Place aux vraies choses.')}}
+ if($('#undemo'))$('#undemo').onclick=async()=>{for(const f of fiches.filter(x=>x.demo)){for(const v of f.variants)await Store.delPhoto(v.photo);await Store.del(f.id)}fiches=fiches.filter(x=>!x.demo);for(const c of consts.filter(c=>c.demo&&!fiches.some(f=>f.constId===c.id)))await dropConst(c);renderScribe();toast('Exemples retirés. Place aux vraies choses.')}}
 const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
 async function exportAll(){const photos={};for(const f of fiches)for(const v of f.variants){const p=await Store.getPhoto(v.photo);if(p)photos[v.photo]=await b64(p.blob)}
  const blob=new Blob([JSON.stringify({app:'grimoire',v:2,date:Date.now(),cats:custom,scribe,fiches,photos})],{type:'application/json'});const u=URL.createObjectURL(blob);
@@ -733,6 +772,10 @@ async function seedDemo(e){if(e&&e.currentTarget)burst(...center(e.currentTarget
  for(const[name,cat,sub,shape,color,vars,sorc]of D){const f={id:uid(),name,cat,sub,wiki:null,wikiTitle:'',sorcier:sorc,created:t,updated:t,demo:true,variants:[]};t+=1000;
   for(const[vn,d,p,n]of vars){const id=uid();await Store.putPhoto(id,await demoPhoto(vn||name,color,shape));f.variants.push({id,name:vn,photo:id,date:d,place:p,note:n,created:t})}
   fiches.push(f);await Store.put(f)}
+ const by=n=>fiches.find(x=>x.demo&&x.name===n);const L=[['Chien','Héron cendré','mefie',''],['Croissant','Tasse','amour',''],['Cèpe de Bordeaux','Coquelicot','cousin',''],['Arc-en-ciel','Coquelicot','rival',''],['Coquelicot','Cèpe de Bordeaux','descend',''],['Croissant','Arc-en-ciel','custom','a la forme de']];
+ for(const[a,b2,t,lb]of L){const A=by(a),B=by(b2);if(!A||!B)continue;A.links=(A.links||[]).concat({to:B.id,type:t,label:lb});await joinConst(A,B);await Store.put(A);await Store.put(B)}
+ const tiroir={id:uid(),name:'L’Armoire Cosmique',parent:null,created:Date.now(),demo:true};consts.push(tiroir);await saveConst(tiroir);
+ for(const c of consts.filter(c=>c.demo&&c!==tiroir)){c.parent=tiroir.id;c.demo=true;await saveConst(c)}
  renderHome()}
 
 /* ---------- Portrait du scribe ---------- */
@@ -766,12 +809,13 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   else if(Object.values(remoteScribe).some(Boolean)){scribe={...remoteScribe};await Store.putMeta({id:'scribe',data:scribe})}
   if(!avatarURL&&this.profile.avatar_v){const{data:bl}=await this.sb.storage.from('photos').download(this.user.id+'/avatar.jpg');if(bl){await Store.putMeta({id:'avatar',blob:bl});await loadAvatar()}}
   else if(avatarURL&&!this.profile.avatar_v){const a=await Store.getMeta('avatar');a&&this.pushAvatar(a.blob)}
-  await this.pull();this.flushAll();await this.loadFriends();await this.loadInbox();
+  await this.pull();this.flushAll();consts.filter(c=>!c.demo).forEach(c=>this.pushConst(c));await this.loadFriends();await this.loadInbox();
   const inv=lsGet('pendingInvite');if(inv){lsSet('pendingInvite',null);await this.acceptInvite(inv)}
   const unread=this.inbox.filter(s=>!s.opened).length;if(unread)toast(unread>1?unread+' parchemins vous attendent.':'Un parchemin vous attend.');
-  updateBadge();if(['home','scribe','cercle','parchemins'].includes(cur.v))show(cur,false)}catch(e){console.warn(e)}},
+  updateBadge();if(['home','scribe','cercle','arbre'].includes(cur.v))show(cur,false)}catch(e){console.warn(e)}},
  async pull(){const{data,error}=await this.sb.from('fiches').select('*').eq('owner',this.user.id);if(error||!data)return;
-  for(const row of data){const rt=Date.parse(row.updated_at);const loc=fiches.find(f=>f.id===row.id);
+  for(const row of data){if(String(row.id).startsWith('const:')){const cid=row.id.slice(6);const had=constOf(cid);if(row.deleted){if(had){consts=consts.filter(x=>x!==had);try{db?await tx('meta','readwrite',s=>s.delete(row.id)):mem.meta.delete(row.id)}catch(e){}}}else{if(had)Object.assign(had,row.data);else consts.push(row.data);await Store.putMeta({id:row.id,data:row.data})}continue}
+   const rt=Date.parse(row.updated_at);const loc=fiches.find(f=>f.id===row.id);
    if(row.deleted){if(loc&&(loc.updated||0)<=rt){fiches=fiches.filter(f=>f!==loc);await rawDel(loc.id)}continue}
    if(!loc||rt>(loc.updated||0)){const f={...row.data,private:row.private,updated:rt,synced:rt};f.variants=f.variants||[];if(loc)Object.assign(loc,f);else fiches.push(f);await rawPut(loc||f);if(!CATS.some(c=>c.k===f.cat)){custom.push({k:f.cat,de:deOf(f.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats();saveCats()}}}},
  queueFiche(f){if(!this.user||f.demo)return;this.queue.add(f.id);clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),1200)},
@@ -783,6 +827,7 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   const{error}=await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:stripFiche(f),private:!!f.private,deleted:false,updated_at:new Date(f.updated||Date.now()).toISOString()});if(error)throw error;
   f.synced=f.updated;await rawPut(f)},
  async delFiche(f){if(!this.user||f.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:{},private:true,deleted:true,updated_at:new Date().toISOString()});const paths=f.variants.map(v=>this.user.id+'/'+v.photo+'.jpg');if(paths.length)await this.sb.storage.from('photos').remove(paths)}catch(e){}},
+ async pushConst(c){if(!this.user||c.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:'const:'+c.id,data:c,private:true,deleted:!!c.gone,updated_at:new Date().toISOString()})}catch(e){}},
  async pushProfile(){if(!this.user)return;try{await this.sb.from('profiles').update({scribe,updated_at:new Date().toISOString()}).eq('id',this.user.id)}catch(e){}},
  async pushAvatar(blob){if(!this.user)return;try{const v=Date.now();const{error}=await this.sb.storage.from('photos').upload(this.user.id+'/avatar.jpg',blob,{upsert:true,contentType:'image/jpeg'});if(!error)await this.sb.from('profiles').update({avatar_v:v}).eq('id',this.user.id)}catch(e){}},
  async ownPhoto(id){if(!this.user)return null;try{const{data}=await this.sb.storage.from('photos').download(this.user.id+'/'+id+'.jpg');if(data){await rawPutPhoto(id,data);this.up.add(id);return data}}catch(e){}return null},
@@ -803,7 +848,8 @@ const rawPutPhoto=(id,blob)=>db?tx('photos','readwrite',s=>s.put({id,blob})):Pro
  Store.put=async f=>{await _put(f);Cloud.queueFiche(f)};
  Store.del=async id=>{const f=fiches.find(x=>x.id===id);await _del(id);if(f)Cloud.delFiche(f)};
  Store.putMeta=async o=>{await _meta(o);if(o.id==='scribe')Cloud.pushProfile()}}
-function updateBadge(){const n=Cloud.inbox.filter(s=>!s.opened).length;const t=$('#t-parch');let b=t.querySelector('.badge');if(!n){b&&b.remove();return}if(!b){b=document.createElement('span');b.className='badge';t.appendChild(b)}b.textContent=n}
+
+function updateBadge(){const n=Cloud.inbox.filter(s=>!s.opened).length;const t=$('#t-cercle');let b=t.querySelector('.badge');if(!n){b&&b.remove();return}if(!b){b=document.createElement('span');b.className='badge';t.appendChild(b)}b.textContent=n}
 
 /* Invitation reçue par lien */
 function checkInvite(){const m=(location.search+location.hash).match(/invite=([a-z0-9]+)/i);if(!m)return;try{history.replaceState(history.state,'',location.pathname)}catch(e){}
@@ -864,17 +910,16 @@ function circleHTML(){
  return `<div class="card" style="margin-bottom:22px"><p class="eyebrow">Compte</p><p class="note" style="margin:0">Connecté en tant que ${esc(Cloud.user.email)}. Votre Inventarium est gardé dans les archives célestes.</p><button class="link" type="button" id="c-out" style="margin-top:6px">Se déconnecter</button></div>`}
 const pageHead=(eb,t,l)=>`<header class="top" style="display:block"><p class="eyebrow">${eb}</p><h1>${t}</h1></header><p class="lead">${l}</p><div style="height:22px"></div>`;
 function renderCercle(){const b=$('#v-cercle');
+ const unread=Cloud.inbox.filter(s=>!s.opened).length;
  b.innerHTML=`<div class="wrap">${pageHead('Cercle','Les scribes amis.','Ceux qui consignent le monde avec vous.')}${!Cloud.user?joinCard():`
+ ${Cloud.inbox.length?`<p class="eyebrow">Parchemins reçus${unread?' · '+plural(unread,'nouveau','nouveaux'):''}</p><div class="rows" style="margin-bottom:28px">${Cloud.inbox.map((s,i)=>`<button class="row ${s.opened?'':'unread'}" type="button" data-share="${esc(s.id)}" style="--i:${i}"><span class="tile">${ico('i-scroll')}</span><span><h3>${esc(s.data.fiche.name)}</h3><small>→ De ${esc(s.data.fromName||'un scribe')}, le ${esc(fmtDate(ymd(new Date(s.created_at))))}</small></span>${ico('i-next')}</button>`).join('')}</div>`:''}
+ <p class="eyebrow dim">Scribes amis</p>
  ${Cloud.friends.length?`<div class="rows">${Cloud.friends.map((p,i)=>`<button class="row friendrow" type="button" data-friend="${esc(p.id)}" style="--i:${i}"><span class="tile fav" data-av="${esc(p.id)}" data-v="${esc(p.avatar_v||'')}">${ico('i-scribe')}</span><span><h3>${esc((p.scribe&&p.scribe.nom)||'Scribe sans nom')}</h3><small data-cnt="${esc(p.id)}">→ ${esc((p.scribe&&p.scribe.devise)||'Consulter son codex')}</small></span>${ico('i-next')}</button>`).join('')}</div>`:`<div class="card empty"><svg class="ico q"><use href="#i-circle"/></svg><h2>Votre cercle est vide.</h2><p>Les grandes confréries commencent toutes ainsi. Invitez un premier scribe.</p></div>`}
  <button class="btn wide" type="button" id="c-inv" style="margin-top:20px">${ico('i-plus')}Inviter un scribe</button><div style="text-align:center"><button class="link" type="button" id="c-code" style="margin-top:10px">J’ai reçu un code</button></div>`}</div>`;
  bindCircle(b);
- if(Cloud.user){Cloud.loadFriends().then(async()=>{if(cur.v!=='cercle')return;const ids=Cloud.friends.map(x=>x.id);if(b.querySelectorAll('[data-friend]').length!==ids.length){renderCercle();return}
-  if(!ids.length)return;const{data}=await Cloud.sb.from('fiches').select('owner').in('owner',ids).eq('deleted',false);const n={};(data||[]).forEach(r=>n[r.owner]=(n[r.owner]||0)+1);
+ if(Cloud.user){Promise.all([Cloud.loadFriends(),Cloud.loadInbox()]).then(async()=>{updateBadge();if(cur.v!=='cercle')return;const ids=Cloud.friends.map(x=>x.id);if(b.querySelectorAll('[data-friend]').length!==ids.length||b.querySelectorAll('[data-share]').length!==Cloud.inbox.length){renderCercle();return}
+  if(!ids.length)return;const{data}=await Cloud.sb.from('fiches').select('owner,id').in('owner',ids).eq('deleted',false);const n={};(data||[]).filter(r=>!String(r.id).startsWith('const:')).forEach(r=>n[r.owner]=(n[r.owner]||0)+1);
   b.querySelectorAll('[data-cnt]').forEach(el=>{const c=n[el.dataset.cnt]||0;el.textContent='→ '+plural(c,'page dans son codex','pages dans son codex')})})}}
-function renderParchemins(){const b=$('#v-parchemins');const unread=Cloud.inbox.filter(s=>!s.opened).length;
- b.innerHTML=`<div class="wrap">${pageHead('Parchemins','Le courrier des corbeaux.',unread?plural(unread,'parchemin non lu','parchemins non lus')+'. Les corbeaux attendent un pourboire.':'Les pages que vos amis vous envoient arrivent ici.')}${!Cloud.user?joinCard():(Cloud.inbox.length?`<div class="rows">${Cloud.inbox.map((s,i)=>`<button class="row ${s.opened?'':'unread'}" type="button" data-share="${esc(s.id)}" style="--i:${i}"><span class="tile">${ico('i-scroll')}</span><span><h3>${esc(s.data.fiche.name)}</h3><small>→ De ${esc(s.data.fromName||'un scribe')}, le ${esc(fmtDate(ymd(new Date(s.created_at))))}</small></span>${ico('i-next')}</button>`).join('')}</div>`:`<div class="card empty"><svg class="ico q"><use href="#i-scroll"/></svg><h2>Aucun corbeau pour l’instant.</h2><p>Quand un ami vous enverra une page, elle se posera ici.</p></div>`)}</div>`;
- bindCircle(b);
- if(Cloud.user)Cloud.loadInbox().then(()=>{updateBadge();if(cur.v==='parchemins'&&b.querySelectorAll('[data-share]').length!==Cloud.inbox.length)renderParchemins()})}
 function bindCircle(b){
  const up=b.querySelector('#c-up');if(up)up.onclick=()=>authSheet('up');const ci=b.querySelector('#c-in');if(ci)ci.onclick=()=>authSheet('in');
  const iv=b.querySelector('#c-inv');if(iv)iv.onclick=inviteSheet;
@@ -901,12 +946,12 @@ function renderExt(){const b=$('#v-ext');if(!ext){show({v:'home'},false);return}
  setSlide(0);car.addEventListener('scroll',()=>setSlide(Math.round(car.scrollLeft/car.clientWidth)),{passive:true});
  $('#xb').onclick=()=>history.length>1?history.back():show({v:'home'});
  $('#xcopy').onclick=async e=>{const pt=center(e.currentTarget);const btn=e.currentTarget;btn.disabled=true;btn.innerHTML='<span class="busy"></span> Recopie à la plume…';
-  try{const nf={...stripFiche(f),id:uid(),created:Date.now(),updated:Date.now(),private:false,demo:false,from:ext.ownerName||'un scribe',variants:[]};delete nf.synced;
+  try{const nf={...stripFiche(f),id:uid(),created:Date.now(),updated:Date.now(),private:false,demo:false,from:ext.ownerName||'un scribe',links:[],constId:null,pos:null,posConst:null,variants:[]};delete nf.synced;
    for(const v of f.variants){const blob=await Cloud.remoteBlob(ext.owner+'/'+v.photo+'.jpg');const pid=uid();if(blob){await Store.putPhoto(pid,blob)}nf.variants.push({...v,id:pid,photo:pid,note:v.note||''})}
    nf.sorcier=f.sorcier||'';if(!CATS.some(c=>c.k===nf.cat)){custom.push({k:nf.cat,de:deOf(nf.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats();await saveCats()}
    const before=counts();fiches.push(nf);await Store.put(nf);burst(...pt,24);buzz([10,40,20]);toast('Recopié dans votre Inventarium. Le savoir se partage.');show({v:'fiche',id:nf.id});checkLevel(before)}
   catch(x){btn.disabled=false;btn.textContent='Échec. Réessayer ?'}};
- const xd=$('#xdel');if(xd)xd.onclick=async()=>{await Cloud.sb.from('shares').delete().eq('id',ext.share.id);Cloud.inbox=Cloud.inbox.filter(x=>x!==ext.share);updateBadge();toast('Parchemin jeté au feu.');show({v:'parchemins'})}}
+ const xd=$('#xdel');if(xd)xd.onclick=async()=>{await Cloud.sb.from('shares').delete().eq('id',ext.share.id);Cloud.inbox=Cloud.inbox.filter(x=>x!==ext.share);updateBadge();toast('Parchemin jeté au feu.');show({v:'cercle'})}}
 
 /* Profil d'un ami */
 async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.find(x=>x.id===id);if(!p){show({v:'scribe'},false);return}const sc=p.scribe||{};
@@ -919,17 +964,189 @@ async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.fin
  $('#frb').onclick=()=>show({v:'cercle'});
  const rm=$('#fr-rm');rm.onclick=async()=>{if(!rm.dataset.sure){rm.dataset.sure=1;rm.textContent='Vraiment ?';return}await Cloud.sb.rpc('remove_friend',{other:id});await Cloud.loadFriends();toast('Les chemins se séparent. Sans rancune.');show({v:'cercle'})};
  const{data}=await Cloud.sb.from('fiches').select('*').eq('owner',id).eq('deleted',false);if(cur.v!=='friend'||cur.id!==id)return;
- const list=(data||[]).map(r=>({...r.data,updated:Date.parse(r.updated_at)})).sort((a,x)=>x.updated-a.updated);
+ const list=(data||[]).filter(r=>!String(r.id).startsWith('const:')).map(r=>({...r.data,updated:Date.parse(r.updated_at)})).sort((a,x)=>x.updated-a.updated);
  const m={};list.forEach(f=>{m[f.cat]=(m[f.cat]||0)+(f.variants||[]).length});const tot=Object.values(m).reduce((a,x)=>a+x,0);
  const bestK=Object.keys(m).sort((a,x)=>m[x]-m[a])[0];$('#fr-lead').textContent=(bestK?rank(levelOf(m[bestK]).l)+' '+catOf(bestK).de+'. ':'')+repOf(tot).t+'.';
  $('#fr-body').innerHTML=`<p class="eyebrow dim">${'Son codex · '+plural(list.length,'page visible','pages visibles')}</p>`+(list.length?`<div class="gallery">${list.map((f,i)=>`<button type="button" class="plate" style="--i:${i}" data-i="${i}"><img alt="" data-rphoto="${esc(id+'/'+(f.variants[0]?f.variants[0].photo:'x')+'.jpg')}">${f.variants.length>1?`<span class="n">${f.variants.length}</span>`:''}<span class="cap"><h3>${esc(f.name)}</h3><small>${esc(f.sub||f.cat)}</small></span></button>`).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>');
  hydrateRemote($('#fr-body'));
  $('#fr-body').querySelectorAll('.plate').forEach(x=>x.onclick=()=>{ext={f:list[+x.dataset.i],owner:id,ownerName:sc.nom||'un scribe'};show({v:'ext'})})}
 
+/* ---------- Arbre des familles : liens, constellations, ciel ---------- */
+const LINKS={
+ descend:{t:'descend de',inv:'est l’ancêtre de',c:'#cf9f62',d:''},
+ parent:{t:'est parent de',inv:'est l’enfant de',c:'#cf9f62',d:''},
+ cousin:{t:'est cousin de',inv:'est cousin de',c:'#c87b8e',d:'6 6'},
+ rival:{t:'est rival de',inv:'est rival de',c:'#e08b8b',d:'2 6'},
+ mefie:{t:'se méfie de',inv:'inquiète',c:'#4f9b86',d:'2 6'},
+ amour:{t:'est amoureux de',inv:'fait chavirer',c:'#f2b6c5',d:''}};
+const linkInfo=l=>LINKS[l.type]||{t:l.label||'est lié à',inv:l.label?'subit « '+l.label+' » de':'est lié à',c:'#a8a3ab',d:'4 4'};
+const CONST_NAMES=['La Grande Casserole','Le Pigeon Pensif','La Chaussette Errante','Le Bol Majeur','La Petite Cuillère','Le Héron Mélancolique','La Tasse Boréale','Le Saladier Austral','La Théière Hurlante','Le Grand Tiroir','La Miette Polaire','Le Croissant Éternel','La Fourchette Céleste','Le Torchon Errant'];
+let consts=[];
+const constOf=id=>id&&consts.find(c=>c.id===id);
+const freshName=()=>{const free=CONST_NAMES.filter(n=>!consts.some(c=>c.name===n));return free.length?pick(free):'Constellation n° '+(consts.length+1)};
+async function saveConst(c){await Store.putMeta({id:'const:'+c.id,data:c});Cloud.pushConst(c)}
+async function dropConst(c){consts=consts.filter(x=>x!==c);try{db?await tx('meta','readwrite',s=>s.delete('const:'+c.id)):mem.meta.delete('const:'+c.id)}catch(e){}Cloud.pushConst({...c,gone:true})}
+async function loadConsts(){try{const all=db?await tx('meta','readonly',s=>s.getAll()):[...mem.meta.values()];consts=all.filter(o=>String(o.id).startsWith('const:')).map(o=>o.data)}catch(e){consts=[]}}
+const linksOf=f=>(f.links||[]).filter(l=>fiches.some(x=>x.id===l.to));
+function linkPhrases(f){const out=[];linksOf(f).forEach(l=>{const t=fiches.find(x=>x.id===l.to);out.push({txt:linkInfo(l).t,other:t,own:l,from:f})});
+ fiches.forEach(o=>{if(o===f)return;(o.links||[]).forEach(l=>{if(l.to===f.id)out.push({txt:linkInfo(l).inv,other:o,own:l,from:o})})});return out}
+async function joinConst(a,b){const ca=constOf(a.constId),cb=constOf(b.constId);
+ if(!ca&&!cb){const c={id:uid(),name:freshName(),parent:null,created:Date.now(),demo:!!(a.demo&&b.demo)};consts.push(c);await saveConst(c);a.constId=b.constId=c.id;return c}
+ if(ca&&!cb)b.constId=ca.id;else if(cb&&!ca)a.constId=cb.id;return null}
+
+function weaveSheet(f,done){let type='descend',label='',target=null;
+ sheet(`<p class="eyebrow">Tisser un lien</p><h2>${esc(f.name)}…</h2>
+ <p class="eyebrow dim" style="margin-top:18px">Nature du lien</p><div class="lk-types">${Object.entries(LINKS).map(([k,v])=>`<button type="button" class="chip ${k==='descend'?'on':''}" data-t="${k}">${esc(v.t)}</button>`).join('')}<button type="button" class="chip new" data-t="custom">+ inventer un lien</button></div>
+ <label class="field" id="lk-cw" hidden style="margin-top:12px"><span>Votre lien</span><input id="lk-c" placeholder="ex. a volé le couvercle de" autocomplete="off"></label>
+ <label class="field" style="margin-top:16px"><span>… de quelle page ?</span><input id="lk-q" type="search" placeholder="Chercher une page" autocomplete="off"></label>
+ <div class="rows" id="lk-r"></div><p class="vnote" id="lk-s" style="margin:18px 0"></p><button class="btn wide" type="button" id="lk-go" disabled>Tisser le lien</button>`,s=>{
+ const q=s.querySelector('#lk-q'),res=s.querySelector('#lk-r'),sum=s.querySelector('#lk-s'),go=s.querySelector('#lk-go');
+ const upd=()=>{const t=type==='custom'?(label||'…'):LINKS[type].t;sum.innerHTML=`« ${esc(f.name)} <span style="color:var(--rose)">${esc(t)}</span> ${target?esc(target.name):'…'} »`;go.disabled=!target||(type==='custom'&&!label)};
+ const list=()=>{const v=q.value.trim().toLowerCase();const L=fiches.filter(x=>x!==f&&(!v||x.name.toLowerCase().includes(v))).sort((a,b)=>a.name.localeCompare(b.name,'fr')).slice(0,6);
+  res.innerHTML=L.length?L.map((x,i)=>`<button class="row lkrow ${target===x?'on':''}" type="button" data-id="${esc(x.id)}" style="--i:${i};grid-template-columns:44px minmax(0,1fr) 20px"><span class="tile fav"><img class="avatar" alt="" data-photo="${esc(x.variants[0]?x.variants[0].photo:'')}"></span><span><h3 style="font-size:16px">${esc(x.name)}</h3><small>${esc(x.cat)}${x.sub?' › '+esc(x.sub):''}</small></span>${target===x?ico('i-star'):''}</button>`).join(''):'<p class="note">Aucune autre page. Consignez d’abord une deuxième chose.</p>';
+  hydrate(res);res.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{target=fiches.find(x=>x.id===b.dataset.id);buzz(6);list();upd()})};
+ s.querySelectorAll('.lk-types .chip').forEach(b=>b.onclick=()=>{type=b.dataset.t;s.querySelectorAll('.lk-types .chip').forEach(x=>x.classList.toggle('on',x===b));s.querySelector('#lk-cw').hidden=type!=='custom';upd()});
+ s.querySelector('#lk-c').addEventListener('input',e=>{label=e.target.value.trim();upd()});
+ q.addEventListener('input',list);list();upd();
+ go.onclick=async e=>{const pt=center(e.currentTarget);if(!target)return;f.links=(f.links||[]).concat({to:target.id,type,label:type==='custom'?label:''});
+  const nc=await joinConst(f,target);f.updated=target.updated=Date.now();await Store.put(f);await Store.put(target);burst(...pt,22);buzz([10,40,20]);s.close();
+  toast(nc?'Une constellation est née : « '+nc.name+' ».':'Lien tissé. Les étoiles s’alignent.');done&&done()}})}
+
+function constSheet(c,done){const kids=id=>consts.filter(x=>x.parent===id).flatMap(x=>[x.id,...kids(x.id)]);const banned=[c.id,...kids(c.id)];
+ sheet(`<p class="eyebrow">Constellation</p><h2>${esc(c.name)}</h2><p class="lead">${plural(fiches.filter(f=>f.constId===c.id).length,'étoile','étoiles')}.</p>
+ <label class="field"><span>Son nom</span><input id="cs-n" value="${esc(c.name)}" autocomplete="off"></label>
+ <label class="field"><span>Fait partie de</span><select id="cs-p"><option value="">Aucune constellation, elle est libre</option>${consts.filter(x=>!banned.includes(x.id)).map(x=>`<option value="${esc(x.id)}" ${c.parent===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+ <div class="acts"><button class="btn" type="button" id="cs-ok">Enregistrer</button><button class="btn danger" type="button" id="cs-d">Dissoudre</button></div>`,s=>{
+ s.querySelector('#cs-ok').onclick=async()=>{c.name=s.querySelector('#cs-n').value.trim()||c.name;c.parent=s.querySelector('#cs-p').value||null;await saveConst(c);s.close();toast('Les astronomes ont pris note.');done&&done()};
+ const d=s.querySelector('#cs-d');d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Vraiment ?';return}
+  for(const f of fiches.filter(f=>f.constId===c.id)){f.constId=null;f.updated=Date.now();await Store.put(f)}for(const x of consts.filter(x=>x.parent===c.id)){x.parent=c.parent||null;await saveConst(x)}
+  await dropConst(c);s.close();toast('La constellation se disperse dans la nuit.');done&&done()}})}
+function pickConstSheet(f,done){sheet(`<p class="eyebrow">Constellation</p><h2>Où ranger ${esc(f.name)} ?</h2><div class="rows" style="margin-top:16px">${consts.map((c,i)=>`<button class="row" type="button" data-c="${esc(c.id)}" style="--i:${i};grid-template-columns:minmax(0,1fr) 20px"><span><h3 style="font-size:17px">${esc(c.name)}</h3><small>${plural(fiches.filter(x=>x.constId===c.id).length,'étoile','étoiles')}</small></span>${f.constId===c.id?ico('i-star'):''}</button>`).join('')}
+ <button class="row" type="button" data-c="new" style="grid-template-columns:minmax(0,1fr) 20px"><span><h3 style="font-size:17px">+ Nouvelle constellation</h3><small>Un nom farfelu lui sera donné</small></span></button>
+ <button class="row" type="button" data-c="" style="grid-template-columns:minmax(0,1fr) 20px"><span><h3 style="font-size:17px">Étoile errante</h3><small>Hors de toute constellation</small></span></button></div>`,s=>{
+ s.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{let id=b.dataset.c||null;if(id==='new'){const c={id:uid(),name:freshName(),parent:null,created:Date.now()};consts.push(c);await saveConst(c);id=c.id}
+  f.constId=id;f.pos=null;f.updated=Date.now();await Store.put(f);s.close();done&&done()})})}
+
+/* Le ciel */
+let arbreMode='ciel',sky=null,selStar=null,lignee=null;
+function layoutSky(){const groups=new Map(consts.map(c=>[c.id,[]]));const wand=[];
+ fiches.forEach(f=>{if(f.constId&&groups.has(f.constId))groups.get(f.constId).push(f);else wand.push(f)});
+ const ordered=[];const add=c=>{if(ordered.includes(c))return;ordered.push(c);consts.filter(x=>x.parent===c.id).forEach(add)};consts.filter(c=>!constOf(c.parent)).forEach(add);consts.forEach(add);
+ const stars=new Map(),cents=new Map();let i=0;
+ const place=(key,members,gap)=>{const ang=i*2.39996,dist=i?(150+Math.sqrt(members.length)*18)*Math.sqrt(i):0;const cx=Math.cos(ang)*dist,cy=Math.sin(ang)*dist;i++;cents.set(key,{x:cx,y:cy,n:members.length});
+  members.forEach((f,j)=>{if(f.pos&&f.posConst===key)stars.set(f.id,{f,x:cx+f.pos.dx,y:cy+f.pos.dy});else{const rr=gap*Math.sqrt(j+.5),a=j*2.39996+i;stars.set(f.id,{f,x:cx+Math.cos(a)*rr,y:cy+Math.sin(a)*rr})}})};
+ ordered.filter(c=>groups.get(c.id).length).forEach(c=>place(c.id,groups.get(c.id),46));
+ if(wand.length)place('wander',wand,58);
+ ordered.filter(c=>!groups.get(c.id).length&&!consts.some(x=>x.parent===c.id)).forEach(c=>place(c.id,[],46));
+ const supers=new Map();ordered.forEach(c=>{if(!consts.some(x=>x.parent===c.id))return;const fam=[c.id,...(function k(id){return consts.filter(x=>x.parent===id).flatMap(x=>[x.id,...k(x.id)])})(c.id)];
+  const pts=fam.map(id=>cents.get(id)).filter(Boolean);const mx=pts.reduce((a,p)=>a+p.x,0)/pts.length,my=pts.reduce((a,p)=>a+p.y,0)/pts.length;
+  const r=Math.max(...fam.flatMap(id=>[...stars.values()].filter(s=>s.f.constId===id).map(s=>Math.hypot(s.x-mx,s.y-my))),80)+70;supers.set(c.id,{x:mx,y:my,r})});
+ return{stars,cents,supers}}
+
+function renderArbre(){const b=$('#v-arbre');
+ b.innerHTML=`<div class="wrap arbre-head"><div class="top" style="padding-bottom:0"><div><p class="eyebrow">Arbre</p><h1 style="font-size:clamp(28px,8vw,38px)">${arbreMode==='ciel'?'Le ciel des choses.':'La lignée.'}</h1></div></div>
+ <div class="seg" style="margin:14px 0 0"><button type="button" id="am-c" class="${arbreMode==='ciel'?'on':''}">Constellations</button><button type="button" id="am-l" class="${arbreMode==='lignee'?'on':''}">Lignée</button></div></div>
+ <div id="arbre-body"></div>`;
+ $('#am-c').onclick=()=>{if(arbreMode==='ciel')return;arbreMode='ciel';renderArbre()};$('#am-l').onclick=()=>{if(arbreMode==='lignee')return;arbreMode='lignee';selStar=null;renderArbre()};
+ if(arbreMode==='ciel')drawSky();else drawLignee()}
+
+function drawSky(){const host=$('#arbre-body');const L=layoutSky();
+ if(!fiches.length){host.innerHTML=`<div class="wrap"><div class="card empty" style="margin-top:20px">${ico('i-spark','ico q')}<h2>Le ciel est noir.</h2><p>Chaque page consignée deviendra une étoile. Commencez par une chose.</p></div></div>`;return}
+ host.innerHTML=`<div class="sky" id="sky"><svg id="sky-svg" width="100%" height="100%" role="img" aria-label="Constellations de vos pages"><defs><radialGradient id="stg"><stop offset="0" stop-color="#fff8e8"/><stop offset=".5" stop-color="#f3d9a8"/><stop offset="1" stop-color="#f3d9a8" stop-opacity="0"/></radialGradient><radialGradient id="stsel"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f2b6c5"/><stop offset="1" stop-color="#c87b8e" stop-opacity="0"/></radialGradient></defs><g id="sky-dust"></g><g id="sky-w"></g><g id="sky-l"></g></svg>
+ <div class="sky-tools"><button class="ibtn" type="button" id="sk-in" aria-label="Zoomer">${ico('i-plus')}</button><button class="ibtn" type="button" id="sk-out" aria-label="Dézoomer"><svg class="ico"><path d="M5 12h14"/></svg></button><button class="ibtn" type="button" id="sk-fit" aria-label="Tout voir">${ico('i-moon')}</button></div>
+ ${linksTotal()?'':`<p class="sky-hint">Touchez une étoile, puis « Tisser un lien » pour former votre première constellation.</p>`}
+ <div class="sky-panel" id="sky-panel" hidden></div></div>`;
+ const svg=$('#sky-svg'),W=$('#sky-w'),LB=$('#sky-l');
+ let dust='';for(let k=0;k<70;k++){const x=(hash('d'+k)%1000)/10,y=(hash('e'+k)%1000)/10;dust+=`<circle cx="${x}%" cy="${y}%" r="${(hash('r'+k)%10)/10+.3}" fill="#ece2cf" opacity="${(hash('o'+k)%5)/10+.1}"/>`}$('#sky-dust').innerHTML=dust;
+ const T=sky&&sky.T?sky.T:{x:0,y:0,k:1};sky={T,L};
+ const buildWorld=()=>{const S=L.stars;let h='';
+  L.supers.forEach((s,id)=>{h+=`<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="rgba(200,123,142,.035)" stroke="#c87b8e" stroke-opacity=".25" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>`});
+  fiches.forEach(f=>linksOf(f).forEach(l=>{const a=S.get(f.id),c=S.get(l.to);if(!a||!c)return;const I=linkInfo(l);h+=`<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="${I.c}" stroke-opacity=".75" stroke-width="1.4" ${I.d?`stroke-dasharray="${I.d}"`:''} vector-effect="non-scaling-stroke" stroke-linecap="round"/>`}));
+  S.forEach((s,id)=>{const sel=selStar===id;const n=linkPhrases(s.f).length;const r=5+Math.min(n,6)*1.2;
+   h+=`<g data-id="${esc(id)}" class="star${sel?' sel':''}"><circle cx="${s.x}" cy="${s.y}" r="22" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${r*3.2}" fill="url(#${sel?'stsel':'stg'})" opacity="${sel?1:.55}"/><circle cx="${s.x}" cy="${s.y}" r="${sel?r+1.5:r*.55}" fill="${sel?'#fff':'#fff8e8'}"/></g>`});
+  W.innerHTML=h};
+ const labels=()=>{const k=T.k,S=L.stars,placed=[];let h='';const rect=svg.getBoundingClientRect();
+  const put=(x,y,txt,cls,size,attrs,pri)=>{const sx=x*k+T.x,sy=y*k+T.y;if(sx<-200||sx>rect.width+200||sy<-60||sy>rect.height+60)return;const w=txt.length*size*.56+8,hgt=size+6;const box={x1:sx-w/2,x2:sx+w/2,y1:sy-hgt,y2:sy+4};
+   if(placed.some(p=>!(box.x2<p.x1||box.x1>p.x2||box.y2<p.y1||box.y1>p.y2)))return;placed.push(box);h+=`<text x="${sx}" y="${sy}" class="${cls}" font-size="${size}" text-anchor="middle" ${attrs||''}>${esc(txt)}</text>`};
+  const q=[];
+  if(selStar&&S.get(selStar)){const s=S.get(selStar);q.push(()=>put(s.x,s.y-20/k,s.f.name,'lb-star lb-sel',14,''))}
+  if(k<.45)L.supers.forEach((s,id)=>{const c=constOf(id);c&&q.push(()=>put(s.x,s.y-s.r*.0,c.name,'lb-super',19,`data-const="${esc(id)}"`))});
+  if(k>=.3)L.cents.forEach((c,id)=>{if(id==='wander'){if(k>=.45)q.push(()=>put(c.x,c.y-(46*Math.sqrt(c.n)+18)/1,'Étoiles errantes','lb-wander',14,''));return}const C=constOf(id);if(!C)return;if(k<.45&&C.parent)return;
+   const top=Math.min(...[...S.values()].filter(s=>s.f.constId===id).map(s=>s.y),c.y);q.push(()=>put(c.x,top-26/k,C.name,'lb-const',k>=.85?15:17,`data-const="${esc(id)}"`))});
+  if(k>=.85)[...S.values()].sort((a,b)=>linkPhrases(b.f).length-linkPhrases(a.f).length).forEach(s=>{if(s.f.id!==selStar)q.push(()=>put(s.x,s.y+22/k,s.f.name,'lb-star',12,''))});
+  q.forEach(fn=>fn());LB.innerHTML=h};
+ const apply=()=>{W.setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.k})`);labels()};
+ const fit=()=>{const r=svg.getBoundingClientRect();const pts=[...L.stars.values()];if(!pts.length)return;let x1=Math.min(...pts.map(p=>p.x)),x2=Math.max(...pts.map(p=>p.x)),y1=Math.min(...pts.map(p=>p.y)),y2=Math.max(...pts.map(p=>p.y));
+  const k=Math.max(.15,Math.min(1.6,Math.min((r.width-80)/Math.max(x2-x1,1),(r.height-160)/Math.max(y2-y1,1))));T.k=k;T.x=r.width/2-(x1+x2)/2*k;T.y=(r.height-60)/2-(y1+y2)/2*k;apply()};
+ const zoomAt=(f,cx,cy)=>{const nk=Math.max(.12,Math.min(3,T.k*f));const wx=(cx-T.x)/T.k,wy=(cy-T.y)/T.k;T.k=nk;T.x=cx-wx*nk;T.y=cy-wy*nk;apply()};
+ buildWorld();if(sky.fitted)apply();else{requestAnimationFrame(fit);sky.fitted=true}
+ sky.T=T;sky.fitted=true;
+ $('#sk-in').onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(1.4,r.width/2,r.height/2)};$('#sk-out').onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(1/1.4,r.width/2,r.height/2)};$('#sk-fit').onclick=fit;
+ const ptr=new Map();let g=null;const loc=e=>{const r=svg.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,loc(e));
+  if(ptr.size===1){const p=loc(e);const st=e.target.closest('[data-id]'),cl=e.target.closest('[data-const]');g={m:st?'star':'pan',id:st&&st.dataset.id,cid:cl&&cl.dataset.const,sx:p.x,sy:p.y,tx:T.x,ty:T.y,moved:false}}
+  else if(ptr.size===2){const[a,c]=[...ptr.values()];g={m:'pinch',d:Math.hypot(a.x-c.x,a.y-c.y),k:T.k,wx:((a.x+c.x)/2-T.x)/T.k,wy:((a.y+c.y)/2-T.y)/T.k}}});
+ svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)||!g)return;const p=loc(e);ptr.set(e.pointerId,p);
+  if(g.m==='pinch'&&ptr.size===2){const[a,c]=[...ptr.values()];const nk=Math.max(.12,Math.min(3,g.k*Math.hypot(a.x-c.x,a.y-c.y)/g.d));T.k=nk;T.x=(a.x+c.x)/2-g.wx*nk;T.y=(a.y+c.y)/2-g.wy*nk;apply();return}
+  const dx=p.x-g.sx,dy=p.y-g.sy;if(!g.moved&&Math.hypot(dx,dy)<7)return;g.moved=true;
+  if(g.m==='pan'){T.x=g.tx+dx;T.y=g.ty+dy;apply()}
+  else if(g.m==='star'){const s=L.stars.get(g.id);if(!s)return;s.x=(p.x-T.x)/T.k;s.y=(p.y-T.y)/T.k;buildWorld();labels()}});
+ const end=async e=>{ptr.delete(e.pointerId);if(!g)return;if(ptr.size>0){if(g.m==='pinch')g=null;return}const G=g;g=null;
+  if(G.m==='pinch')return;
+  if(!G.moved){if(G.cid){const c=constOf(G.cid);c&&constSheet(c,()=>renderArbre());return}if(G.m==='star'){selStar=G.id;buzz(8);buildWorld();labels();openPanel(G.id);const s=L.stars.get(G.id);s&&burst(s.x*T.k+T.x+svg.getBoundingClientRect().left,s.y*T.k+T.y+svg.getBoundingClientRect().top,8,'var(--gold)');return}
+   selStar=null;$('#sky-panel').hidden=true;buildWorld();labels();return}
+  if(G.m==='star'){const s=L.stars.get(G.id),f=s&&s.f;if(!f)return;const key=f.constId&&constOf(f.constId)?f.constId:'wander';const c=L.cents.get(key);f.pos={dx:Math.round(s.x-c.x),dy:Math.round(s.y-c.y)};f.posConst=key;f.updated=Date.now();await Store.put(f)}};
+ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ svg.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);zoomAt(e.deltaY<0?1.15:1/1.15,p.x,p.y)},{passive:false});
+ if(selStar&&L.stars.get(selStar))openPanel(selStar)}
+const linksTotal=()=>fiches.reduce((a,f)=>a+linksOf(f).length,0);
+function openPanel(id){const f=fiches.find(x=>x.id===id);const p=$('#sky-panel');if(!f||!p)return;const C=constOf(f.constId);const ph=linkPhrases(f);
+ p.innerHTML=`<button class="ibtn sp-x" type="button" aria-label="Fermer">${ico('i-close')}</button><div class="sp-top"><img class="sp-img" alt="" data-photo="${esc(f.variants[0]?f.variants[0].photo:'')}"><div><p class="eyebrow" style="margin:0 0 4px">${esc(f.cat)}${f.sub?' · '+esc(f.sub):''}</p><h2>${esc(f.name)}</h2><button class="link sp-c" type="button">${C?'✦ '+esc(C.name):'Étoile errante · ranger'}</button></div></div>
+ ${ph.length?`<ul class="sp-links">${ph.slice(0,4).map(x=>`<li>${esc(x.txt)} <b>${esc(x.other.name)}</b></li>`).join('')}${ph.length>4?`<li class="note">et ${ph.length-4} autre${ph.length>5?'s':''} lien${ph.length>5?'s':''}…</li>`:''}</ul>`:'<p class="note" style="margin:8px 0 0">Aucun lien encore. Une étoile solitaire.</p>'}
+ <div class="acts" style="margin-top:12px"><button class="btn small" type="button" id="sp-open">Ouvrir la page</button><button class="btn ghost small" type="button" id="sp-weave">${ico('i-spark')}Tisser un lien</button></div>`;
+ p.hidden=false;p.classList.remove('in');void p.offsetWidth;p.classList.add('in');hydrate(p);
+ p.querySelector('.sp-x').onclick=()=>{selStar=null;p.hidden=true;drawSky()};
+ p.querySelector('#sp-open').onclick=()=>show({v:'fiche',id});
+ p.querySelector('#sp-weave').onclick=()=>weaveSheet(f,()=>drawSky());
+ p.querySelector('.sp-c').onclick=()=>C?constSheet(C,()=>drawSky()):pickConstSheet(f,()=>drawSky())}
+
+/* La lignée */
+function drawLignee(){const host=$('#arbre-body');
+ if(!consts.length){host.innerHTML=`<div class="wrap"><div class="card empty" style="margin-top:20px">${ico('i-spark','ico q')}<h2>Aucune lignée encore.</h2><p>Tissez des liens « descend de » ou « est parent de » entre vos pages : la lignée se dessinera toute seule.</p></div></div>`;return}
+ if(!constOf(lignee))lignee=(consts.find(c=>!c.parent)||consts[0]).id;
+ const C=constOf(lignee);const childC=consts.filter(x=>x.parent===C.id);
+ const tree=cid=>{const mem=fiches.filter(f=>f.constId===cid);const par=new Map();
+  mem.forEach(f=>linksOf(f).forEach(l=>{const t=fiches.find(x=>x.id===l.to);if(!t||t.constId!==cid)return;if(l.type==='descend'&&!par.has(f.id))par.set(f.id,t.id);if(l.type==='parent'&&!par.has(t.id))par.set(t.id,f.id)}));
+  const kids=id=>mem.filter(f=>par.get(f.id)===id);const seen=new Set();
+  const node=f=>{if(seen.has(f.id))return'';seen.add(f.id);const side=linkPhrases(f).filter(x=>!['descend','parent'].includes(x.own.type));const ch=kids(f.id);
+   return `<li><button class="ln-node" type="button" data-id="${esc(f.id)}"><img alt="" data-photo="${esc(f.variants[0]?f.variants[0].photo:'')}"><span><b>${esc(f.name)}</b>${side.length?`<small>${side.slice(0,2).map(x=>esc(x.txt)+' '+esc(x.other.name)).join(' · ')}</small>`:`<small>${esc(f.sub||f.cat)}</small>`}</span></button>${ch.length?`<ul>${ch.map(node).join('')}</ul>`:''}</li>`};
+  const roots=mem.filter(f=>!par.has(f.id));const html=roots.map(node).join('')+mem.filter(f=>!seen.has(f.id)).map(node).join('');
+  return html?`<ul class="ln-tree">${html}</ul>`:'<p class="note">Aucune étoile dans cette constellation.</p>'};
+ host.innerHTML=`<div class="wrap"><div class="chips" style="margin-top:14px">${consts.map(c=>`<button type="button" class="chip ${c.id===lignee?'on':''}" data-l="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>
+ <div class="card ln-card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 style="font-size:22px">${esc(C.name)}</h2><button class="link" type="button" id="ln-edit">Modifier</button></div>${C.parent&&constOf(C.parent)?`<p class="note" style="margin:2px 0 0">Fait partie de « ${esc(constOf(C.parent).name)} »</p>`:''}${tree(C.id)}</div>
+ ${childC.map(x=>`<div class="card ln-card"><p class="eyebrow">Constellation fille</p><h2 style="font-size:20px">${esc(x.name)}</h2>${tree(x.id)}</div>`).join('')}
+ <p class="note" style="text-align:center;margin-top:16px">Seuls « descend de » et « est parent de » dessinent la lignée. Les autres liens sont notés sous chaque nom.</p></div>`;
+ hydrate(host);
+ host.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lignee=b.dataset.l;drawLignee()});
+ host.querySelectorAll('.ln-node').forEach(b=>b.onclick=()=>show({v:'fiche',id:b.dataset.id}));
+ $('#ln-edit').onclick=()=>constSheet(C,()=>drawLignee())}
+
+/* La famille sur la page d'une chose */
+function familyHTML(f){const C=constOf(f.constId);const ph=linkPhrases(f);
+ return `<div class="fam"><p class="eyebrow">Sa famille</p><p class="note" style="margin:0 0 10px">${C?'Constellation « '+esc(C.name)+' »':'Étoile errante, hors de toute constellation'}</p>
+ ${ph.length?`<ul class="fam-l">${ph.map((x,i)=>`<li><span>${esc(x.txt)} <button class="link fam-go" type="button" data-id="${esc(x.other.id)}">${esc(x.other.name)}</button></span><button class="fam-x" type="button" data-i="${i}" aria-label="Défaire ce lien">${ico('i-close')}</button></li>`).join('')}</ul>`:''}
+ <div class="acts"><button class="btn outline small" type="button" id="fam-w">${ico('i-spark')}Tisser un lien</button><button class="btn ghost small" type="button" id="fam-c">Constellation</button><button class="btn ghost small" type="button" id="fam-sky">Voir dans le ciel</button></div></div>`}
+function bindFamily(f){const ph=linkPhrases(f);const re=()=>renderFiche(f.id);
+ $('#fam-w').onclick=()=>weaveSheet(f,re);$('#fam-c').onclick=()=>pickConstSheet(f,re);$('#fam-sky').onclick=()=>{selStar=f.id;arbreMode='ciel';if(sky)sky.fitted=false;show({v:'arbre'})};
+ document.querySelectorAll('.fam-go').forEach(b=>b.onclick=()=>show({v:'fiche',id:b.dataset.id}));
+ document.querySelectorAll('.fam-x').forEach(b=>b.onclick=async()=>{const x=ph[+b.dataset.i];if(!b.dataset.sure){b.dataset.sure=1;b.classList.add('wiggle');toast('Touchez encore pour défaire ce lien.');return}
+  x.from.links=(x.from.links||[]).filter(l=>l!==x.own);x.from.updated=Date.now();await Store.put(x.from);toast('Lien défait. Ils se croiseront peut-être encore.');re()})}
+
 /* ---------- Démarrage ---------- */
 (async()=>{try{if(window.indexedDB)db=await openDB()}catch(e){db=null}
  try{fiches=await Store.all()}catch(e){fiches=[]}
  try{const m=await Store.getMeta('cats');custom=(m&&m.list)||[]}catch(e){custom=[]}
+ await loadConsts();
  try{const sc=await Store.getMeta('scribe');scribe=(sc&&sc.data)||{}}catch(e){scribe={}}
  setCats();
  for(const f of fiches){f.updated=f.updated||f.created||0;f.created=f.created||0;f.variants=f.variants||[];if(!CATS.some(c=>c.k===f.cat)){custom.push({k:f.cat,de:deOf(f.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats()}}

@@ -116,3 +116,9 @@ create policy "photos : modifier les siennes" on storage.objects for update
 drop policy if exists "photos : supprimer les siennes" on storage.objects;
 create policy "photos : supprimer les siennes" on storage.objects for delete
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 7. Droits d'accès (les nouveaux projets Supabase ne les donnent plus automatiquement)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles, public.friendships, public.fiches, public.shares to authenticated;
+grant execute on function public.is_friend(uuid), public.accept_invite(text), public.remove_friend(uuid) to authenticated;
+insert into public.profiles (id) select id from auth.users on conflict do nothing;

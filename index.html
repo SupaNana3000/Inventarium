@@ -97,9 +97,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose)!im
 .btn:active,.chip:active,.plate:active,.addbtn:active,.ibtn:active,.row:active{transform:scale(.96)}
 .btn:focus-visible,.chip:focus-visible,.plate:focus-visible,.ibtn:focus-visible,.row:focus-visible,.tab:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .link{background:none;border:0;color:var(--rose);font:500 13px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 0}
-nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(27,29,38,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px max(16px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(27,29,38,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 nav.bar.hide,body.capturing nav.bar{transform:translateY(115%)}
-.tab{background:none;border:0;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:2px;font:400 13px system-ui,sans-serif;padding:2px;transition:color .2s}
+.tab{background:none;border:0;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:2px;font:400 12px system-ui,sans-serif;white-space:nowrap;padding:2px;transition:color .2s}
 .tab svg{width:24px;height:24px;stroke-width:1.5}
 .tab .ring{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin-top:-2px;transition:background .25s,border-color .25s,transform .25s}
 .tab.on{color:var(--rose)}
@@ -287,6 +287,7 @@ textarea.sorcier::placeholder{color:var(--ink3)}
     <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2zM8 8v10a2 2 0 0 1-4 0M11 9h5M11 13h5"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="15" r="2.5"/><circle cx="19" cy="15" r="2.5"/><path d="M8.5 21c.6-2.6 1.9-4 3.5-4s2.9 1.4 3.5 4M1.5 21c.4-1.6 1.6-2.6 3.5-2.6M22.5 21c-.4-1.6-1.6-2.6-3.5-2.6"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
   </defs>
 </svg>
@@ -310,12 +311,16 @@ textarea.sorcier::placeholder{color:var(--ink3)}
   <section class="view" id="v-capture" hidden><div class="wrap" id="cap-body"></div></section>
   <section class="view" id="v-scribe" hidden><div class="wrap" id="scribe-body"></div></section>
   <section class="view" id="v-ext" hidden></section>
+  <section class="view" id="v-cercle" hidden></section>
+  <section class="view" id="v-parchemins" hidden></section>
   <section class="view" id="v-friend" hidden></section>
 </main>
 
 <nav class="bar" aria-label="Navigation">
   <button class="tab on" id="t-home" type="button"><svg class="ico"><use href="#i-book"/></svg>Inventarium</button>
+  <button class="tab" id="t-cercle" type="button"><svg class="ico"><use href="#i-circle"/></svg>Cercle</button>
   <button class="tab" id="t-cap" type="button" aria-label="Consigner une chose"><span class="ring"><svg class="ico"><use href="#i-quill"/></svg></span>Consigner</button>
+  <button class="tab" id="t-parch" type="button"><svg class="ico"><use href="#i-scroll"/></svg>Parchemins</button>
   <button class="tab" id="t-scribe" type="button"><svg class="ico"><use href="#i-scribe"/></svg>Scribe</button>
 </nav>
 
@@ -432,15 +437,17 @@ const specNo=f=>String(fiches.slice().sort((a,b)=>a.created-b.created).indexOf(f
 
 /* ---------- Navigation ---------- */
 let cur={v:'home'};
-function show(state,push=true){cur=state;document.body.classList.toggle('capturing',state.v==='capture');$('nav.bar').classList.remove('hide');['home','fiche','capture','scribe','ext','friend'].forEach(v=>{const el=$('#v-'+v);el.hidden=v!==state.v;if(v===state.v){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});
- $('#t-home').classList.toggle('on',state.v==='home'||state.v==='fiche');$('#t-scribe').classList.toggle('on',state.v==='scribe'||state.v==='friend'||state.v==='ext');$('#t-cap').classList.toggle('on',state.v==='capture');
+function show(state,push=true){cur=state;document.body.classList.toggle('capturing',state.v==='capture');$('nav.bar').classList.remove('hide');['home','fiche','capture','scribe','ext','friend','cercle','parchemins'].forEach(v=>{const el=$('#v-'+v);el.hidden=v!==state.v;if(v===state.v){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});
+ $('#t-home').classList.toggle('on',state.v==='home'||state.v==='fiche');$('#t-scribe').classList.toggle('on',state.v==='scribe');$('#t-cercle').classList.toggle('on',state.v==='cercle'||state.v==='friend'||(state.v==='ext'&&!(ext&&ext.share)));$('#t-parch').classList.toggle('on',state.v==='parchemins'||(state.v==='ext'&&!!(ext&&ext.share)));$('#t-cap').classList.toggle('on',state.v==='capture');
  if(push){try{history.pushState(state,'')}catch(e){}}
- if(state.v==='home')renderHome();if(state.v==='fiche')renderFiche(state.id);if(state.v==='scribe')renderScribe();if(state.v==='ext')renderExt();if(state.v==='friend')renderFriend(state.id);
+ if(state.v==='home')renderHome();if(state.v==='fiche')renderFiche(state.id);if(state.v==='scribe')renderScribe();if(state.v==='ext')renderExt();if(state.v==='friend')renderFriend(state.id);if(state.v==='cercle')renderCercle();if(state.v==='parchemins')renderParchemins();
  window.scrollTo(0,0)}
-addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(s.v==='capture'&&!cap)return show({v:'home'},false);if(s.v==='ext'&&!ext)return show({v:'scribe'},false);show(s,false)});
+addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(s.v==='capture'&&!cap)return show({v:'home'},false);if(s.v==='ext'&&!ext)return show({v:'cercle'},false);show(s,false)});
 let lastY=0;addEventListener('scroll',()=>{const y=scrollY,nb=$('nav.bar');if(Math.abs(y-lastY)<8)return;nb.classList.toggle('hide',y>lastY&&y>120&&innerHeight+y<document.body.scrollHeight-40);lastY=y},{passive:true});
 $('#t-home').onclick=()=>show({v:'home'});
 $('#t-scribe').onclick=()=>show({v:'scribe'});
+$('#t-cercle').onclick=()=>show({v:'cercle'});
+$('#t-parch').onclick=()=>show({v:'parchemins'});
 $('#t-cap').onclick=()=>newEntry(null);
 $('#topadd').onclick=()=>newEntry(null);
 
@@ -753,7 +760,7 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   const {data}=await this.sb.auth.getSession();if(data&&data.session&&!this.user){this.user=data.session.user;await this.afterLogin()}
   addEventListener('online',()=>this.flushAll())},
  async afterLogin(){try{
-  const{data:p}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle();this.profile=p||{id:this.user.id,scribe:{}};
+  let{data:p}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle();if(!p){await this.sb.from('profiles').insert({id:this.user.id});({data:p}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle())}this.profile=p||{id:this.user.id,scribe:{}};
   const remoteScribe=this.profile.scribe||{};
   if(!Object.values(remoteScribe).some(Boolean)&&Object.values(scribe).some(Boolean))await this.pushProfile();
   else if(Object.values(remoteScribe).some(Boolean)){scribe={...remoteScribe};await Store.putMeta({id:'scribe',data:scribe})}
@@ -761,8 +768,8 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   else if(avatarURL&&!this.profile.avatar_v){const a=await Store.getMeta('avatar');a&&this.pushAvatar(a.blob)}
   await this.pull();this.flushAll();await this.loadFriends();await this.loadInbox();
   const inv=lsGet('pendingInvite');if(inv){lsSet('pendingInvite',null);await this.acceptInvite(inv)}
-  const unread=this.inbox.filter(s=>!s.opened).length;if(unread)toast(unread>1?unread+' parchemins vous attendent dans l’onglet Scribe.':'Un parchemin vous attend dans l’onglet Scribe.');
-  updateBadge();if(cur.v==='home')renderHome();if(cur.v==='scribe')renderScribe()}catch(e){console.warn(e)}},
+  const unread=this.inbox.filter(s=>!s.opened).length;if(unread)toast(unread>1?unread+' parchemins vous attendent.':'Un parchemin vous attend.');
+  updateBadge();if(['home','scribe','cercle','parchemins'].includes(cur.v))show(cur,false)}catch(e){console.warn(e)}},
  async pull(){const{data,error}=await this.sb.from('fiches').select('*').eq('owner',this.user.id);if(error||!data)return;
   for(const row of data){const rt=Date.parse(row.updated_at);const loc=fiches.find(f=>f.id===row.id);
    if(row.deleted){if(loc&&(loc.updated||0)<=rt){fiches=fiches.filter(f=>f!==loc);await rawDel(loc.id)}continue}
@@ -784,7 +791,7 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
  async loadFriends(){if(!this.user)return;const{data:fr}=await this.sb.from('friendships').select('b').eq('a',this.user.id);const ids=(fr||[]).map(x=>x.b);
   if(!ids.length){this.friends=[];return}const{data:ps}=await this.sb.from('profiles').select('*').in('id',ids);this.friends=ps||[]},
  async loadInbox(){if(!this.user)return;const{data}=await this.sb.from('shares').select('*').eq('to_user',this.user.id).order('created_at',{ascending:false});this.inbox=data||[]},
- inviteLink(){return location.origin+location.pathname+'#invite='+(this.profile?this.profile.invite_code:'')},
+ inviteLink(){return location.origin+location.pathname+'?invite='+(this.profile?this.profile.invite_code:'')},
  async acceptInvite(code){try{const{data,error}=await this.sb.rpc('accept_invite',{code});if(error)throw error;await this.loadFriends();const fr=this.friends.find(x=>x.id===data);
    buzz([20,50,20]);burst(innerWidth/2,innerHeight/2,28);toast((fr&&fr.scribe&&fr.scribe.nom||'Un scribe')+' rejoint votre cercle. Les archives se réjouissent.');show({v:'friend',id:data})}
   catch(e){toast(/self/.test(e.message)?'C’est votre propre invitation. Les miroirs ne comptent pas.':'Cette invitation est introuvable dans les archives.')}}};
@@ -796,10 +803,10 @@ const rawPutPhoto=(id,blob)=>db?tx('photos','readwrite',s=>s.put({id,blob})):Pro
  Store.put=async f=>{await _put(f);Cloud.queueFiche(f)};
  Store.del=async id=>{const f=fiches.find(x=>x.id===id);await _del(id);if(f)Cloud.delFiche(f)};
  Store.putMeta=async o=>{await _meta(o);if(o.id==='scribe')Cloud.pushProfile()}}
-function updateBadge(){const n=Cloud.inbox.filter(s=>!s.opened).length;const t=$('#t-scribe');let b=t.querySelector('.badge');if(!n){b&&b.remove();return}if(!b){b=document.createElement('span');b.className='badge';t.appendChild(b)}b.textContent=n}
+function updateBadge(){const n=Cloud.inbox.filter(s=>!s.opened).length;const t=$('#t-parch');let b=t.querySelector('.badge');if(!n){b&&b.remove();return}if(!b){b=document.createElement('span');b.className='badge';t.appendChild(b)}b.textContent=n}
 
 /* Invitation reçue par lien */
-function checkInvite(){const m=location.hash.match(/invite=([a-z0-9]+)/i);if(!m)return;try{history.replaceState(history.state,'',location.pathname)}catch(e){}
+function checkInvite(){const m=(location.search+location.hash).match(/invite=([a-z0-9]+)/i);if(!m)return;try{history.replaceState(history.state,'',location.pathname)}catch(e){}
  if(!Cloud.on()){toast('Les archives célestes ne sont pas encore reliées.');return}
  if(Cloud.user){Cloud.acceptInvite(m[1]);return}
  lsSet('pendingInvite',m[1]);
@@ -817,7 +824,7 @@ async function authSheet(mode='in'){if(!Cloud.sb){toast('Ouverture des archives�
  s.querySelector('#au-go').onclick=async e=>{const pt=center(e.currentTarget);const em=s.querySelector('#au-e').value.trim(),pw=s.querySelector('#au-p').value;if(!/.+@.+\..+/.test(em))return err('Cette adresse ne ressemble pas à une adresse.');if(pw.length<8)return err('Le mot de passe doit faire au moins 8 caractères.');
   const go=s.querySelector('#au-go');go.disabled=true;go.innerHTML='<span class="busy"></span>';
   try{if(mode==='in'){const{error}=await Cloud.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;burst(...pt,22);s.close();toast('Les archives vous reconnaissent.')}
-   else{const{data,error}=await Cloud.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;burst(...pt,22);
+   else{const{data,error}=await Cloud.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname+(lsGet('pendingInvite')?'?invite='+lsGet('pendingInvite'):'')}});if(error)throw error;burst(...pt,22);
     if(data.session){s.close();toast('Bienvenue parmi les scribes.')}else{s.firstChild.innerHTML=`<div class="grab"></div><p class="eyebrow">Inscription</p><h2>Un corbeau est parti.</h2><p class="lead">Il porte un e-mail de validation vers ${esc(em)}. Cliquez sur son lien, puis revenez ici vous connecter.</p><button class="btn wide" type="button" id="au-ok">Compris</button>`;s.querySelector('#au-ok').onclick=()=>s.close()}}}
   catch(x){go.disabled=false;set(mode);err(AUTH_ERR(x.message))}};
  s.querySelector('#au-forgot').onclick=async()=>{const em=s.querySelector('#au-e').value.trim();if(!/.+@.+\..+/.test(em))return err('Écrivez d’abord votre adresse e-mail.');
@@ -826,12 +833,12 @@ function newPasswordSheet(){sheet(`<h2>Nouveau mot de passe.</h2><label class="f
  s.querySelector('#np-go').onclick=async()=>{const pw=s.querySelector('#np-p').value;if(pw.length<8){s.querySelector('#np-e').textContent='8 caractères minimum.';return}const{error}=await Cloud.sb.auth.updateUser({password:pw});if(error){s.querySelector('#np-e').textContent=AUTH_ERR(error.message);return}s.close();toast('Nouveau mot de passe scellé.')}})}
 
 /* Inviter : lien et QR code */
-async function inviteSheet(){const link=Cloud.inviteLink();let qr='';try{if(!window.qrcode)await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');const q=window.qrcode(0,'M');q.addData(link);q.make();qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}
+async function inviteSheet(){if(!Cloud.profile||!Cloud.profile.invite_code){toast('Les archives n’ont pas encore gravé votre sceau. Réessayez dans un instant.');Cloud.afterLogin();return}const link=Cloud.inviteLink();let qr='';try{if(!window.qrcode)await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');const q=window.qrcode(0,'M');q.addData(link);q.make();qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}
  const msg='Je t’invite dans mon cercle de scribes sur l’Inventarium : '+link;
  sheet(`<p class="eyebrow">Inviter un scribe</p><h2>Agrandir le cercle.</h2><p class="lead">Montrez ce sceau à un ami, ou envoyez-lui le lien.</p>${qr?`<div class="qr">${qr}</div>`:''}
  <div class="rows"><button class="row" type="button" id="iv-wa" style="--i:0"><span class="tile">${ico('i-send')}</span><span><h3>WhatsApp</h3><small>→ Envoyer l’invitation</small></span>${ico('i-next')}</button>
  <button class="row" type="button" id="iv-share" style="--i:1"><span class="tile">${ico('i-spark')}</span><span><h3>Partager</h3><small>→ Par une autre appli</small></span>${ico('i-next')}</button>
- <button class="row" type="button" id="iv-copy" style="--i:2"><span class="tile">${ico('i-link')}</span><span><h3>Copier le lien</h3><small id="iv-cs">→ Pour le coller ailleurs</small></span>${ico('i-next')}</button></div>`,s=>{
+ <button class="row" type="button" id="iv-copy" style="--i:2"><span class="tile">${ico('i-link')}</span><span><h3>Copier le lien</h3><small id="iv-cs">→ Pour le coller ailleurs</small></span>${ico('i-next')}</button></div><p class="note" style="text-align:center;margin-top:18px">Votre code de scribe : <b style="color:var(--gold);font-style:normal;letter-spacing:.12em">${esc(Cloud.profile.invite_code)}</b></p>`,s=>{
  s.querySelector('#iv-wa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(msg)};
  s.querySelector('#iv-share').onclick=async()=>{try{await navigator.share({title:'Inventarium',text:'Je t’invite dans mon cercle de scribes.',url:link})}catch(e){}};
  s.querySelector('#iv-copy').onclick=async e=>{try{await navigator.clipboard.writeText(link);s.querySelector('#iv-cs').textContent='→ Copié. Le lien est dans votre poche.';burst(...center(e.currentTarget),10)}catch(x){s.querySelector('#iv-cs').textContent=link}}})}
@@ -851,18 +858,28 @@ function hydrateAvatars(root){root.querySelectorAll('[data-av]').forEach(async e
 function hydrateRemote(root){root.querySelectorAll('img[data-rphoto]').forEach(async im=>{im.src=await Cloud.remoteURL(im.dataset.rphoto)})}
 
 /* Le cercle dans l'onglet Scribe */
+const joinCard=()=>!Cloud.on()?`<div class="card" style="margin-bottom:22px"><p class="eyebrow">Les archives célestes</p><p class="note" style="margin-top:0">Les archives ne sont pas encore reliées.</p></div>`:`<div class="card" style="margin-bottom:22px"><p class="eyebrow">Les archives célestes</p><h2 style="font-size:22px;margin-bottom:6px">Rejoindre les archives.</h2><p class="note" style="margin-top:0">Avec un compte, votre Inventarium est sauvegardé, vous suit sur tous vos appareils, et vous pouvez inviter des amis.</p><div class="acts"><button class="btn" type="button" id="c-up">Créer un compte</button><button class="btn ghost" type="button" id="c-in">Se connecter</button></div></div>`;
 function circleHTML(){
- if(!Cloud.on())return `<div class="card" style="margin-bottom:22px"><p class="eyebrow">Le cercle des scribes</p><p class="note" style="margin-top:0">Les archives célestes ne sont pas encore reliées. Une fois la configuration faite, vous pourrez créer un compte, inviter des amis et leur envoyer des pages.</p></div>`;
- if(!Cloud.user)return `<div class="card" style="margin-bottom:22px"><p class="eyebrow">Le cercle des scribes</p><h2 style="font-size:22px;margin-bottom:6px">Rejoindre les archives.</h2><p class="note" style="margin-top:0">Avec un compte, votre Inventarium est sauvegardé, vous suit sur tous vos appareils, et vous pouvez inviter des amis.</p><div class="acts"><button class="btn" type="button" id="c-up">Créer un compte</button><button class="btn ghost" type="button" id="c-in">Se connecter</button></div></div>`;
- const unread=Cloud.inbox.filter(s=>!s.opened).length;
- return `${Cloud.inbox.length?`<div class="card" style="margin-bottom:22px"><p class="eyebrow">Parchemins reçus${unread?' · '+unread+' nouveau'+(unread>1?'x':''):''}</p><div class="rows">${Cloud.inbox.map((s,i)=>`<button class="row ${s.opened?'':'unread'}" type="button" data-share="${esc(s.id)}" style="--i:${i}"><span class="tile">${ico('i-scroll')}</span><span><h3>${esc(s.data.fiche.name)}</h3><small>→ De ${esc(s.data.fromName||'un scribe')}</small></span>${ico('i-next')}</button>`).join('')}</div></div>`:''}
- <div class="card" style="margin-bottom:22px"><p class="eyebrow">Le cercle des scribes</p>${Cloud.friends.length?`<div class="rows">${Cloud.friends.map((p,i)=>`<button class="row" type="button" data-friend="${esc(p.id)}" style="--i:${i}"><span class="tile fav" data-av="${esc(p.id)}" data-v="${esc(p.avatar_v||'')}">${ico('i-scribe')}</span><span><h3>${esc((p.scribe&&p.scribe.nom)||'Scribe sans nom')}</h3><small>→ ${esc((p.scribe&&p.scribe.devise)||'Consulter ses archives')}</small></span>${ico('i-next')}</button>`).join('')}</div>`:'<p class="note" style="margin-top:0">Votre cercle est vide. Les grandes confréries commencent toutes ainsi.</p>'}
- <button class="btn outline wide" type="button" id="c-inv" style="margin-top:14px">${ico('i-plus')}Inviter un scribe</button>
- <p class="note" style="margin:14px 0 0">Connecté en tant que ${esc(Cloud.user.email)}. <button class="link" type="button" id="c-out">Se déconnecter</button></p></div>`}
+ if(!Cloud.user)return joinCard();
+ return `<div class="card" style="margin-bottom:22px"><p class="eyebrow">Compte</p><p class="note" style="margin:0">Connecté en tant que ${esc(Cloud.user.email)}. Votre Inventarium est gardé dans les archives célestes.</p><button class="link" type="button" id="c-out" style="margin-top:6px">Se déconnecter</button></div>`}
+const pageHead=(eb,t,l)=>`<header class="top" style="display:block"><p class="eyebrow">${eb}</p><h1>${t}</h1></header><p class="lead">${l}</p><div style="height:22px"></div>`;
+function renderCercle(){const b=$('#v-cercle');
+ b.innerHTML=`<div class="wrap">${pageHead('Cercle','Les scribes amis.','Ceux qui consignent le monde avec vous.')}${!Cloud.user?joinCard():`
+ ${Cloud.friends.length?`<div class="rows">${Cloud.friends.map((p,i)=>`<button class="row friendrow" type="button" data-friend="${esc(p.id)}" style="--i:${i}"><span class="tile fav" data-av="${esc(p.id)}" data-v="${esc(p.avatar_v||'')}">${ico('i-scribe')}</span><span><h3>${esc((p.scribe&&p.scribe.nom)||'Scribe sans nom')}</h3><small data-cnt="${esc(p.id)}">→ ${esc((p.scribe&&p.scribe.devise)||'Consulter son codex')}</small></span>${ico('i-next')}</button>`).join('')}</div>`:`<div class="card empty"><svg class="ico q"><use href="#i-circle"/></svg><h2>Votre cercle est vide.</h2><p>Les grandes confréries commencent toutes ainsi. Invitez un premier scribe.</p></div>`}
+ <button class="btn wide" type="button" id="c-inv" style="margin-top:20px">${ico('i-plus')}Inviter un scribe</button><div style="text-align:center"><button class="link" type="button" id="c-code" style="margin-top:10px">J’ai reçu un code</button></div>`}</div>`;
+ bindCircle(b);
+ if(Cloud.user){Cloud.loadFriends().then(async()=>{if(cur.v!=='cercle')return;const ids=Cloud.friends.map(x=>x.id);if(b.querySelectorAll('[data-friend]').length!==ids.length){renderCercle();return}
+  if(!ids.length)return;const{data}=await Cloud.sb.from('fiches').select('owner').in('owner',ids).eq('deleted',false);const n={};(data||[]).forEach(r=>n[r.owner]=(n[r.owner]||0)+1);
+  b.querySelectorAll('[data-cnt]').forEach(el=>{const c=n[el.dataset.cnt]||0;el.textContent='→ '+plural(c,'page dans son codex','pages dans son codex')})})}}
+function renderParchemins(){const b=$('#v-parchemins');const unread=Cloud.inbox.filter(s=>!s.opened).length;
+ b.innerHTML=`<div class="wrap">${pageHead('Parchemins','Le courrier des corbeaux.',unread?plural(unread,'parchemin non lu','parchemins non lus')+'. Les corbeaux attendent un pourboire.':'Les pages que vos amis vous envoient arrivent ici.')}${!Cloud.user?joinCard():(Cloud.inbox.length?`<div class="rows">${Cloud.inbox.map((s,i)=>`<button class="row ${s.opened?'':'unread'}" type="button" data-share="${esc(s.id)}" style="--i:${i}"><span class="tile">${ico('i-scroll')}</span><span><h3>${esc(s.data.fiche.name)}</h3><small>→ De ${esc(s.data.fromName||'un scribe')}, le ${esc(fmtDate(ymd(new Date(s.created_at))))}</small></span>${ico('i-next')}</button>`).join('')}</div>`:`<div class="card empty"><svg class="ico q"><use href="#i-scroll"/></svg><h2>Aucun corbeau pour l’instant.</h2><p>Quand un ami vous enverra une page, elle se posera ici.</p></div>`)}</div>`;
+ bindCircle(b);
+ if(Cloud.user)Cloud.loadInbox().then(()=>{updateBadge();if(cur.v==='parchemins'&&b.querySelectorAll('[data-share]').length!==Cloud.inbox.length)renderParchemins()})}
 function bindCircle(b){
  const up=b.querySelector('#c-up');if(up)up.onclick=()=>authSheet('up');const ci=b.querySelector('#c-in');if(ci)ci.onclick=()=>authSheet('in');
  const iv=b.querySelector('#c-inv');if(iv)iv.onclick=inviteSheet;
- const out=b.querySelector('#c-out');if(out)out.onclick=async()=>{if(!out.dataset.sure){out.dataset.sure=1;out.textContent='Vraiment ?';return}await Cloud.sb.auth.signOut();Cloud.user=null;toast('Déconnecté. Vos pages restent sur ce téléphone.');renderScribe()};
+ const cc=b.querySelector('#c-code');if(cc)cc.onclick=()=>sheet(`<h2>Un code d’invitation ?</h2><p class="lead">Le code de scribe de votre ami, en lettres et chiffres.</p><label class="field"><span>Code</span><input id="cc-v" autocomplete="off" autocapitalize="off" placeholder="ex. 3f9a1c0b7d2e"></label><button class="btn wide" type="button" id="cc-go">Sceller le lien</button>`,s=>{s.querySelector('#cc-go').onclick=()=>{const v=s.querySelector('#cc-v').value.trim().toLowerCase();if(!/^[a-z0-9]{6,}$/.test(v)){toast('Ce code ne ressemble à rien de connu.');return}s.close();Cloud.acceptInvite(v)}});
+ const out=b.querySelector('#c-out');if(out)out.onclick=async()=>{if(!out.dataset.sure){out.dataset.sure=1;out.textContent='Vraiment ?';return}await Cloud.sb.auth.signOut();Cloud.user=null;Cloud.friends=[];Cloud.inbox=[];updateBadge();toast('Déconnecté. Vos pages restent sur ce téléphone.');renderScribe()};
  b.querySelectorAll('[data-friend]').forEach(x=>x.onclick=()=>show({v:'friend',id:x.dataset.friend}));
  b.querySelectorAll('[data-share]').forEach(x=>x.onclick=()=>openShare(x.dataset.share));
  hydrateAvatars(b)}
@@ -889,7 +906,7 @@ function renderExt(){const b=$('#v-ext');if(!ext){show({v:'home'},false);return}
    nf.sorcier=f.sorcier||'';if(!CATS.some(c=>c.k===nf.cat)){custom.push({k:nf.cat,de:deOf(nf.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats();await saveCats()}
    const before=counts();fiches.push(nf);await Store.put(nf);burst(...pt,24);buzz([10,40,20]);toast('Recopié dans votre Inventarium. Le savoir se partage.');show({v:'fiche',id:nf.id});checkLevel(before)}
   catch(x){btn.disabled=false;btn.textContent='Échec. Réessayer ?'}};
- const xd=$('#xdel');if(xd)xd.onclick=async()=>{await Cloud.sb.from('shares').delete().eq('id',ext.share.id);Cloud.inbox=Cloud.inbox.filter(x=>x!==ext.share);updateBadge();toast('Parchemin jeté au feu.');show({v:'scribe'})}}
+ const xd=$('#xdel');if(xd)xd.onclick=async()=>{await Cloud.sb.from('shares').delete().eq('id',ext.share.id);Cloud.inbox=Cloud.inbox.filter(x=>x!==ext.share);updateBadge();toast('Parchemin jeté au feu.');show({v:'parchemins'})}}
 
 /* Profil d'un ami */
 async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.find(x=>x.id===id);if(!p){show({v:'scribe'},false);return}const sc=p.scribe||{};
@@ -899,13 +916,13 @@ async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.fin
  <div id="fr-body"><p class="note"><span class="busy"></span> Consultation des étagères…</p></div>
  <div class="acts" style="margin-top:26px"><button class="btn danger small" type="button" id="fr-rm">Retirer du cercle</button></div></div>`;
  hydrateAvatars(b);
- $('#frb').onclick=()=>show({v:'scribe'});
- const rm=$('#fr-rm');rm.onclick=async()=>{if(!rm.dataset.sure){rm.dataset.sure=1;rm.textContent='Vraiment ?';return}await Cloud.sb.rpc('remove_friend',{other:id});await Cloud.loadFriends();toast('Les chemins se séparent. Sans rancune.');show({v:'scribe'})};
+ $('#frb').onclick=()=>show({v:'cercle'});
+ const rm=$('#fr-rm');rm.onclick=async()=>{if(!rm.dataset.sure){rm.dataset.sure=1;rm.textContent='Vraiment ?';return}await Cloud.sb.rpc('remove_friend',{other:id});await Cloud.loadFriends();toast('Les chemins se séparent. Sans rancune.');show({v:'cercle'})};
  const{data}=await Cloud.sb.from('fiches').select('*').eq('owner',id).eq('deleted',false);if(cur.v!=='friend'||cur.id!==id)return;
  const list=(data||[]).map(r=>({...r.data,updated:Date.parse(r.updated_at)})).sort((a,x)=>x.updated-a.updated);
  const m={};list.forEach(f=>{m[f.cat]=(m[f.cat]||0)+(f.variants||[]).length});const tot=Object.values(m).reduce((a,x)=>a+x,0);
  const bestK=Object.keys(m).sort((a,x)=>m[x]-m[a])[0];$('#fr-lead').textContent=(bestK?rank(levelOf(m[bestK]).l)+' '+catOf(bestK).de+'. ':'')+repOf(tot).t+'.';
- $('#fr-body').innerHTML=`<p class="eyebrow dim">${plural(list.length,'spécimen visible','spécimens visibles')}</p>`+(list.length?`<div class="gallery">${list.map((f,i)=>`<button type="button" class="plate" style="--i:${i}" data-i="${i}"><img alt="" data-rphoto="${esc(id+'/'+(f.variants[0]?f.variants[0].photo:'x')+'.jpg')}">${f.variants.length>1?`<span class="n">${f.variants.length}</span>`:''}<span class="cap"><h3>${esc(f.name)}</h3><small>${esc(f.sub||f.cat)}</small></span></button>`).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>');
+ $('#fr-body').innerHTML=`<p class="eyebrow dim">${'Son codex · '+plural(list.length,'page visible','pages visibles')}</p>`+(list.length?`<div class="gallery">${list.map((f,i)=>`<button type="button" class="plate" style="--i:${i}" data-i="${i}"><img alt="" data-rphoto="${esc(id+'/'+(f.variants[0]?f.variants[0].photo:'x')+'.jpg')}">${f.variants.length>1?`<span class="n">${f.variants.length}</span>`:''}<span class="cap"><h3>${esc(f.name)}</h3><small>${esc(f.sub||f.cat)}</small></span></button>`).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>');
  hydrateRemote($('#fr-body'));
  $('#fr-body').querySelectorAll('.plate').forEach(x=>x.onclick=()=>{ext={f:list[+x.dataset.i],owner:id,ownerName:sc.nom||'un scribe'};show({v:'ext'})})}
 

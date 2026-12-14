@@ -738,8 +738,8 @@ $('#f-ava').onchange=async e=>{const file=e.target.files[0];if(!file)return;let 
 function pickAvatar(){$('#f-ava').value='';$('#f-ava').click()}
 
 /* ---------- Archives célestes : comptes, synchro, amis (Supabase) ---------- */
-const SB_URL='';   // ex. https://xxxx.supabase.co
-const SB_KEY='';   // clé publique "anon"
+const SB_URL='https://oakogveqixtuetklviwp.supabase.co';   // ex. https://xxxx.supabase.co
+const SB_KEY='sb_publishable_2J4A1Fbn2QAnC0NTS2eHyg_BFTliQg1';   // clé publique "anon"
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const AUTH_ERR=m=>{m=String(m||'');if(/Invalid login/i.test(m))return 'Adresse ou mot de passe inconnus des archives.';if(/not confirmed/i.test(m))return 'Validez d’abord votre adresse : le lien est dans vos e-mails.';if(/already registered|already exists/i.test(m))return 'Ce scribe existe déjà. Connectez-vous plutôt.';if(/at least|Password should/i.test(m))return 'Le mot de passe doit faire au moins 8 caractères.';if(/rate|too many/i.test(m))return 'Trop de tentatives. Le corbeau se repose, réessayez dans une minute.';if(/fetch|network/i.test(m))return 'Les archives sont injoignables. Vérifiez le réseau.';return 'Les archives ont refusé : '+m};
@@ -747,7 +747,7 @@ const stripFiche=f=>{const o={...f};delete o.synced;return o};
 const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),queue:new Set(),timer:null,photoCache:new Map(),
  on(){return !!(SB_URL&&SB_KEY)},
  async init(){if(!this.on())return;
-  try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){return}
+  try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js');this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){return}
   try{const u=await Store.getMeta('uploaded');this.up=new Set((u&&u.list)||[])}catch(e){}
   this.sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPasswordSheet,300);const nu=session?session.user:null;if(nu&&(!this.user||this.user.id!==nu.id)){this.user=nu;this.afterLogin()}else if(!nu&&this.user){this.user=null;this.friends=[];this.inbox=[];if(cur.v==='scribe')renderScribe()}});
   const {data}=await this.sb.auth.getSession();if(data&&data.session&&!this.user){this.user=data.session.user;await this.afterLogin()}
@@ -806,7 +806,7 @@ function checkInvite(){const m=location.hash.match(/invite=([a-z0-9]+)/i);if(!m)
  sheet(`<p class="eyebrow">Invitation</p><h2>Un scribe vous appelle.</h2><p class="lead">Quelqu’un souhaite vous compter dans son cercle. Créez votre compte ou connectez-vous, et le lien sera scellé.</p><button class="btn wide" type="button" id="inv-go">Rejoindre les archives</button>`,s=>{s.querySelector('#inv-go').onclick=()=>{s.close();authSheet('up')}})}
 
 /* Connexion et inscription */
-function authSheet(mode='in'){sheet(`<p class="eyebrow">Les archives célestes</p><h2 id="au-t"></h2><p class="lead" id="au-l"></p>
+async function authSheet(mode='in'){if(!Cloud.sb){toast('Ouverture des archives…');await Cloud.init();if(!Cloud.sb){toast('Les archives ne répondent pas. Vérifiez le réseau et réessayez.');return}}sheet(`<p class="eyebrow">Les archives célestes</p><h2 id="au-t"></h2><p class="lead" id="au-l"></p>
  <div class="seg"><button type="button" id="au-in">Connexion</button><button type="button" id="au-up">Inscription</button></div>
  <label class="field"><span>Adresse e-mail</span><input id="au-e" type="email" autocomplete="email" inputmode="email" placeholder="scribe@exemple.fr"></label>
  <label class="field"><span>Mot de passe</span><input id="au-p" type="password" autocomplete="current-password" placeholder="8 caractères minimum"></label>

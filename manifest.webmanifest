@@ -1,0 +1,17 @@
+{
+  "name": "Le Grimoire",
+  "short_name": "Grimoire",
+  "description": "L'encyclopédie de tout ce que vous croisez.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15171e",
+  "theme_color": "#15171e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

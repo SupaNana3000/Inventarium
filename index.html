@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Grimoire</title>
+<meta name="claude:search" content="Application mobile de collection : on photographie les choses croisées dans la vie et chacune devient une page d'un grimoire personnel. Fiches avec photo, date, lieu, catégories libres, variantes, définition Wikipédia et définition du sorcier, rangs de scribe, phase de la lune. Style grimoire moderne bleu nuit et rose poudré, comme un Pokédex ou un bestiaire de jeu vidéo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#15171e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grimoire">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tool, the hush of a modern witch's journal with a deadpan streak of absurdity
+   IDEA a scribe's grimoire that takes tea cups as seriously as comets: solemn engraved titles, absurd oracle remarks
+   PICTURE the live moon of tonight and the gallery of collected specimens; on a page, the photo full-bleed
+   COLOUR night slate ground, soft slate cards, parchment ink, dusty rose that leads, honey gold for the moon and ranks, verdigris for knowledge
+   TYPE Cinzel engraved titles + Crimson Pro text and italics
+   LAYOUT phone first: eyebrow, engraved title, italic line, rounded cards in one column, specimen gallery in two, five-zone bottom bar */
+:root{color-scheme:dark;--bg:#15171e;--card:#1c1e27;--card2:#22242e;--line:#2e303b;--ink:#ece2cf;--ink2:#a8a3ab;--ink3:#6f6c78;--rose:#c87b8e;--rose2:#3a2832;--gold:#cf9f62;--teal:#4f9b86;--shadow:rgba(0,0,0,.45)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Crimson Pro",Georgia,serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.cz{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:500;line-height:1.1;margin:0;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 13px/1.3 Cinzel,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--rose);margin:0 0 10px}
+.eyebrow.dim{color:var(--ink2)}
+.eyebrow.gold{color:var(--gold)}
+.lead{font-style:italic;color:var(--ink2);font-size:19px;margin:10px 0 0}
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 26px);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{font-weight:700;font-size:clamp(34px,9.5vw,46px);margin-top:6px}
+.addbtn{width:52px;height:52px;border-radius:14px;border:0;background:var(--rose);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 20px -6px rgba(200,123,142,.6)}
+.addbtn svg{width:24px;height:24px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.search{position:relative;margin:22px 0 18px}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--ink2)}
+.search input{width:100%;height:54px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0 16px 0 52px;font-size:17px}
+.search input::placeholder{color:var(--ink3);font-style:italic}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose)!important;box-shadow:0 0 0 3px rgba(200,123,142,.15)}
+.moon-card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:14px;position:relative;overflow:hidden}
+.moon-btn{background:none;border:0;padding:0;width:92px;height:92px;border-radius:50%}
+.moon-btn svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 18px rgba(207,159,98,.18))}
+.moon-btn.spin svg{animation:moonspin 1.1s cubic-bezier(.3,1.4,.4,1)}
+@keyframes moonspin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+.moon-card h2{font-size:22px}
+.moon-card .pct{font:500 12px Cinzel,serif;letter-spacing:.26em;color:var(--ink2);margin-top:4px}
+.moon-card p:not(.eyebrow){margin:6px 0 0;font-style:italic;color:var(--ink2);font-size:17px;line-height:1.4}
+.portrait{position:relative;overflow:hidden;border-color:#3b2c36;margin-bottom:22px}
+.portrait .deco{position:absolute;right:-60px;top:20px;width:260px;height:260px;opacity:.22;pointer-events:none}
+.portrait h2{font:700 clamp(32px,9vw,44px)/1.05 "Crimson Pro",Georgia,serif;letter-spacing:0;position:relative}
+.portrait .lead{position:relative;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;position:relative}
+.stats div{border:1px solid #43333e;border-radius:12px;padding:12px 6px;text-align:center;background:rgba(21,23,30,.5)}
+.stats small{display:block;font:500 11px Cinzel,serif;letter-spacing:.24em;color:var(--ink2);text-transform:uppercase}
+.stats b{display:block;font:600 22px/1.2 "Crimson Pro",serif;margin-top:4px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 16px;scrollbar-width:none;margin:0 calc(-1*max(5vw,20px));padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 16px "Crimson Pro",serif;color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:transform .15s,border-color .2s,color .2s}
+.chip.on{border-color:var(--rose);color:var(--rose);background:var(--rose2)}
+.chip.all.on{border-color:var(--gold);color:var(--gold);background:#2b2620}
+.chip i{font-style:normal;font-size:13px;color:var(--ink3)}
+.chip.new{color:var(--ink2);border-style:dashed}
+.catedit{margin:-6px 0 14px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:620px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plate{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);padding:0;aspect-ratio:4/5;text-align:left;animation:rise .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*45ms);transition:transform .2s}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(12,13,18,.92) 45%)}
+.plate h3{font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.plate small{display:block;font-style:italic;color:var(--ink2);font-size:15px}
+.plate .n{position:absolute;top:10px;right:10px;background:rgba(21,23,30,.8);border:1px solid var(--line);color:var(--ink);font:600 13px Cinzel,serif;padding:2px 9px;border-radius:99px}
+.plate .num{position:absolute;top:10px;left:10px;font:500 11px Cinzel,serif;letter-spacing:.18em;color:var(--ink2);background:rgba(21,23,30,.7);padding:3px 8px;border-radius:6px}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.empty{text-align:left}
+.empty .q{width:44px;height:44px;color:var(--rose);margin-bottom:14px}
+.empty h2{font-size:22px;margin-bottom:8px}
+.empty p{margin:0 0 18px;color:var(--ink2)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:#fff;font:500 15px Cinzel,serif;letter-spacing:.26em;text-transform:uppercase;transition:transform .15s,background .2s}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.outline{background:transparent;color:var(--rose);border-color:var(--line);border-radius:14px;letter-spacing:.2em}
+.btn.danger{background:transparent;color:#e08b8b;border-color:#5a3236}
+.btn.small{min-height:46px;padding:0 18px;font-size:12px;letter-spacing:.18em}
+.btn svg{width:18px;height:18px}
+.btn:disabled{opacity:.5}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:ripple .55s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+.btn:active,.chip:active,.plate:active,.addbtn:active,.ibtn:active,.row:active{transform:scale(.96)}
+.btn:focus-visible,.chip:focus-visible,.plate:focus-visible,.ibtn:focus-visible,.row:focus-visible,.tab:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.link{background:none;border:0;color:var(--rose);font:500 13px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 0}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1b1d26;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+.tab{background:none;border:0;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:4px;font:400 15px system-ui,sans-serif;padding:4px;transition:color .2s}
+.tab svg{width:30px;height:30px;stroke-width:1.4}
+.tab .ring{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin-top:-6px;transition:background .25s,border-color .25s,transform .25s}
+.tab.on{color:var(--rose)}
+.tab.on .ring{background:var(--rose);border-color:var(--rose);color:#fff}
+.tab.on svg{animation:pop .4s cubic-bezier(.3,1.8,.4,1)}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.view{animation:viewin .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{position:relative;max-width:720px;margin:0 auto}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#0e0f14}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;max-height:72svh}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.ibtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(28,30,39,.85);color:var(--ink);display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s}
+.hero .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(236,226,207,.35);transition:all .3s}
+.dots i.on{background:var(--ink);width:22px;border-radius:4px}
+.meta{font:500 12px Cinzel,serif;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);text-align:center;margin:18px 0 22px}
+.fiche h1{font-weight:700;font-size:clamp(34px,10vw,50px);line-height:1.08;overflow-wrap:anywhere}
+.by{font-style:italic;color:var(--ink2);font-size:21px;margin:8px 0 22px}
+.facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:28px}
+.facts div{padding:16px 18px;border-color:var(--line);border-style:solid;border-width:0}
+.facts div:nth-child(odd){border-right-width:1px}
+.facts div:nth-child(-n+2){border-bottom-width:1px}
+.facts small{display:flex;align-items:center;gap:8px;font:500 12px Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+.facts small svg{width:13px;height:13px}
+.facts b{display:block;font-weight:600;font-size:19px;margin-top:6px;overflow-wrap:anywhere}
+.scene{font-weight:600;font-size:20px;line-height:1.5;margin:0 0 6px}
+.src{font-size:15px;color:var(--ink3);font-style:italic}
+.src a{color:var(--ink2)}
+.vnote{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:0 0 26px;font-style:italic;color:var(--gold);font-size:20px}
+.meaning{border-left:2px solid #6a5a52;padding:4px 0 4px 20px;margin:30px 0}
+textarea.sorcier{width:100%;min-height:120px;border:0;background:transparent;padding:0;font:italic 400 21px/1.5 "Crimson Pro",serif;color:var(--ink);resize:none;box-shadow:none!important}
+textarea.sorcier::placeholder{color:var(--ink3)}
+.saved{font:500 11px Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);min-height:18px;display:flex;align-items:center;gap:6px}
+.saved svg{width:12px;height:12px;animation:twirl .8s ease-out}
+@keyframes twirl{from{transform:rotate(-180deg) scale(0)}to{transform:none}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.quote{text-align:center;font-style:italic;color:var(--ink3);margin:38px 0 10px;font-size:18px}
+.quote small{display:block;font:500 11px Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;margin-top:6px;font-style:normal}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.steps i{height:3px;border-radius:2px;background:#2b2d36;position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.steps i.on::after{transform:scaleX(1)}
+.stepbar{display:flex;justify-content:space-between;align-items:center;margin:12px 0 24px}
+.stepbar span{font:500 13px Cinzel,serif;letter-spacing:.3em;color:var(--ink2);text-transform:uppercase}
+.stepbar button{background:none;border:0;padding:6px 0;color:var(--ink2);display:flex;align-items:center;gap:4px;font:500 13px Cinzel,serif;letter-spacing:.24em;text-transform:uppercase}
+.capphoto{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;max-width:440px;margin:22px auto 16px}
+.capphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.capphoto .scan{position:absolute;left:0;right:0;height:38%;top:-40%;background:linear-gradient(180deg,transparent,rgba(200,123,142,.32) 70%,rgba(255,220,230,.7) 99%,transparent);animation:scan 1.6s ease-in-out infinite}
+@keyframes scan{to{top:102%}}
+.capphoto .size{position:absolute;bottom:10px;right:10px;font:500 11px Cinzel,serif;letter-spacing:.2em;background:rgba(21,23,30,.8);padding:4px 9px;border-radius:6px;color:var(--ink2)}
+.oracle{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.oracle svg{flex:none;width:26px;height:26px;color:var(--rose);margin-top:2px}
+.oracle p{margin:0;font-style:italic;color:var(--ink);font-size:18px}
+.oracle b{font-style:normal;color:var(--gold);font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:22px;background:var(--card)}
+.seg button{border:0;background:transparent;padding:12px 6px;font:500 12px Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;border-radius:12px;color:var(--ink2);transition:background .25s,color .25s}
+.seg button.on{background:var(--rose2);color:var(--rose)}
+.field{display:block;margin:0 0 18px}
+.field>span{display:block;font:500 12px Cinzel,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;font-size:18px;min-height:56px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 18px;appearance:none;-webkit-appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a8a3ab' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.field textarea{min-height:120px;font-style:italic;font-size:19px;resize:vertical}
+.field input[type=date]{color-scheme:dark}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 18px}
+.sugg button{border:1px solid #2f4a44;background:#1a2826;color:#8fcab8;border-radius:999px;padding:6px 14px;font-size:16px;animation:rise .3s both}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(5,6,9,.62);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
+.sheet>div{width:100%;max-width:600px;max-height:90svh;overflow:auto;background:#1f212b;border-radius:28px 28px 0 0;padding:14px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));animation:sheetup .38s cubic-bezier(.2,1,.3,1)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#3a3c48;margin:0 auto 22px}
+.sheet h2{font-size:26px;margin-bottom:6px}
+.sheet .lead{margin:0 0 20px}
+@keyframes fade{from{opacity:0}}
+@keyframes sheetup{from{transform:translateY(100%)}}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:16px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;transition:transform .15s,border-color .2s;animation:rise .35s both;animation-delay:calc(var(--i,0)*50ms)}
+.row .tile{width:52px;height:52px;border-radius:14px;background:var(--rose2);color:var(--rose);display:grid;place-items:center}
+.row h3{font-size:20px}
+.row small{display:block;font-style:italic;color:var(--ink2);font-size:16px}
+.row>svg{color:var(--ink3);width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:70;background:#262834;border:1px solid #3b2c36;color:var(--ink);padding:12px 20px;border-radius:16px;font-style:italic;font-size:17px;max-width:88vw;text-align:center;box-shadow:0 12px 30px var(--shadow);animation:toast .5s cubic-bezier(.2,1.4,.4,1) both}
+.toast.out{animation:toastout .3s forwards}
+@keyframes toast{from{opacity:0;transform:translate(-50%,24px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes toastout{to{opacity:0;transform:translate(-50%,12px)}}
+.spark{position:fixed;z-index:80;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;color:var(--rose)}
+.levelup{position:fixed;inset:0;z-index:60;background:rgba(10,11,15,.94);display:grid;place-items:center;text-align:center;padding:24px;animation:fade .3s;overflow:hidden}
+.levelup .rays{position:absolute;left:50%;top:42%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(rgba(207,159,98,.09) 0 6deg,transparent 6deg 18deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);animation:rot 30s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.levelup>div{position:relative}
+.levelup .medal{width:150px;height:150px;margin:0 auto 26px;animation:stamp .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(2.4) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.levelup h2{font-weight:700;font-size:clamp(32px,9vw,46px);margin:4px 0 10px}
+.levelup p{font-style:italic;color:var(--ink2);margin:0 0 30px;font-size:19px}
+.medal{position:relative;display:grid;place-items:center}
+.medal svg{position:absolute;inset:0;width:100%;height:100%}
+.medal b{position:relative;font:600 1em/1 Cinzel,serif;color:var(--gold)}
+.ranks{display:grid;gap:12px}
+.rk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;border-radius:20px}
+.rk .medal{width:56px;height:56px;font-size:18px}
+.rk h3{font-size:18px}
+.rk small{color:var(--ink2);font-style:italic;font-size:16px}
+.meter{height:4px;border-radius:2px;background:#2b2d36;margin:8px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:2px;transition:width 1s cubic-bezier(.2,.9,.3,1)}
+.scribe-hero{text-align:center;padding:calc(env(safe-area-inset-top,0px) + 30px) 0 26px}
+.scribe-hero .medal{width:120px;height:120px;font-size:40px;margin:16px auto 18px}
+.scribe-hero h1{font-weight:700;font-size:clamp(30px,8.5vw,42px)}
+.note{font-size:16px;color:var(--ink2);font-style:italic}
+.busy{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .8s linear infinite;vertical-align:-2px}
+.hidden-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.wiggle{animation:wiggle .5s}
+@keyframes wiggle{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="medal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#1c1e27" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1 3.2" opacity=".8"/><path d="M50 4l2.5 7.5L50 14l-2.5-2.5zM50 96l2.5-7.5L50 86l-2.5 2.5zM4 50l7.5 2.5L14 50l-2.5-2.5zM96 50l-7.5 2.5L86 50l2.5-2.5z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5.5c3-1.4 6.2-1.3 9.5.8 3.3-2.1 6.5-2.2 9.5-.8v13.2c-3-1.4-6.2-1.3-9.5.8-3.3-2.1-6.5-2.2-9.5-.8zM12 6.3v13.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-scribe" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="15.5" cy="9.5" r="1.8"/><path d="M4 17l5-5 4 4 2-2 5 4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3l1.6 5.4L17 10l-5.4 1.6L10 17l-1.6-5.4L3 10l5.4-1.6zM18 3l.8 2.2L21 6l-2.2.8L18 9l-.8-2.2L15 6l2.2-.8zM18 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 11.5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-dia" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8l4 4-4 4-4-4z"/></symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 3C12 4 7 9 5 17l-1 4 2-3c2-1 5-1 7-3h-3l5-2-2-1 4-2c2-2 3-5 3-7z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="view" id="v-home">
+    <div class="wrap">
+      <header class="top">
+        <div><p class="eyebrow">Grimoire</p><h1>Votre grimoire.</h1></div>
+        <button class="addbtn" type="button" id="topadd" aria-label="Nouvelle entrée"><svg class="ico"><use href="#i-plus"/></svg></button>
+      </header>
+      <p class="lead" id="h-lead">Le registre très sérieux de toutes les choses. Absolument toutes.</p>
+      <div class="search" id="searchbox"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chercher une page…" autocomplete="off" aria-label="Chercher une page"></div>
+      <div id="moon"></div>
+      <div id="portrait"></div>
+      <div class="chips" id="chips" aria-label="Catégories"></div>
+      <div id="catedit" class="catedit"></div>
+      <div id="home-body"></div>
+    </div>
+  </section>
+  <section class="view" id="v-fiche" hidden></section>
+  <section class="view" id="v-capture" hidden><div class="wrap" id="cap-body"></div></section>
+  <section class="view" id="v-scribe" hidden><div class="wrap" id="scribe-body"></div></section>
+</main>
+
+<nav class="bar" aria-label="Navigation">
+  <button class="tab on" id="t-home" type="button"><svg class="ico"><use href="#i-book"/></svg>Grimoire</button>
+  <button class="tab" id="t-cap" type="button" aria-label="Consigner une chose"><span class="ring"><svg class="ico"><use href="#i-quill"/></svg></span>Consigner</button>
+  <button class="tab" id="t-scribe" type="button"><svg class="ico"><use href="#i-scribe"/></svg>Scribe</button>
+</nav>
+
+<input class="hidden-input" type="file" id="f-cam" accept="image/*" capture="environment">
+<input class="hidden-input" type="file" id="f-gal" accept="image/*">
+<input class="hidden-input" type="file" id="f-imp" accept="application/json,.json">
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return(d===1?'1er':d)+' '+MOIS[m-1]+' '+y};
+const plural=(n,a,b)=>n+' '+(n>1?b:a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const ico=(id,cls='ico')=>`<svg class="${cls}"><use href="#${id}"/></svg>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Petites folies ---------- */
+const SAVE_QUIPS=['Consigné. Le grimoire frémit d’aise.','Une chose de plus. L’univers est un peu mieux rangé.','Les archivistes célestes applaudissent poliment.','Encre sèche. Réputation intacte.','Le grimoire a pris note, un sourcil levé.','Spécimen accepté. Il ne s’en remettra pas.'];
+const QUOTES=['Nommer une chose, c’est l’apprivoiser un peu.','Tout est spécimen pour qui regarde assez longtemps.','Le savoir ultime commence souvent par une tasse.','Ce qui est consigné ne disparaît jamais tout à fait.','Il n’existe pas de petite chose, seulement de petits grimoires.','Le monde est vaste. Le grimoire est patient.'];
+const MOON_QUIPS=['La lune vous a vu. Elle ne dira rien.','Elle tourne. Vous l’avez fait tourner. Bravo.','Ne recommencez pas. Elle a le tournis.','La lune note votre insistance dans son propre grimoire.'];
+const LEADS=['Le registre très sérieux de toutes les choses. Absolument toutes.','Un inventaire solennel du monde, une tasse à la fois.','Ici, un pigeon a autant de dignité qu’une comète.'];
+const buzz=(p=12)=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function burst(x,y,n=14,color){if(reduce)return;for(let i=0;i<n;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','spark');s.innerHTML='<use href="#i-star"/>';s.style.left=x+'px';s.style.top=y+'px';s.style.color=color||(i%3?'var(--rose)':'var(--gold)');document.body.appendChild(s);
+ const a=Math.random()*Math.PI*2,d=50+Math.random()*90,sc=.4+Math.random()*.9;
+ s.animate([{transform:'translate(0,0) scale(0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(${sc}) rotate(${Math.random()*180}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d*1.2+30}px) scale(0)`,opacity:0}],{duration:800+Math.random()*400,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
+const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);const s=document.createElement('span');s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)});
+document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.tab,.row,.addbtn,.plate'))buzz(8)},true);
+
+/* ---------- La lune de ce soir ---------- */
+function moonPhase(d=new Date()){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);const age=(((d-ref)/864e5)%syn+syn)%syn;const illum=(1-Math.cos(2*Math.PI*age/syn))/2;
+ const names=['Nouvelle lune','Premier croissant','Premier quartier','Gibbeuse croissante','Pleine lune','Gibbeuse décroissante','Dernier quartier','Dernier croissant'];
+ const lines=['La lune est absente. Les objets en profitent pour bouger.','Lune naissante. Idéale pour consigner de petites choses.','Demi-lune. Les tasses sont à moitié pleines.','Lune gibbeuse. Les saladiers sont nerveux.','Pleine lune. Les champignons chuchotent.','La lune décroît. Ranger un tiroir est recommandé.','Dernier quartier. Les chaussettes disparaissent par paires impaires.','Fin de cycle. Le grimoire baille discrètement.'];
+ const i=Math.floor((age/syn)*8+.5)%8;return{age,syn,illum,name:names[i],line:lines[i],waxing:age<syn/2}}
+function moonSVG(p,size=100){const r=40,cx=50,cy=50,k=Math.cos(2*Math.PI*p.age/p.syn);const rx=Math.abs(k)*r;
+ let lit;if(p.illum<.02)lit='';else if(p.illum>.98)lit=`<circle cx="50" cy="50" r="${r}" fill="url(#mlit)"/>`;
+ else{lit=`<path d="M50 ${cy-r}A${r} ${r} 0 0 1 50 ${cy+r}A${rx} ${r} 0 0 ${k>0?0:1} 50 ${cy-r}Z" fill="url(#mlit)" ${p.waxing?'':'transform="translate(100 0) scale(-1 1)"'}/>`}
+ return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs><radialGradient id="mdark" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#2a4c58"/><stop offset="1" stop-color="#0c1a20"/></radialGradient><radialGradient id="mlit" cx=".65" cy=".4" r=".75"><stop offset="0" stop-color="#f8dcac"/><stop offset=".6" stop-color="#e0aa6c"/><stop offset="1" stop-color="#a8703f"/></radialGradient><clipPath id="mclip"><circle cx="50" cy="50" r="${r}"/></clipPath></defs>
+ <circle cx="50" cy="50" r="${r}" fill="url(#mdark)"/><g clip-path="url(#mclip)">${lit}<g fill="#000" opacity=".22"><circle cx="38" cy="36" r="8"/><circle cx="58" cy="60" r="6"/><circle cx="64" cy="34" r="4"/><circle cx="34" cy="62" r="5"/><circle cx="72" cy="52" r="3"/><circle cx="46" cy="74" r="3.5"/></g></g></svg>`}
+
+/* ---------- Catégories et rangs ---------- */
+const BASE=[
+ {k:'Animaux',de:'des bêtes',c:'#c87b8e',subs:['Oiseaux','Mammifères','Insectes','Poissons','Reptiles et amphibiens','Autres bêtes']},
+ {k:'Plantes',de:'des plantes',c:'#4f9b86',subs:['Fleurs','Arbres','Herbes et feuillages','Fruits et graines']},
+ {k:'Champignons',de:'des champignons',c:'#a77fb0',subs:['Comestibles','Mystérieux']},
+ {k:'Mets',de:'des mets',c:'#cf9f62',subs:['Plats','Fruits et légumes','Douceurs','Boissons']},
+ {k:'Objets',de:'des objets',c:'#7f9bc4',subs:['Maison','Cuisine','Outils','Véhicules','Vêtements','Instruments']},
+ {k:'Lieux',de:'des lieux',c:'#a9a3ab',subs:['Monuments','Paysages','Bâtisses']},
+ {k:'Phénomènes',de:'des phénomènes',c:'#6fb6c8',subs:['Ciel','Météo','Lumières']},
+ {k:'Curiosités',de:'des curiosités',c:'#d6b25e',subs:['Gens','Inclassables']}];
+const TINTS=['#c79ad0','#79b8a8','#d9927a','#9fb46f','#d78fa3','#8ea0dc'];
+let custom=[],CATS=[...BASE];
+const setCats=()=>{CATS=[...BASE,...custom]};
+const deOf=n=>'des '+n.trim().toLowerCase();
+const catOf=k=>CATS.find(c=>c.k===k)||{k,de:deOf(String(k)),c:'#a9a3ab',subs:[]};
+const need=n=>Math.round(10*1.2**(n-1));
+const levelOf=count=>{let l=1,r=count;while(r>=need(l)){r-=need(l);l++}return{l,r,n:need(l)}};
+const RANKS=['Novice','Apprenti','Initié','Adepte','Érudit','Savant','Mage','Grand mage','Archimage'];
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+const rank=l=>l<=9?RANKS[l-1]:'Archimage '+(ROM[l-9]||l-8);
+const roman=l=>ROM[l-1]||String(l);
+const medal=(color,txt,cls='medal')=>`<div class="${cls}" style="color:${color}"><svg><use href="#medal"/></svg><b>${esc(txt)}</b></div>`;
+const RANK_LINES=['Votre quête ne fait que commencer. Les tasses vous attendent.','On murmure votre nom dans les placards.','Les pigeons commencent à vous éviter, par respect.','Vous savez désormais distinguer un bol d’un saladier. Presque.','Les savants vous écrivent. Vous ne répondez pas.','Le grimoire vous tutoie.','Les objets se tiennent droits quand vous passez.','Votre ombre consigne des choses sans vous.','Plus rien ne vous échappe. Pas même les miettes.'];
+
+/* ---------- Stockage (IndexedDB, repli en mémoire) ---------- */
+let db=null;const mem={fiches:new Map(),photos:new Map(),meta:new Map()};
+const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('grimoire',2);r.onupgradeneeded=()=>{const d=r.result;for(const n of ['fiches','photos','meta'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(store,mode,fn)=>new Promise((res,rej)=>{const t=db.transaction(store,mode);let out;const q=fn(t.objectStore(store));if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)});
+/* Toute la persistance passe par Store : c'est ici qu'on branchera Supabase (comptes + stockage des photos). */
+const Store={
+ all:()=>db?tx('fiches','readonly',s=>s.getAll()):Promise.resolve([...mem.fiches.values()]),
+ put:f=>db?tx('fiches','readwrite',s=>s.put(f)):Promise.resolve(mem.fiches.set(f.id,f)),
+ del:id=>db?tx('fiches','readwrite',s=>s.delete(id)):Promise.resolve(mem.fiches.delete(id)),
+ putPhoto:(id,blob)=>db?tx('photos','readwrite',s=>s.put({id,blob})):Promise.resolve(mem.photos.set(id,{id,blob})),
+ getPhoto:id=>db?tx('photos','readonly',s=>s.get(id)):Promise.resolve(mem.photos.get(id)),
+ delPhoto:id=>db?tx('photos','readwrite',s=>s.delete(id)):Promise.resolve(mem.photos.delete(id)),
+ getMeta:id=>db?tx('meta','readonly',s=>s.get(id)):Promise.resolve(mem.meta.get(id)),
+ putMeta:o=>db?tx('meta','readwrite',s=>s.put(o)):Promise.resolve(mem.meta.set(o.id,o))};
+const saveCats=()=>Store.putMeta({id:'cats',list:custom});
+const urls=new Map();
+async function photoURL(id){if(urls.has(id))return urls.get(id);const r=await Store.getPhoto(id);if(!r)return'';const u=URL.createObjectURL(r.blob);urls.set(id,u);return u}
+function hydrate(root){root.querySelectorAll('img[data-photo]').forEach(async im=>{im.src=await photoURL(im.dataset.photo)})}
+
+let fiches=[],filter='',query='';
+const counts=()=>{const m={};CATS.forEach(c=>m[c.k]=0);fiches.forEach(f=>{m[f.cat]=(m[f.cat]||0)+f.variants.length});return m};
+const specNo=f=>String(fiches.slice().sort((a,b)=>a.created-b.created).indexOf(f)+1).padStart(3,'0');
+
+/* ---------- Navigation ---------- */
+let cur={v:'home'};
+function show(state,push=true){cur=state;['home','fiche','capture','scribe'].forEach(v=>{const el=$('#v-'+v);el.hidden=v!==state.v;if(v===state.v){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});
+ $('#t-home').classList.toggle('on',state.v==='home'||state.v==='fiche');$('#t-scribe').classList.toggle('on',state.v==='scribe');$('#t-cap').classList.toggle('on',state.v==='capture');
+ if(push){try{history.pushState(state,'')}catch(e){}}
+ if(state.v==='home')renderHome();if(state.v==='fiche')renderFiche(state.id);if(state.v==='scribe')renderScribe();
+ window.scrollTo(0,0)}
+addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(s.v==='capture'&&!cap)return show({v:'home'},false);show(s,false)});
+$('#t-home').onclick=()=>show({v:'home'});
+$('#t-scribe').onclick=()=>show({v:'scribe'});
+$('#t-cap').onclick=()=>newEntry(null);
+$('#topadd').onclick=()=>newEntry(null);
+
+function toast(msg){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)},2800)}
+function sheet(html,bind){const s=document.createElement('div');s.className='sheet';s.innerHTML='<div><div class="grab"></div>'+html+'</div>';s.addEventListener('click',e=>{if(e.target===s)close()});
+ const close=()=>{const p=s.firstChild;p.style.transition='transform .25s';p.style.transform='translateY(100%)';s.style.transition='opacity .25s';s.style.opacity=0;setTimeout(()=>s.remove(),250)};s.close=close;
+ document.body.appendChild(s);bind&&bind(s);return s}
+
+/* ---------- Nouvelle entrée ---------- */
+function newEntry(fid){capFor=fid;const f=fid&&fiches.find(x=>x.id===fid);
+ sheet(`<p class="eyebrow">${f?'Nouvelle variante':'Nouvelle entrée'}</p><p class="lead">${f?'Une autre forme de « '+esc(f.name)+' » ?':'Qu’allez-vous consigner ?'}</p><div class="rows">
+ <button class="row" type="button" id="s-cam" style="--i:0"><span class="tile">${ico('i-cam')}</span><span><h3>Photographier</h3><small>→ L’œil du grimoire</small></span>${ico('i-next')}</button>
+ <button class="row" type="button" id="s-gal" style="--i:1"><span class="tile">${ico('i-img')}</span><span><h3>Depuis la galerie</h3><small>→ Une image déjà prise</small></span>${ico('i-next')}</button>
+ ${f?'':`<button class="row" type="button" id="s-cat" style="--i:2"><span class="tile">${ico('i-spark')}</span><span><h3>Catégorie</h3><small>→ Inventer une famille de choses</small></span>${ico('i-next')}</button>`}</div>`,s=>{
+ s.querySelector('#s-cam').onclick=()=>{s.remove();$('#f-cam').value='';$('#f-cam').click()};
+ s.querySelector('#s-gal').onclick=()=>{s.remove();$('#f-gal').value='';$('#f-gal').click()};
+ const sc=s.querySelector('#s-cat');if(sc)sc.onclick=()=>{s.remove();newCategory(c=>{filter=c.k;show({v:'home'})})}})}
+
+/* ---------- Catégories libres ---------- */
+function newCategory(done){sheet(`<h2>Nouvelle catégorie.</h2><p class="lead">Toute chose mérite une famille. Même les grimaces.</p><label class="field"><span>Son nom</span><input id="nc-n" placeholder="ex. Potions, Panneaux bizarres" autocomplete="off"></label><label class="field"><span>Sous-catégories</span><input id="nc-s" placeholder="facultatif, séparées par des virgules" autocomplete="off"></label><p class="note" id="nc-e"></p><button class="btn wide" type="button" id="nc-ok">Créer</button>`,s=>{
+ const n=s.querySelector('#nc-n');setTimeout(()=>n.focus(),300);
+ s.querySelector('#nc-ok').onclick=async e=>{const name=n.value.trim().replace(/^./,c=>c.toUpperCase());const er=s.querySelector('#nc-e');
+  if(!name){er.textContent='Une catégorie sans nom ? Le grimoire refuse poliment.';n.classList.add('wiggle');setTimeout(()=>n.classList.remove('wiggle'),500);return}
+  if(CATS.some(c=>c.k.toLowerCase()===name.toLowerCase())){er.textContent='Cette famille existe déjà.';return}
+  const c={k:name,de:deOf(name),c:TINTS[custom.length%TINTS.length],subs:s.querySelector('#nc-s').value.split(',').map(x=>x.trim()).filter(Boolean),custom:true};
+  custom.push(c);setCats();await saveCats();burst(...center(e.currentTarget));s.close();toast('La famille « '+name+' » rejoint le grimoire.');done&&done(c)}})}
+function editCategory(c){sheet(`<h2>${esc(c.k)}.</h2><label class="field"><span>Nom</span><input id="ec-n" value="${esc(c.k)}"></label><label class="field"><span>Sous-catégories</span><input id="ec-s" value="${esc(c.subs.join(', '))}"></label><p class="note" id="ec-e"></p><div class="acts"><button class="btn" type="button" id="ec-ok">Enregistrer</button><button class="btn danger" type="button" id="ec-d">Supprimer</button></div>`,s=>{
+ s.querySelector('#ec-ok').onclick=async()=>{const name=s.querySelector('#ec-n').value.trim().replace(/^./,x=>x.toUpperCase());if(!name)return;
+  if(name!==c.k&&CATS.some(x=>x.k.toLowerCase()===name.toLowerCase())){s.querySelector('#ec-e').textContent='Ce nom est déjà pris.';return}
+  for(const f of fiches.filter(f=>f.cat===c.k)){f.cat=name;await Store.put(f)}if(filter===c.k)filter=name;
+  c.k=name;c.de=deOf(name);c.subs=s.querySelector('#ec-s').value.split(',').map(x=>x.trim()).filter(Boolean);await saveCats();s.close();renderHome()};
+ const d=s.querySelector('#ec-d');d.onclick=async()=>{const used=fiches.filter(f=>f.cat===c.k).length;if(used){s.querySelector('#ec-e').textContent='Elle abrite encore '+plural(used,'page','pages')+'. Déplacez-les d’abord.';return}
+  if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Vraiment ?';return}custom=custom.filter(x=>x!==c);setCats();await saveCats();if(filter===c.k)filter='';s.close();renderHome()}})}
+
+/* ---------- Accueil ---------- */
+function renderHome(){
+ const m=counts(),tot=Object.values(m).reduce((a,b)=>a+b,0);
+ $('#h-lead').textContent=LEADS[new Date().getDate()%LEADS.length];
+ const p=moonPhase();
+ $('#moon').innerHTML=`<div class="card moon-card"><button class="moon-btn" type="button" id="moonbtn" aria-label="Faire tourner la lune">${moonSVG(p)}</button><div><p class="eyebrow">La lune ce soir</p><h2>${esc(p.name)}</h2><div class="pct">${Math.round(p.illum*100)} % illuminée</div><p>${esc(p.line)}</p></div></div>`;
+ let mc=0;$('#moonbtn').onclick=e=>{const b=e.currentTarget;b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');burst(...center(b),10,'var(--gold)');toast(MOON_QUIPS[Math.min(mc++,MOON_QUIPS.length-1)])};
+ const best=CATS.map(c=>({c,L:levelOf(m[c.k]),n:m[c.k]})).sort((a,x)=>x.L.l-a.L.l||x.n-a.n)[0];
+ const bestTitle=best&&best.n?rank(best.L.l)+' '+best.c.de:'Scribe sans titre';
+ const ranksSum=CATS.reduce((a,c)=>a+levelOf(m[c.k]).l-1,0);
+ $('#portrait').innerHTML=`<div class="card portrait"><svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="40"/></g><path d="M100 50 150 140H50z" fill="var(--rose)" opacity=".35"/></svg><p class="eyebrow">Portrait du scribe</p><h2>${esc(bestTitle)}</h2><p class="lead">${esc(RANK_LINES[Math.min((best?best.L.l:1)-1,8)])}</p><div class="stats"><div><small>Pages</small><b>${fiches.length}</b></div><div><small>Images</small><b>${tot}</b></div><div><small>Rangs</small><b>${ranksSum}</b></div></div></div>`;
+ $('#chips').innerHTML=`<button type="button" class="chip all ${filter?'':'on'}" data-c="">Tout</button>`+CATS.map(c=>`<button type="button" class="chip ${filter===c.k?'on':''}" data-c="${esc(c.k)}">${esc(c.k)}${m[c.k]?` <i>${m[c.k]}</i>`:''}</button>`).join('')+`<button type="button" class="chip new" id="chipnew">+ Catégorie</button>`;
+ $('#chips').querySelectorAll('.chip[data-c]').forEach(b=>b.onclick=()=>{filter=b.dataset.c;renderHome();const on=$('#chips .chip.on');on&&on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
+ $('#chipnew').onclick=()=>newCategory(c=>{filter=c.k;renderHome()});
+ const fc=filter&&catOf(filter);$('#catedit').innerHTML=fc&&fc.custom?`<button class="link" type="button" id="ce">Modifier la catégorie</button>`:'';if($('#ce'))$('#ce').onclick=()=>editCategory(fc);
+ $('#searchbox').hidden=!fiches.length;
+ const body=$('#home-body');
+ if(!fiches.length){$('#chips').hidden=true;body.innerHTML=`<div class="card empty"><svg class="ico q"><use href="#i-quill"/></svg><h2>Rien de consigné encore.</h2><p>Commencez par une chose de votre journée. Une tasse, un pigeon, un nuage qui ressemble à un chien.</p><div class="acts"><button class="btn" type="button" id="e-cap">Consigner</button><button class="btn ghost" type="button" id="e-demo">Voir des exemples</button></div></div>`;
+  $('#e-cap').onclick=()=>newEntry(null);$('#e-demo').onclick=seedDemo;return}
+ $('#chips').hidden=false;
+ const q=query.trim().toLowerCase();
+ const list=fiches.filter(f=>(!filter||f.cat===filter)&&(!q||(f.name+' '+f.sub+' '+f.variants.map(v=>v.name).join(' ')).toLowerCase().includes(q))).sort((a,b)=>b.updated-a.updated);
+ body.innerHTML=`<p class="eyebrow dim">${plural(list.length,'spécimen révélé','spécimens révélés')}</p>`+(list.length?`<div class="gallery">${list.map((f,i)=>`<button type="button" class="plate" style="--i:${i}" data-id="${esc(f.id)}"><img alt="" data-photo="${esc(f.variants[0]?.photo||'')}"><span class="num">N° ${specNo(f)}</span>${f.variants.length>1?`<span class="n">${f.variants.length}</span>`:''}<span class="cap"><h3>${esc(f.name)}</h3><small>${esc(f.sub||f.cat)}</small></span></button>`).join('')}</div>`
+  :`<p class="note">Aucune page ne correspond. Le monde est pourtant vaste.</p>`);
+ body.querySelectorAll('.plate').forEach(b=>b.onclick=()=>show({v:'fiche',id:b.dataset.id}));
+ hydrate(body)}
+$('#q').addEventListener('input',e=>{query=e.target.value;renderHome()});
+
+/* ---------- Page d'une chose ---------- */
+function renderFiche(id){
+ const f=fiches.find(x=>x.id===id);const b=$('#v-fiche');if(!f){show({v:'home'},false);return}
+ const c=catOf(f.cat);
+ b.innerHTML=`<div class="hero"><div class="car" id="car">${f.variants.map((v,i)=>`<div class="slide"><img alt="${esc(v.name||f.name)}" data-photo="${esc(v.photo)}"></div>`).join('')}</div>
+  <button class="ibtn close" type="button" id="fb" aria-label="Fermer">${ico('i-close')}</button>
+  ${f.variants.length>1?`<div class="dots" id="dots">${f.variants.map((v,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+ <div class="wrap fiche"><p class="meta" id="meta"></p><p class="eyebrow">${esc(f.cat)}${f.demo?' · exemple':''}</p><h1>${esc(f.name)}</h1><p class="by" id="vname"></p>
+ <div class="facts"><div><small>${ico('i-moon')}Vu le</small><b id="fd"></b></div><div><small>${ico('i-pin')}Lieu</small><b id="fl"></b></div><div><small>${ico('i-dia')}Famille</small><b>${esc(f.sub||f.cat)}</b></div><div><small>${ico('i-star')}Spécimen</small><b>N° ${specNo(f)}</b></div></div>
+ <div id="vnote"></div>
+ <p class="eyebrow">La définition savante</p><div id="wiki">${wikiHTML(f)}</div>
+ <div class="meaning"><p class="eyebrow">La définition du sorcier</p><textarea class="sorcier" id="sorc" rows="3" placeholder="Que dit le sorcier de cette chose ? Une tasse à cœurs, par exemple, invoque la magie de l’amour et des boissons chaudes.">${esc(f.sorcier||'')}</textarea><div class="saved" id="svd"></div></div>
+ <button class="btn outline wide" type="button" id="addv">${ico('i-star')}Ajouter une variante</button>
+ <div class="acts"><button class="btn ghost small" type="button" id="editf">Modifier la page</button><button class="btn ghost small" type="button" id="editv">Modifier l’image</button></div>
+ <p class="quote">« ${esc(QUOTES[hash(f.id)%QUOTES.length])} »<small>Proverbe du scribe</small></p></div>`;
+ hydrate(b);
+ const car=$('#car');let idx=0;
+ const setSlide=i=>{idx=i;const v=f.variants[i]||f.variants[0];if(!v)return;
+  $('#meta').textContent=[v.date?fmtDate(v.date):'',v.place].filter(Boolean).join(' · ')||'Date inconnue';
+  $('#vname').textContent=v.name?v.name:(f.variants.length>1?'La forme originelle':'Consigné par le scribe');
+  $('#fd').textContent=v.date?fmtDate(v.date):'—';$('#fl').textContent=v.place||'Quelque part';
+  $('#vnote').innerHTML=v.note?`<p class="vnote">${esc(v.note)}</p>`:'';
+  document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i))};
+ setSlide(0);
+ car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==idx){setSlide(i);buzz(5)}},{passive:true});
+ car.tabIndex=0;car.addEventListener('keydown',e=>{const go=i=>car.scrollTo({left:Math.max(0,Math.min(f.variants.length-1,i))*car.clientWidth,behavior:'smooth'});if(e.key==='ArrowLeft')go(idx-1);if(e.key==='ArrowRight')go(idx+1)});
+ $('#fb').onclick=()=>history.state&&history.state.v==='fiche'&&history.length>1?history.back():show({v:'home'});
+ const ta=$('#sorc');const grow=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};grow();
+ let tmr;ta.addEventListener('input',e=>{grow();clearTimeout(tmr);$('#svd').textContent='…';tmr=setTimeout(async()=>{f.sorcier=e.target.value;f.updated=Date.now();await Store.put(f);$('#svd').innerHTML=ico('i-star')+'Consigné à l’encre'},700)});
+ bindWiki(f);
+ $('#addv').onclick=()=>newEntry(f.id);
+ $('#editf').onclick=()=>editFiche(f);
+ $('#editv').onclick=()=>editVariant(f,f.variants[idx])}
+function wikiHTML(f){
+ if(f.wiki&&f.wiki.text)return `<p class="scene">${esc(f.wiki.text)}</p><p class="src">Selon <a href="${esc(f.wiki.url)}" target="_blank" rel="noopener">Wikipédia, « ${esc(f.wiki.title)} »</a>. <button class="link" type="button" id="wre">Changer</button></p>`;
+ return `<p class="src">Les savants n’ont encore rien dit.</p><button class="btn outline wide" type="button" id="wget">${ico('i-search')}Consulter Wikipédia</button>`}
+function bindWiki(f){
+ const box=$('#wiki');
+ const get=async title=>{box.innerHTML='<p class="src"><span class="busy"></span> Le grimoire consulte les savants…</p>';
+  try{f.wiki=await wikiSummary(title);f.wikiTitle=f.wiki.title;f.updated=Date.now();await Store.put(f)}catch(e){box.innerHTML='<p class="src">Les savants sont injoignables. Réessayez plus tard.</p>';return}
+  box.innerHTML=wikiHTML(f);bindWiki(f)};
+ if($('#wget'))$('#wget').onclick=()=>get(f.wikiTitle||f.name);
+ if($('#wre'))$('#wre').onclick=()=>pickArticle(f.name,t=>get(t))}
+function pickArticle(q,cb){sheet(`<h2>Quel article ?</h2><label class="field"><span>Chercher dans Wikipédia</span><input id="pa-q" type="search" value="${esc(q)}"></label><div class="rows" id="pa-r"></div>`,s=>{
+ const inp=s.querySelector('#pa-q'),out=s.querySelector('#pa-r');let t;
+ const run=async()=>{out.innerHTML='<p class="src"><span class="busy"></span></p>';try{const r=await wikiSearch(inp.value);out.innerHTML=r.length?r.map((x,i)=>`<button class="row" style="--i:${i};grid-template-columns:minmax(0,1fr) 20px" type="button"><span><h3>${esc(x)}</h3></span>${ico('i-next')}</button>`).join(''):'<p class="src">Rien trouvé.</p>';out.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{s.close();cb(r[i])})}catch(e){out.innerHTML='<p class="src">Wikipédia est injoignable.</p>'}};
+ inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,350)});run()})}
+
+function catFields(cat,sub){return `<div class="row2"><label class="field"><span>Catégorie</span><select id="x-cat">${CATS.map(c=>`<option ${c.k===cat?'selected':''}>${esc(c.k)}</option>`).join('')}<option value="__new">+ Nouvelle…</option></select></label><label class="field"><span>Famille</span><input id="x-sub" list="x-subs" value="${esc(sub||'')}" autocomplete="off" placeholder="facultatif"><datalist id="x-subs"></datalist></label></div>`}
+function bindCat(s){const sel=s.querySelector('#x-cat'),dl=s.querySelector('#x-subs');let prev=sel.value;
+ const fill=()=>{if(sel.value==='__new'){sel.value=prev;newCategory(c=>{const o=document.createElement('option');o.textContent=c.k;sel.insertBefore(o,sel.lastElementChild);sel.value=c.k;prev=c.k;sel.dispatchEvent(new Event('change'))});return}
+  prev=sel.value;const own=[...new Set(fiches.filter(f=>f.cat===sel.value).map(f=>f.sub).filter(Boolean))];dl.innerHTML=[...new Set([...catOf(sel.value).subs,...own])].map(x=>`<option value="${esc(x)}">`).join('')};
+ sel.onchange=fill;fill()}
+
+function editFiche(f){sheet(`<h2>Modifier la page.</h2><label class="field"><span>Nom</span><input id="x-name" value="${esc(f.name)}"></label>${catFields(f.cat,f.sub)}
+ <div class="acts"><button class="btn" type="button" id="x-ok">Enregistrer</button><button class="btn danger" type="button" id="x-del">Brûler la page</button></div>`,s=>{
+ bindCat(s);
+ s.querySelector('#x-ok').onclick=async()=>{const before=counts();f.name=s.querySelector('#x-name').value.trim()||f.name;f.cat=s.querySelector('#x-cat').value;f.sub=s.querySelector('#x-sub').value.trim();f.updated=Date.now();await Store.put(f);s.close();renderFiche(f.id);checkLevel(before)};
+ const del=s.querySelector('#x-del');del.onclick=async e=>{if(del.dataset.sure){burst(...center(del),18,'#e08b8b');for(const v of f.variants)await Store.delPhoto(v.photo);await Store.del(f.id);fiches=fiches.filter(x=>x!==f);s.close();toast('La page est partie en fumée. Paix à ses cendres.');show({v:'home'})}else{del.dataset.sure=1;del.textContent='Vraiment ?';del.classList.add('wiggle')}}})}
+
+function editVariant(f,v){sheet(`<h2>Modifier l’image.</h2><label class="field"><span>Nom de la variante</span><input id="x-vn" value="${esc(v.name||'')}" placeholder="ex. Labrador"></label><div class="row2"><label class="field"><span>Date</span><input id="x-d" type="date" value="${esc(v.date||'')}"></label><label class="field"><span>Lieu</span><input id="x-p" value="${esc(v.place||'')}"></label></div><label class="field"><span>Note du sorcier</span><textarea id="x-n">${esc(v.note||'')}</textarea></label>
+ <div class="acts"><button class="btn" type="button" id="x-ok">Enregistrer</button>${f.variants.length>1?'<button class="btn ghost" type="button" id="x-cover">En couverture</button><button class="btn danger" type="button" id="x-del">Retirer</button>':''}</div>`,s=>{
+ s.querySelector('#x-ok').onclick=async()=>{v.name=s.querySelector('#x-vn').value.trim();v.date=s.querySelector('#x-d').value;v.place=s.querySelector('#x-p').value.trim();v.note=s.querySelector('#x-n').value.trim();f.updated=Date.now();await Store.put(f);s.close();renderFiche(f.id)};
+ const cv=s.querySelector('#x-cover');if(cv)cv.onclick=async()=>{f.variants=[v,...f.variants.filter(x=>x!==v)];await Store.put(f);s.close();renderFiche(f.id)};
+ const del=s.querySelector('#x-del');if(del)del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Vraiment ?';return}f.variants=f.variants.filter(x=>x!==v);await Store.delPhoto(v.photo);await Store.put(f);s.close();renderFiche(f.id)}})}
+
+/* ---------- Capture ---------- */
+let cap=null,capFor=null;
+$('#f-cam').onchange=e=>e.target.files[0]&&startCapture(e.target.files[0],true);
+$('#f-gal').onchange=e=>e.target.files[0]&&startCapture(e.target.files[0],false);
+function loadImage(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=u})}
+async function squareJpeg(file,size=640){const im=await loadImage(file);const w=im.naturalWidth,h=im.naturalHeight,s=Math.min(w,h),o=Math.min(size,s);const c=document.createElement('canvas');c.width=c.height=o;c.getContext('2d').drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,o,o);URL.revokeObjectURL(im.src);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.72));return{blob,canvas:c}}
+async function startCapture(file,live){
+ let sq;try{sq=await squareJpeg(file)}catch(e){toast('Cette image refuse de se laisser lire.');return}
+ cap={blob:sq.blob,canvas:sq.canvas,url:URL.createObjectURL(sq.blob),date:ymd(live?new Date():new Date(file.lastModified||Date.now())),place:'',lat:null,lon:null,wikiTitle:'',guess:null,cat:'Curiosités',sub:'',mode:capFor?'variant':'new',target:capFor};
+ show({v:'capture'});renderCapture();
+ classify(sq.canvas).then(g=>{if(!cap)return;cap.guess=g;if(g){cap.cat=g.cat;cap.sub=g.sub}renderOracle();const sel=$('#x-cat');if(sel&&g&&!cap.touchedCat){sel.value=g.cat;sel.dispatchEvent(new Event('change'));$('#x-sub').value=g.sub;progress()}});
+ if(live)locate()}
+function progress(){if(!cap)return;const st=[true,!!($('#x-name')&&$('#x-name').value.trim())||cap.mode==='variant',!!($('#x-s')&&$('#x-s').value.trim())];const n=st.filter(Boolean).length;
+ document.querySelectorAll('.steps i').forEach((el,i)=>el.classList.toggle('on',i<n));const sp=$('#stepn');if(sp)sp.textContent='Étape '+n+' sur 3'}
+function renderCapture(){
+ const b=$('#cap-body');
+ b.innerHTML=`<div class="steps"><i class="on"></i><i></i><i></i></div><div class="stepbar"><button type="button" id="cb">${ico('i-back')}</button><span id="stepn">Étape 1 sur 3</span><button type="button" id="cskip">Annuler</button></div>
+ <p class="eyebrow">${cap.mode==='variant'?'Nouvelle variante':'Nouvelle entrée'}</p><h1 style="font-weight:700;font-size:clamp(30px,8.5vw,42px)">Qu’avez-vous vu ?</h1><p class="lead">Nommez-le. Le grimoire se souviendra.</p>
+ <div class="capphoto"><img alt="" src="${cap.url}"><div class="scan" id="scan"></div><span class="size">${Math.round(cap.blob.size/1024)} Ko</span></div>
+ <div class="card oracle" id="oracle"></div>
+ <div class="seg"><button type="button" id="m-new" class="${cap.mode==='new'?'on':''}">Nouvelle page</button><button type="button" id="m-var" class="${cap.mode==='variant'?'on':''}">Variante</button></div>
+ <div id="cap-form"></div>`;
+ const cancel=()=>{cap=null;history.back()};$('#cb').onclick=cancel;$('#cskip').onclick=cancel;
+ $('#m-new').onclick=()=>{cap.mode='new';renderCapture()};
+ $('#m-var').onclick=()=>{if(!fiches.length){toast('Aucune page existante. Commencez par une nouvelle.');return}cap.mode='variant';renderCapture()};
+ renderOracle();
+ const f=$('#cap-form');const tgt=fiches.find(x=>x.id===cap.target);
+ f.innerHTML=`${cap.mode==='variant'?`<label class="field"><span>Page</span><select id="x-tgt">${fiches.slice().sort((a,b)=>a.name.localeCompare(b.name,'fr')).map(x=>`<option value="${esc(x.id)}" ${tgt&&x.id===tgt.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
+ <label class="field"><span>${cap.mode==='variant'?'Nom de la variante':'Son nom'}</span><input id="x-name" autocomplete="off" placeholder="${cap.mode==='variant'?'ex. Labrador':'ex. Héron cendré'}"></label>
+ <div class="sugg" id="sugg"></div>
+ ${cap.mode==='new'?catFields(cap.cat,cap.sub):''}
+ <div class="row2"><label class="field"><span>Date</span><input id="x-d" type="date" value="${esc(cap.date)}"></label><label class="field"><span>Lieu</span><input id="x-p" value="${esc(cap.place)}" placeholder="ex. Bord du canal"></label></div>
+ <label class="field"><span>Vos propres mots</span><textarea id="x-s" placeholder="${cap.mode==='variant'?'Ce que le sorcier dit de cette variante…':'La définition du sorcier…'}"></textarea></label>
+ <button class="btn wide" type="button" id="x-save">Consigner</button>`;
+ if(cap.mode==='new'){bindCat(f);$('#x-cat').addEventListener('change',()=>cap.touchedCat=true)}
+ const nm=$('#x-name');let t;
+ nm.addEventListener('input',()=>{progress();cap.wikiTitle='';clearTimeout(t);const v=nm.value.trim();if(v.length<2){$('#sugg').innerHTML='';return}t=setTimeout(async()=>{try{const r=await wikiSearch(v);if(nm.value.trim()!==v)return;$('#sugg').innerHTML=r.map(x=>`<button type="button">${esc(x)}</button>`).join('');$('#sugg').querySelectorAll('button').forEach((bb,i)=>bb.onclick=()=>{nm.value=r[i];cap.wikiTitle=r[i];$('#sugg').innerHTML='';buzz(6)})}catch(e){}},350)});
+ $('#x-s').addEventListener('input',progress);
+ $('#x-p').addEventListener('input',e=>cap.place=e.target.value);
+ $('#x-save').onclick=saveCapture;progress()}
+function renderOracle(){const o=$('#oracle');if(!o||!cap)return;const g=cap.guess;const sc=$('#scan');if(sc)sc.hidden=g!==null;
+ o.innerHTML=`${ico('i-eye')}<div><p class="eyebrow">L’oracle</p><p>${g===null?'Le grimoire plisse les yeux et examine l’image…':g===false?'L’oracle reste muet. Il fait parfois ça. À vous de nommer la chose.':`L’oracle y voit <b>${esc(g.cat)}${g.sub?' › '+esc(g.sub):''}</b>. Il murmure en langue étrangère : « ${esc(g.label)} ». À vous de trouver son vrai nom.`}</p></div>`}
+
+async function saveCapture(e){
+ const btn=$('#x-save');btn.disabled=true;const pt=center(btn);
+ const name=$('#x-name').value.trim(),date=$('#x-d').value,place=$('#x-p').value.trim(),txt=$('#x-s').value.trim();
+ const before=counts();const vid=uid();await Store.putPhoto(vid,cap.blob);urls.set(vid,cap.url);
+ const v={id:vid,name:'',photo:vid,date,place,lat:cap.lat,lon:cap.lon,note:'',created:Date.now()};let f;
+ if(cap.mode==='variant'){f=fiches.find(x=>x.id===$('#x-tgt').value);v.name=name;v.note=txt;f.variants.push(v);f.updated=Date.now();await Store.put(f)}
+ else{f={id:uid(),name:name||'Chose sans nom',cat:$('#x-cat').value,sub:$('#x-sub').value.trim(),wiki:null,wikiTitle:cap.wikiTitle,sorcier:txt,created:Date.now(),updated:Date.now(),variants:[v]};fiches.push(f);await Store.put(f);
+  if(name)wikiSummary(cap.wikiTitle||name).then(async w=>{if(!w.amb){f.wiki=w;f.wikiTitle=w.title;await Store.put(f);if(cur.v==='fiche'&&cur.id===f.id){const box=$('#wiki');if(box){box.innerHTML=wikiHTML(f);bindWiki(f)}}}}).catch(()=>{})}
+ cap=null;burst(...pt,22);buzz([10,40,20]);
+ history.replaceState({v:'fiche',id:f.id},'');show({v:'fiche',id:f.id},false);
+ if(!checkLevel(before))toast(pick(SAVE_QUIPS))}
+
+function checkLevel(before){const after=counts();for(const c of CATS){const a=levelOf(before[c.k]||0).l,b=levelOf(after[c.k]).l;if(b>a){setTimeout(()=>levelUp(c,b),350);return true}}return false}
+function levelUp(c,l){buzz([20,60,20,60,40]);const d=document.createElement('div');d.className='levelup';
+ d.innerHTML=`<div class="rays"></div><div>${medal(c.c,roman(l),'medal')}<p class="eyebrow">Nouveau rang</p><h2>${esc(rank(l))} ${esc(c.de)}.</h2><p>${esc(RANK_LINES[Math.min(l-1,8)])}</p><button class="btn" type="button">Poursuivre la quête</button></div>`;
+ d.querySelector('.medal').style.fontSize='54px';document.body.appendChild(d);
+ setTimeout(()=>{const m=d.querySelector('.medal');if(m){burst(...center(m),26);burst(...center(m),14,'var(--gold)')}},450);
+ d.querySelector('button').onclick=()=>{d.style.transition='opacity .3s';d.style.opacity=0;setTimeout(()=>d.remove(),300)}}
+
+/* ---------- Oracle local (MobileNet dans le téléphone, gratuit) ---------- */
+let mnP=null;
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+function getModel(){if(!mnP){mnP=(async()=>{await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js');return window.mobilenet.load({version:2,alpha:1})})();mnP.catch(()=>{mnP=null})}return mnP}
+async function classify(canvas){
+ try{const m=await Promise.race([getModel(),new Promise((_,r)=>setTimeout(()=>r('timeout'),25000))]);
+  const preds=await m.classify(canvas,3);const lg=m.infer(canvas,false);const d=await lg.data();lg.dispose();
+  let bi=0;for(let i=1;i<d.length;i++)if(d[i]>d[bi])bi=i;
+  const label=(preds[0]?.className||'').split(',')[0];const[cat,sub]=mapGuess(bi,label);return{cat,sub,label,idx:bi}}
+ catch(e){return false}}
+function mapGuess(i,label){const L=label.toLowerCase();
+ if(i<=6||(i>=389&&i<=397))return['Animaux','Poissons'];
+ if((i>=7&&i<=24)||(i>=80&&i<=100)||(i>=127&&i<=146))return['Animaux','Oiseaux'];
+ if(i>=25&&i<=68)return['Animaux','Reptiles et amphibiens'];
+ if(i>=300&&i<=326)return['Animaux','Insectes'];
+ if((i>=69&&i<=79)||(i>=107&&i<=126)||(i>=327&&i<=329))return['Animaux','Autres bêtes'];
+ if(i>=101&&i<=388)return['Animaux','Mammifères'];
+ if([927,928,929,960].includes(i))return['Mets','Douceurs'];
+ if([966,967,969].includes(i))return['Mets','Boissons'];
+ if(i>=936&&i<=957)return['Mets','Fruits et légumes'];
+ if(i===958||i===998||(i>=984&&i<=990))return['Plantes',(i===985||i===986)?'Fleurs':'Fruits et graines'];
+ if(i>=924&&i<=965)return['Mets','Plats'];
+ if(i>=970&&i<=980)return['Lieux','Paysages'];
+ if(i>=981&&i<=983)return['Curiosités','Gens'];
+ if(i>=991&&i<=997)return['Champignons','Mystérieux'];
+ if(/church|mosque|palace|castle|monastery|obelisk|triumphal|stupa|bell cote|dome|bridge|viaduct|totem|megalith|fountain|planetarium|library|cinema|water tower|beacon|dam|breakwater|pier|tower/.test(L))return['Lieux','Monuments'];
+ if(/barn|boathouse|greenhouse|cottage|shop|restaurant|bakery|bookshop|tobacco|grocery|prison|theater|yurt|tent|mobile home|patio|lakeside|fence|gate/.test(L))return['Lieux','Bâtisses'];
+ if(/car\b|cab|truck|bus|bike|bicycle|tricycle|unicycle|boat|ship|liner|schooner|yawl|catamaran|trimaran|canoe|kayak|gondola|train|locomotive|streetcar|airliner|airship|warplane|motor|tractor|van|scooter|jeep|limousine|convertible|minivan|ambulance|go-kart|moped|snowmobile|wagon|sports car|racer|tank|submarine|space shuttle|forklift|harvester|trailer/.test(L))return['Objets','Véhicules'];
+ if(/cup|mug|teapot|kettle|pot\b|frying|wok|plate|bowl|spatula|ladle|toaster|microwave|refrigerator|stove|shaker|corkscrew|can opener|strainer|caldron|coffeepot|espresso maker|waffle|dishwasher|pitcher|glass|bottle|goblet|saltshaker|dutch oven|crock|rotisserie|tray|dishrag|pepper/.test(L))return['Objets','Cuisine'];
+ if(/shirt|jersey|coat|hat|shoe|boot|sock|dress|gown|jean|cardigan|sweatshirt|apron|bonnet|cap\b|sandal|clog|loafer|tie|kimono|cloak|poncho|stole|pajama|swimming|bikini|vest|mitten|glove|scarf|sombrero|cowboy|helmet|miniskirt|sarong|wig|abaya|fur coat|lab coat|trench|overskirt|hoopskirt|military uniform|suit|mask/.test(L))return['Objets','Vêtements'];
+ if(/guitar|piano|violin|drum|cello|banjo|harp|accordion|flute|trombone|sax|horn|organ|harmonica|maraca|ocarina|chime|gong|marimba|oboe|bassoon|cornet|panpipe|steel drum|upright/.test(L))return['Objets','Instruments'];
+ if(/hammer|screwdriver|saw|shovel|plane|wrench|drill|axe|hatchet|plunger|broom|rule\b|chain|nail|screw|padlock|plow|rake|scythe|lawn mower|carpenter|tool|vise|torch|knot|bucket|ladder/.test(L))return['Objets','Outils'];
+ return['Objets','Maison']}
+
+/* ---------- Lieu : position du téléphone + nom du lieu (OpenStreetMap, gratuit) ---------- */
+function locate(){if(!navigator.geolocation)return;try{navigator.geolocation.getCurrentPosition(async p=>{if(!cap)return;cap.lat=+p.coords.latitude.toFixed(5);cap.lon=+p.coords.longitude.toFixed(5);
+ try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=fr&lat=${cap.lat}&lon=${cap.lon}`);const j=await r.json();const a=j.address||{};const nm=[a.park||a.leisure||a.road||a.suburb||'',a.village||a.town||a.city||a.municipality||''].filter(Boolean).join(', ');
+  if(cap&&nm&&!cap.place){cap.place=nm;const pi=$('#x-p');if(pi&&!pi.value)pi.value=nm}}catch(e){}},()=>{},{enableHighAccuracy:false,timeout:10000,maximumAge:60000})}catch(e){}}
+
+/* ---------- Wikipédia (gratuit) ---------- */
+async function wikiSummary(title){const r=await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.trim().replace(/ /g,'_')));if(!r.ok)throw new Error('wiki');const j=await r.json();
+ return{title:j.title,text:j.type==='disambiguation'?'Ce nom désigne plusieurs choses. Choisissez le bon article.':j.extract,url:j.content_urls?.mobile?.page||('https://fr.wikipedia.org/wiki/'+encodeURIComponent(j.title)),amb:j.type==='disambiguation'}}
+async function wikiSearch(q){const r=await fetch('https://fr.wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&limit=6&namespace=0&search='+encodeURIComponent(q));const j=await r.json();return j[1]||[]}
+
+/* ---------- Scribe ---------- */
+function renderScribe(){
+ const m=counts(),b=$('#scribe-body');const tot=Object.values(m).reduce((a,x)=>a+x,0);
+ const best=CATS.map(c=>({c,L:levelOf(m[c.k]),n:m[c.k]})).sort((a,x)=>x.L.l-a.L.l||x.n-a.n)[0];
+ const hasDemo=fiches.some(f=>f.demo);
+ b.innerHTML=`<header class="scribe-hero"><p class="eyebrow">Scribe</p>${medal(best.n?best.c.c:'var(--rose)',roman(best.L.l))}<h1>${best.n?esc(rank(best.L.l)+' '+best.c.de):'Scribe sans titre'}.</h1><p class="lead">${plural(fiches.length,'page','pages')}, ${plural(tot,'image','images')}. Le grimoire vous observe avec bienveillance.</p></header>
+ <p class="eyebrow dim">Vos rangs</p><div class="ranks">${CATS.map(c=>{const L=levelOf(m[c.k]);return `<div class="card rk">${medal(c.c,roman(L.l))}<div><h3>${esc(rank(L.l)+' '+c.de)}</h3><div class="meter"><i data-w="${Math.round(L.r/L.n*100)}"></i></div><small>${L.r} sur ${L.n} images vers ${esc(rank(L.l+1))}</small></div></div>`}).join('')}</div>
+ <div class="card" style="margin-top:22px"><p class="eyebrow">Le grimoire</p><p class="note" style="margin-top:0">Il vit sur ce téléphone. Exportez-le de temps en temps, les grimoires sont fragiles.</p>
+ <div class="acts"><button class="btn ghost small" type="button" id="exp">Exporter</button><button class="btn ghost small" type="button" id="imp">Importer</button>${hasDemo?'<button class="btn danger small" type="button" id="undemo">Retirer les exemples</button>':''}</div><div id="dl"></div></div>`;
+ requestAnimationFrame(()=>setTimeout(()=>b.querySelectorAll('.meter i').forEach(i=>i.style.width=i.dataset.w+'%'),60));
+ $('#exp').onclick=exportAll;$('#imp').onclick=()=>{$('#f-imp').value='';$('#f-imp').click()};
+ if($('#undemo'))$('#undemo').onclick=async()=>{for(const f of fiches.filter(x=>x.demo)){for(const v of f.variants)await Store.delPhoto(v.photo);await Store.del(f.id)}fiches=fiches.filter(x=>!x.demo);renderScribe();toast('Exemples retirés. Place aux vraies choses.')}}
+const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
+async function exportAll(){const photos={};for(const f of fiches)for(const v of f.variants){const p=await Store.getPhoto(v.photo);if(p)photos[v.photo]=await b64(p.blob)}
+ const blob=new Blob([JSON.stringify({app:'grimoire',v:2,date:Date.now(),cats:custom,fiches,photos})],{type:'application/json'});const u=URL.createObjectURL(blob);
+ $('#dl').innerHTML=`<p class="note"><a style="color:var(--rose)" href="${u}" download="grimoire-${ymd(new Date())}.json">Télécharger la sauvegarde (${Math.round(blob.size/1024)} Ko)</a></p>`;$('#dl a').click()}
+$('#f-imp').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const j=JSON.parse(await file.text());if(j.app!=='grimoire')throw 0;
+ for(const[id,data]of Object.entries(j.photos||{})){const blob=await(await fetch(data)).blob();await Store.putPhoto(id,blob)}
+ for(const c of j.cats||[])if(!CATS.some(x=>x.k===c.k))custom.push(c);setCats();await saveCats();
+ for(const f of j.fiches){await Store.put(f)}fiches=await Store.all();toast(plural(j.fiches.length,'page importée','pages importées'));renderScribe()}catch(err){toast('Ce fichier n’est pas une sauvegarde du grimoire.')}};
+
+/* ---------- Pages d'exemple ---------- */
+async function demoPhoto(name,color,shape){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');
+ const g=x.createRadialGradient(240,200,30,240,240,340);g.addColorStop(0,'#2a2c38');g.addColorStop(1,'#14151c');x.fillStyle=g;x.fillRect(0,0,480,480);
+ x.fillStyle=color;x.strokeStyle=color;x.globalAlpha=.85;x.beginPath();
+ if(shape==='round')x.arc(240,230,120,0,7);else if(shape==='tall')x.ellipse(240,230,78,160,0,0,7);else if(shape==='arc'){x.lineWidth=40;x.arc(240,380,200,Math.PI,0);x.stroke()}else x.rect(120,120,240,220);
+ if(shape!=='arc')x.fill();x.globalAlpha=1;x.fillStyle='#15171e';x.font='600 150px Cinzel, Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillText(name[0],240,shape==='arc'?320:240);
+ x.fillStyle='rgba(236,226,207,.4)';x.font='500 18px Cinzel, serif';x.fillText('P L A N C H E   D ’ E X E M P L E',240,440);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+async function seedDemo(e){if(e&&e.currentTarget)burst(...center(e.currentTarget));try{await document.fonts.ready}catch(err){}
+ const D=[
+  ['Héron cendré','Animaux','Oiseaux','tall','#8aa0b0',[['','2026-03-14','Bord du canal','']],'Grand échassier gris qui juge longuement les poissons avant de les manger.'],
+  ['Chien','Animaux','Mammifères','round','#c87b8e',[['Labrador','2026-05-02','Parc de la Tête d’Or','Mange plus vite que son ombre.'],['Berger allemand','2026-06-20','Chez les voisins','Garde le portail comme un dragon garde son or.']],'Loup domestiqué par la promesse des croquettes.'],
+  ['Tasse','Objets','Cuisine','square','#d78fa3',[['Tasse à cœurs','2026-11-30','Cuisine','Invoque la magie de l’amour et des boissons chaudes.']],'Petit chaudron à anse où l’on fait infuser le courage du matin.'],
+  ['Cèpe de Bordeaux','Champignons','Comestibles','round','#cf9f62',[['','2026-10-11','Forêt','']],'Roi brun des sous-bois, très recherché des sorcières gourmandes.'],
+  ['Coquelicot','Plantes','Fleurs','round','#e06a6a',[['','2026-05-28','Bord de route','']],''],
+  ['Arc-en-ciel','Phénomènes','Ciel','arc','#6fb6c8',[['','2026-04-09','Depuis le balcon','']],'Pont de lumière que nul n’a jamais traversé.'],
+  ['Croissant','Mets','Douceurs','tall','#e0aa6c',[['','2026-12-06','Boulangerie du coin','']],'Lune feuilletée, à consommer avant qu’elle ne décroisse.']];
+ let t=Date.now()-D.length*1000;
+ for(const[name,cat,sub,shape,color,vars,sorc]of D){const f={id:uid(),name,cat,sub,wiki:null,wikiTitle:'',sorcier:sorc,created:t,updated:t,demo:true,variants:[]};t+=1000;
+  for(const[vn,d,p,n]of vars){const id=uid();await Store.putPhoto(id,await demoPhoto(vn||name,color,shape));f.variants.push({id,name:vn,photo:id,date:d,place:p,note:n,created:t})}
+  fiches.push(f);await Store.put(f)}
+ renderHome()}
+
+/* ---------- Démarrage ---------- */
+(async()=>{try{if(window.indexedDB)db=await openDB()}catch(e){db=null}
+ try{fiches=await Store.all()}catch(e){fiches=[]}
+ try{const m=await Store.getMeta('cats');custom=(m&&m.list)||[]}catch(e){custom=[]}
+ setCats();
+ for(const f of fiches){f.updated=f.updated||f.created||0;f.created=f.created||0;f.variants=f.variants||[];if(!CATS.some(c=>c.k===f.cat)){custom.push({k:f.cat,de:deOf(f.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats()}}
+ try{history.replaceState({v:'home'},'')}catch(e){}
+ show({v:'home'},false);
+ try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}})();
+}
+</script>
+</body>
+</html>

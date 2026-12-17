@@ -342,6 +342,84 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .wiggle{animation:wiggle .5s}
 @keyframes wiggle{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ---------- Le grimoire assoiffé ---------- */
+.grim-strip{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;margin:0 0 18px;padding:12px 16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,#231d2b,#1c1e27);color:var(--ink);text-align:left;font:inherit}
+.grim-strip .gi{width:52px;height:44px}
+.grim-strip b{display:block;font:600 15px Cinzel,serif;color:var(--rose)}
+.grim-strip small{display:block;color:var(--ink2);font-style:italic;font-size:15px;line-height:1.3}
+.grim-strip .cnt{font:600 14px Cinzel,serif;color:var(--gold)}
+.drops{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
+.drops svg{width:20px;height:26px}
+.drops .on path{fill:#3d2b5c;stroke:#9d7fe0}
+.drops .off path{fill:none;stroke:#3a3c48}
+.drops .new{animation:dropin .7s cubic-bezier(.2,1.6,.4,1) both .35s}
+@keyframes dropin{from{transform:translateY(-30px) scale(.4);opacity:0}}
+.grim-pop{text-align:center}
+.grim-pop .gill{width:200px;height:160px;margin:-6px auto 4px;display:block}
+.grim-pop h2{margin-top:2px}
+.grim-pop .say{font-style:italic;font-size:21px;color:var(--ink);margin:4px 0 16px;line-height:1.4}
+.grim-pop .next{color:var(--ink2);font-size:16px;margin:0 0 18px}
+.grim-pop .next b{color:var(--gold);font-weight:600}
+.gill .chomp{transform-origin:100px 108px;animation:chomp 2.4s ease-in-out infinite}
+.gill .drip{animation:drip 2.4s ease-in infinite}
+@keyframes chomp{0%,60%,100%{transform:rotate(0)}72%{transform:rotate(-7deg)}84%{transform:rotate(2deg)}}
+@keyframes drip{0%{transform:translateY(-22px);opacity:0}25%{opacity:1}60%{transform:translateY(34px);opacity:1}70%,100%{transform:translateY(40px);opacity:0}}
+.gill .eye{animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.gill .eye{transform-box:fill-box;transform-origin:center}
+/* trésor */
+.tresor{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
+.tresor .t{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center}
+.tresor .t .plate{aspect-ratio:4/5}
+.tresor .t b{display:block;font:600 13px Cinzel,serif;margin-top:7px;color:var(--ink)}
+.tresor .t small{display:block;font-style:italic;color:var(--ink2);font-size:14px;line-height:1.25}
+.tresor .t.free small{color:var(--gold)}
+.plate-blank{position:absolute;inset:0;background:linear-gradient(160deg,#3a3d48,#23252e)}
+.enl-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+.enl-pick button{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center}
+.enl-pick button b{display:block;font:600 13px Cinzel,serif;margin-top:7px}
+.enl-pick button.on b{color:var(--gold)}
+.enl-pick button.on .plate{outline:2px solid var(--gold);outline-offset:3px}
+.enl-badge{color:var(--gold)}
+.hero .enlbtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;z-index:6;color:var(--gold);border-color:#5c4a30}
+.hero .enlbtn::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold);animation:halo 2.2s ease-out infinite}
+@keyframes halo{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.confirm-plate{width:min(220px,60vw);margin:4px auto 0}
+.reward .plate{width:220px;margin:0 auto 22px;animation:stamp .8s cubic-bezier(.2,1.6,.4,1) both .2s}
+.reward .acts{display:grid;gap:10px;max-width:320px;margin:0 auto}
+/* ===== Enluminures ===== */
+.plate .cap,.plate .num,.plate .n,.plate .lock{z-index:3}
+.hero .close,.hero .dots,.hero .ibtn{z-index:6}
+.enl{isolation:isolate}
+.enl::before,.enl::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.enl::before{z-index:1}.enl::after{z-index:4}
+.hero.enl::before,.hero.enl::after{bottom:auto;aspect-ratio:1;max-height:72svh}
+.enl-or{border-color:#e3b96a!important}
+.enl-or::after{box-shadow:inset 0 0 0 2px #e9c27a,inset 0 0 0 6px rgba(21,23,30,.55),inset 0 0 0 7px #b8893f,inset 0 0 30px rgba(233,194,122,.35)}
+.enl-or::before{background:linear-gradient(115deg,transparent 38%,rgba(255,232,170,.45) 50%,transparent 62%) 0 0/260% 100%;animation:shine 3.6s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes shine{0%,30%{background-position:120% 0}70%,100%{background-position:-60% 0}}
+.enl-ronces{border-color:#56713f!important}
+.enl-ronces::after{box-shadow:inset 0 0 0 3px #3f5a2e,inset 0 0 0 4px #8fae6b,inset 0 0 34px rgba(30,60,22,.75);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%238fae6b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 56C6 30 18 12 56 4'/%3E%3Cpath d='M14 34l-8-3M22 22l-7-7M34 12l-3-8M9 46l-6 1'/%3E%3C/g%3E%3Ccircle cx='40' cy='9' r='3.2' fill='%23c87b8e'/%3E%3Ccircle cx='11' cy='38' r='2.6' fill='%23c87b8e'/%3E%3C/svg%3E") top left/34% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%238fae6b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M56 4C54 30 42 48 4 56'/%3E%3Cpath d='M46 26l8 3M38 38l7 7M26 48l3 8M51 14l6-1'/%3E%3C/g%3E%3Ccircle cx='20' cy='51' r='3.2' fill='%23c87b8e'/%3E%3C/svg%3E") bottom right/34% auto no-repeat}
+.enl-etoiles{border-color:#8f9bd6!important}
+.enl-etoiles::after{box-shadow:inset 0 0 0 1px rgba(200,210,255,.7),inset 0 0 36px rgba(110,125,220,.45)}
+.enl-etoiles::before{z-index:4;background:radial-gradient(circle,#fff 0 1.3px,transparent 2px) 12% 18%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 78% 10%/22px 22px no-repeat,radial-gradient(circle,#dfe4ff 0 1.6px,transparent 2.4px) 88% 42%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 30% 52%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1.3px,transparent 2px) 64% 64%/22px 22px no-repeat,radial-gradient(circle,#e8d9ff 0 1px,transparent 1.6px) 8% 70%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 50% 28%/22px 22px no-repeat;animation:twk 2.6s ease-in-out infinite alternate}
+@keyframes twk{from{opacity:.35}to{opacity:1}}
+.enl-sceau::after{box-shadow:inset 0 0 0 1px rgba(196,72,64,.7);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='34%25'%3E%3Cstop offset='0' stop-color='%23e0675c'/%3E%3Cstop offset='1' stop-color='%23861d1d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M50 6l9 6 11-1 5 10 10 5-1 11 6 9-6 9 1 11-10 5-5 10-11-1-9 6-9-6-11 1-5-10-10-5 1-11-6-9 6-9-1-11 10-5 5-10 11 1z' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23f2b6a8' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M50 33l4.5 11.5L66 46l-9 7.5 3 12-10-6.5-10 6.5 3-12-9-7.5 11.5-1.5z' fill='%23f2b6a8' fill-opacity='.8'/%3E%3C/svg%3E") right 10px top 44px/26% auto no-repeat}
+.enl-encre{border-color:#7a5cc8!important}
+.enl-encre::after{animation:ink 5s ease-in-out infinite}
+@keyframes ink{0%,100%{box-shadow:inset 0 0 0 2px #7a5cc8,inset 0 0 38px rgba(110,70,200,.6)}50%{box-shadow:inset 0 0 0 2px #4f9b86,inset 0 0 46px rgba(60,160,140,.55)}}
+.enl-encre::before{z-index:4;background:radial-gradient(ellipse 40% 26% at 0 0,rgba(40,20,80,.85),transparent 70%),radial-gradient(ellipse 30% 20% at 100% 100%,rgba(20,60,60,.8),transparent 70%)}
+.enl-flamme{border-color:#e08a3c!important}
+.enl-flamme::after{box-shadow:inset 0 0 0 1px #f0a35a;animation:flick 1.8s ease-in-out infinite}
+.enl-flamme::before{z-index:2;background:radial-gradient(ellipse 80% 45% at 50% 105%,rgba(255,140,40,.55),transparent 70%);animation:flick2 1.3s ease-in-out infinite alternate}
+@keyframes flick{0%,100%{box-shadow:inset 0 0 0 1px #f0a35a,inset 0 -20px 40px -10px rgba(255,150,50,.5)}45%{box-shadow:inset 0 0 0 1px #f0a35a,inset 0 -28px 50px -10px rgba(255,120,30,.65)}}
+@keyframes flick2{from{opacity:.65}to{opacity:1}}
+.enl-givre{border-color:#bfe3f2!important}
+.enl-givre::after{box-shadow:inset 0 0 0 2px rgba(205,236,250,.85),inset 0 0 30px rgba(180,225,250,.5);background:radial-gradient(circle at 0 0,rgba(235,248,255,.6),transparent 26%),radial-gradient(circle at 100% 0,rgba(235,248,255,.45),transparent 20%),radial-gradient(circle at 100% 100%,rgba(235,248,255,.35),transparent 22%)}
+.enl-givre::before{z-index:2;background:rgba(170,210,240,.12);mix-blend-mode:screen}
+.enl-rubrique{border-color:var(--rose)!important}
+.enl-rubrique::after{border:5px double var(--rose)}
+.enl-rubrique::before{z-index:4;background:linear-gradient(var(--rose),var(--rose)) left 50% top 6px/34% 2px no-repeat,linear-gradient(var(--rose),var(--rose)) left 50% bottom 6px/34% 2px no-repeat}
 </style>
 </head>
 <body>
@@ -373,6 +451,7 @@ textarea.sorcier::placeholder{color:var(--ink3)}
     <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="15" r="2.5"/><circle cx="19" cy="15" r="2.5"/><path d="M8.5 21c.6-2.6 1.9-4 3.5-4s2.9 1.4 3.5 4M1.5 21c.4-1.6 1.6-2.6 3.5-2.6M22.5 21c-.4-1.6-1.6-2.6-3.5-2.6"/></symbol>
     <symbol id="i-const" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.6" fill="currentColor"/><circle cx="18" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="6" cy="19" r="1.6" fill="currentColor"/><circle cx="19" cy="17" r="1.6" fill="currentColor"/><path d="M5 6l7 6 6-7M12 12l-6 7M12 12l7 5"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-enl" viewBox="0 0 24 24"><rect x="3" y="5" width="14.5" height="16" rx="2.5"/><rect x="5.8" y="7.8" width="8.9" height="10.4" rx="1"/><path d="M19.5 .8l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z" fill="currentColor" stroke="none"/></symbol>
   </defs>
 </svg>
 
@@ -593,6 +672,7 @@ const genreField=n=>`<label class="field"><span>On en parle au</span><select id=
 function renderHome(){
  const m=counts();const p=moonPhase();
  $('#moon').innerHTML=`<div class="card moon-card"><button class="moon-btn" type="button" id="moonbtn" aria-label="Faire tourner la lune">${moonSVG(p)}</button><div><p class="eyebrow">La lune ce soir</p><h2>${esc(p.name)}</h2><div class="pct">${Math.round(p.illum*100)} % illuminée</div><p>${esc(p.line)}</p></div></div>`;
+ $('#moon').insertAdjacentHTML('beforeend',grimStripHTML());$('#grimstrip').onclick=grimPop;
  let mc=0;$('#moonbtn').onclick=e=>{const b=e.currentTarget;b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');burst(...center(b),10,'var(--gold)');toast(MOON_QUIPS[Math.min(mc++,MOON_QUIPS.length-1)])};
  const body=$('#home-body');const empty=!especes.length&&!specs.length;
  $('#searchbox').hidden=empty;$('#chips').hidden=empty;
@@ -611,7 +691,7 @@ function renderHome(){
  else{
   if(tags.length)html+=`<div class="chips tagrow">${tags.map(t=>`<button type="button" class="chip tag ${tagFilter===t?'on':''}" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`;
   const list=specs.filter(s=>{const e=espOf(s);return(!filter||(e&&e.cat===filter))&&(!tagFilter||(s.tags||[]).includes(tagFilter))&&(!q||(s.name+' '+(e?e.name:'')+' '+(s.tags||[]).join(' ')).toLowerCase().includes(q))}).sort((a,b)=>b.updated-a.updated);
-  html+=list.length?`<div class="gallery">${list.map((s,i)=>{const e=espOf(s);return `<button type="button" class="plate" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}"><span class="num">N° ${specNo(s)}</span>${s.photos.length>1?`<span class="n">${s.photos.length}</span>`:''}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'Espèce perdue')}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucun spécimen ne correspond.</p>`}
+  html+=list.length?`<div class="gallery">${list.map((s,i)=>{const e=espOf(s);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}"><span class="num">N° ${specNo(s)}</span>${s.photos.length>1?`<span class="n">${s.photos.length}</span>`:''}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'Espèce perdue')}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucun spécimen ne correspond.</p>`}
  body.innerHTML=html;
  $('#cm-e').onclick=()=>{codexMode='especes';renderHome()};$('#cm-s').onclick=()=>{codexMode='specimens';renderHome()};
  body.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{tagFilter=tagFilter===b.dataset.t?'':b.dataset.t;renderHome()});
@@ -628,7 +708,7 @@ function renderEspece(id){$('#v-fiche').innerHTML='';const e=nodeOf(id);const b=
  <div class="facts"><div><small>${ico('i-dia')}Catégorie</small><b>${esc(e.cat)}</b></div><div><small>${ico('i-star')}Spécimens</small><b>${S.length}</b></div><div><small>${ico('i-const')}Constellation</small><b>${C?esc(C.name):'Errante'}</b></div><div><small>${ico('i-moon')}Images</small><b>${S.reduce((a,s)=>a+s.photos.length,0)}</b></div></div>
  <div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><textarea class="sorcier" id="sorc" rows="3" placeholder="Que dit le sorcier de cette espèce en général ?">${esc(e.sorcier||'')}</textarea><div class="saved" id="svd"></div></div>
  <p class="eyebrow">La définition savante</p><div id="wiki">${wikiHTML(e)}</div>
- <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ils sont tous frères et sœurs, enfants de l’espèce « ${esc(e.name)} ».</p>`:''}
+ <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ils sont tous frères et sœurs, enfants de l’espèce « ${esc(e.name)} ».</p>`:''}
  <button class="btn outline wide" type="button" id="adds" style="margin-top:14px">${ico('i-cam')}Ajouter un spécimen</button></div>
  ${familyHTML(e)}
  <div class="acts" style="margin-top:22px"><button class="btn ghost small" type="button" id="edite">Modifier l’espèce</button></div>
@@ -650,9 +730,10 @@ async function deleteSpec(sp){for(const p of sp.photos)await Store.delPhoto(p.id
 
 /* ---------- Page d'un spécimen ---------- */
 function renderSpec(id){$('#v-espece').innerHTML='';const s=nodeOf(id);const b=$('#v-fiche');if(!s||s.kind!=='specimen'){show({v:'home'},false);return}const e=espOf(s);
- b.innerHTML=`<div class="hero"><div class="car" id="car">${s.photos.map(p=>`<div class="slide"><img alt="${esc(s.name)}" data-photo="${esc(p.id)}"></div>`).join('')}</div>
-  <button class="ibtn close" type="button" id="fb" aria-label="Fermer">${ico('i-close')}</button>${s.photos.length>1?`<div class="dots" id="dots">${s.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
- <div class="wrap fiche"><p class="meta" id="meta"></p><button class="eyebrow linkish" type="button" id="toesp">${esc(e?e.cat:'')} › ${esc(e?e.name:'Espèce perdue')}${s.demo?' · exemple':''}</button><h1>${esc(s.name)}</h1><p class="by">${s.from?'Recopié des archives de '+esc(s.from):'Spécimen N° '+specNo(s)}</p>
+ const canEnl=!s.enl&&!s.demo&&freeEnl().length&&s.photos.length;
+ b.innerHTML=`<div class="hero${enlC(s)}"><div class="car" id="car">${s.photos.map(p=>`<div class="slide"><img alt="${esc(s.name)}" data-photo="${esc(p.id)}"></div>`).join('')}</div>
+  <button class="ibtn close" type="button" id="fb" aria-label="Fermer">${ico('i-close')}</button>${canEnl?`<button class="ibtn enlbtn" type="button" id="enlb" aria-label="Poser une enluminure">${ico('i-enl')}</button>`:''}${s.photos.length>1?`<div class="dots" id="dots">${s.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+ <div class="wrap fiche"><p class="meta" id="meta"></p><button class="eyebrow linkish" type="button" id="toesp">${esc(e?e.cat:'')} › ${esc(e?e.name:'Espèce perdue')}${s.demo?' · exemple':''}</button><h1>${esc(s.name)}</h1>${s.enl&&enlOf(s.enl)?`<p class="eyebrow enl-badge" style="margin:-2px 0 6px">${ico('i-enl')} ${esc(enlOf(s.enl).n)}</p>`:''}<p class="by">${s.from?'Recopié des archives de '+esc(s.from):'Spécimen N° '+specNo(s)}</p>
  <div class="facts"><div><small>${ico('i-moon')}Vu le</small><b id="fd"></b></div><div><small>${ico('i-pin')}Lieu</small><b id="fl"></b></div><div><small>${ico('i-dia')}Espèce</small><b>${esc(e?e.name:'—')}</b></div><div><small>${ico('i-star')}Spécimen</small><b>N° ${specNo(s)}</b></div></div>
  <div class="tagline">${(s.tags||[]).map(t=>`<button type="button" class="chip tag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}<button type="button" class="chip new" id="tagadd">+ étiquette</button></div>
  <div id="vnote"></div>
@@ -753,7 +834,7 @@ async function saveCapture(){const btn=$('#x-save');btn.disabled=true;const pt=c
   if(!E){if(!en){btn.disabled=false;const q=$('#x-esp-q');q.classList.remove('wiggle');void q.offsetWidth;q.classList.add('wiggle');toast('Donnez au moins un nom d’espèce. Même approximatif.');return}E=await createEspece(en,$('#x-cat')?$('#x-cat').value:cap.cat,cap.wikiTitle)}
   const now=Date.now();sp={id:uid(),kind:'specimen',esp:E.id,name:$('#x-name').value.trim()||E.name,photos:[photo],tags:parseTags($('#x-tags').value),sorcier:txt,genre:'',links:[],private:false,created:now,updated:now};specs.push(sp);await Store.put(sp)}
  cap=null;burst(...pt,22);buzz([10,40,20]);history.replaceState({v:'fiche',id:sp.id},'');show({v:'fiche',id:sp.id},false);
- if(!checkLevel(before))toast(pick(SAVE_QUIPS))}
+ const lv=checkLevel(before);const don=await offerInk(sp);if(!lv&&!don)toast(pick(SAVE_QUIPS))}
 function checkLevel(before){const after=counts();for(const c of CATS){const a=levelOf(before[c.k]||0).l,b=levelOf(after[c.k]).l;if(b>a){setTimeout(()=>levelUp(c,b),350);return true}}return false}
 function levelUp(c,l){buzz([20,60,20,60,40]);const d=document.createElement('div');d.className='levelup';
  d.innerHTML=`<div class="rays"></div><div>${medal(c.c,roman(l),'medal')}<p class="eyebrow">Nouveau rang</p><h2>${esc(rank(l))} ${esc(c.de)}.</h2><p>${esc(RANK_LINES[Math.min(l-1,8)])}</p><button class="btn" type="button">Poursuivre la quête</button></div>`;
@@ -841,28 +922,127 @@ $('#f-ava').onchange=async e=>{const file=e.target.files[0];if(!file)return;let 
 function pickAvatar(){$('#f-ava').value='';$('#f-ava').click()}
 
 /* ---------- Scribe ---------- */
+/* ---------- Le grimoire assoiffé : dons d'encre et enluminures ---------- */
+const FEATURES={ench:false,cartes:false};
+const ENL=[
+ {k:'or',n:'Feuille d’or',d:'Un double filet doré, et un reflet qui passe de temps en temps sur la photo.'},
+ {k:'ronces',n:'Cadre de ronces',d:'Des ronces s’enroulent dans deux coins, avec de petites baies roses.'},
+ {k:'etoiles',n:'Poussière d’étoiles',d:'Une lueur bleutée et des étoiles minuscules qui scintillent.'},
+ {k:'sceau',n:'Sceau de cire',d:'Un sceau de cire rouge frappé d’une étoile. Le grimoire authentifie.'},
+ {k:'encre',n:'Encre vivante',d:'Le cadre respire lentement, du violet au vert. Quelque chose habite la photo.'},
+ {k:'flamme',n:'Flamme de cierge',d:'Une lueur chaude qui vacille par le bas, comme une bougie posée devant.'},
+ {k:'givre',n:'Givre ancien',d:'Des coins gelés et un voile froid, comme une page oubliée dehors en hiver.'},
+ {k:'rubrique',n:'Rubrique écarlate',d:'Un double trait rose, comme les titres des vieux manuscrits.'}];
+const enlOf=k=>ENL.find(x=>x.k===k);
+const enlC=s=>s&&s.enl&&enlOf(s.enl)?' enl enl-'+s.enl:'';
+const PALIER=10;
+let encre={days:[],enl:[]};
+const dons=()=>encre.days.length;
+const today=()=>ymd(new Date());
+const donnéAujourdhui=()=>encre.days.includes(today());
+async function loadEncre(){try{const m=await Store.getMeta('encre');if(m&&m.data)encre={days:[],enl:[],...m.data}}catch(e){}}
+async function saveEncre(){await Store.putMeta({id:'encre',data:encre});Cloud.pushProfile()}
+function mergeEncre(a,b){if(!b)return a;const days=[...new Set([...(a.days||[]),...(b.days||[])])].sort();const map=new Map();
+ for(const x of[...(a.enl||[]),...(b.enl||[])]){const h=map.get(x.m);if(!h||(!h.on&&x.on))map.set(x.m,{...x})}
+ return{days,enl:[...map.values()].sort((x,y)=>x.m-y.m)}}
+// Toutes les 10 gouttes, une enluminure. Toutes les 20, un bonus en alternance (enchantement, puis carte) : codé, pas encore activé.
+function settle(){const won=[];const n=dons();for(let m=PALIER;m<=n;m+=PALIER){if(encre.enl.some(x=>x.m===m))continue;
+ const owned=new Set(encre.enl.map(x=>x.s));const pool=ENL.filter(x=>!owned.has(x.k));const s=pick(pool.length?pool:ENL).k;const it={m,s,on:null};encre.enl.push(it);won.push(it)}return won}
+const enchCount=n=>n>=20?Math.floor((n-20)/40)+1:0;
+const carteCount=n=>Math.floor(n/40);
+const bonusAt=m=>m%20?null:((m/20)%2===1?'ench':'carte');
+const freeEnl=()=>encre.enl.filter(x=>!x.on);
+const nextIn=()=>{const n=dons();return PALIER-(n%PALIER)};
+function lastGap(){const d=encre.days.slice().sort();if(!d.length)return -1;const last=d[d.length-1];const[y,m,dd]=last.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((t-new Date(y,m-1,dd))/864e5)}
+function mood(){if(donnéAujourdhui())return'repu';const g=lastGap();if(g<0)return'eveil';if(g<=1)return'soif';if(g<=3)return'impatient';if(g<=7)return'boudeur';return'theatral'}
+const MOODS={
+ eveil:{t:'Le grimoire s’éveille.',l:['Je suis le grimoire. J’ai soif. Pas d’eau : d’encre. Montrez-moi une chose du monde, et je la boirai.','Mes pages sont blanches et ça me démange. Nourrissez-moi d’une image.','On m’a enfermé dans un téléphone. Le moins que vous puissiez faire, c’est me montrer quelque chose.']},
+ soif:{t:'Le grimoire a soif.',l:['Ma gorge de papier crisse. Une photo, scribe. Une seule.','J’ai rêvé d’une tasse cette nuit. Trouvez-m’en une vraie.','L’encre d’hier est déjà sèche. Je réclame ma ration.','Aujourd’hui j’ai envie de quelque chose de rond. Ou de vert. Je ne suis pas difficile, j’ai juste soif.','Le monde est rempli de choses que je n’ai jamais bues. C’est insupportable.','Un pigeon. Un nuage. Une poignée de porte. N’importe quoi, mais vite.']},
+ impatient:{t:'Le grimoire s’impatiente.',l:['Deux jours sans encre. Je commence à compter mes propres pages.','Je ne dis rien. Je tourne juste mes pages très fort.','Vous avez des yeux, un téléphone et un grimoire assoiffé. Faites le calcul.','J’ai vu passer une mouche. J’ai failli la consigner moi-même.']},
+ boudeur:{t:'Le grimoire boude.',l:['Je ne vous parle plus. Bon. Une photo, et on n’en parle plus.','Mes marges jaunissent. C’est votre faute, et je le note.','Je me suis mis à lire le mode d’emploi du téléphone. Voilà où j’en suis.','Une araignée a tissé sa toile sur ma reliure. Elle, au moins, me tient compagnie.']},
+ theatral:{t:'Le grimoire se meurt.',l:['Tant de jours… Je me dessèche. Dites à mes pages que je les aimais.','Je commence à manger mes propres marges. Elles ont un goût de regret.','Est-ce ainsi que finissent les grimoires ? Oubliés, assoiffés, au fond d’une poche ?','J’ai écrit mon testament. Il tient en un mot : encre.']},
+ repu:{t:'Le grimoire est repu.',l:['Je digère. Ne me secouez pas.','Repu pour aujourd’hui. Mes pages ronronnent.','Merci, scribe. Demain, j’aurai soif à nouveau. C’est ma malédiction, et la vôtre.','Un cru remarquable. Revenez demain, j’aurai de la place.']}};
+const daySeed=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function moodLine(){const k=mood(),M=MOODS[k];return{k,t:M.t,l:M.l[daySeed(today()+k)%M.l.length]}}
+function grimSVG(cls='gill'){return `<svg class="${cls}" viewBox="0 0 200 160" aria-hidden="true"><defs><linearGradient id="gcv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c4e"/><stop offset="1" stop-color="#2a1830"/></linearGradient></defs>
+ <path class="drip" d="M100 4c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z" fill="#6f4fc0"/>
+ <ellipse cx="100" cy="150" rx="70" ry="6" fill="#0b0c10" opacity=".6"/>
+ <path d="M34 112l66 34 66-34-6-10-60 30-60-30z" fill="#e9dcc3"/><path d="M40 106l60 30 60-30" fill="none" stroke="#c9b893" stroke-width="2"/>
+ <path d="M30 116l70 36 70-36" fill="none" stroke="url(#gcv)" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M62 120l6 9 6-6 6 9 6-6 6 9 6-6 6 9 6-6 6 9 6-6 6 9 6-9" fill="#f4ecdc" opacity=".9"/>
+ <ellipse cx="100" cy="120" rx="16" ry="6" fill="#c8506a"/>
+ <g class="chomp"><path d="M30 104L100 70l70 34-70 36z" fill="url(#gcv)"/><path d="M40 102l60-28 60 28-60 28z" fill="none" stroke="#cf9f62" stroke-width="1.5" opacity=".7"/>
+ <path d="M66 108l6-9 6 6 6-9 6 6 6-9 6 6 6-9 6 6 6-9 6 6 6 9" fill="#f4ecdc"/>
+ <circle cx="100" cy="98" r="7" fill="none" stroke="#cf9f62" stroke-width="1.5" opacity=".8"/>
+ <g class="eye"><ellipse cx="80" cy="88" rx="6" ry="4" fill="#ffd27a"/><ellipse cx="80" cy="88" rx="1.6" ry="3.4" fill="#1a0f1a"/></g>
+ <g class="eye"><ellipse cx="120" cy="88" rx="6" ry="4" fill="#ffd27a"/><ellipse cx="120" cy="88" rx="1.6" ry="3.4" fill="#1a0f1a"/></g></g></svg>`}
+const DROP='<path d="M10 2c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" stroke-width="1.6"/>';
+const gauge=()=>{const n=dons();return n&&n%PALIER===0&&donnéAujourdhui()?PALIER:n%PALIER};
+function dropsHTML(fresh){const f=gauge();return `<div class="drops" aria-label="${f} gouttes sur ${PALIER}">${Array.from({length:PALIER},(_,i)=>`<svg viewBox="0 0 20 26" class="${i<f?'on':'off'}${fresh&&i===f-1?' new':''}">${DROP}</svg>`).join('')}</div>`}
+function nextLine(){const r=nextIn();return donnéAujourdhui()?`Il a bu aujourd’hui. Prochaine enluminure dans <b>${plural(r,'don','dons')}</b>.`:`Prochaine enluminure dans <b>${plural(r,'don','dons')}</b>. Un don par jour, une photo suffit.`}
+function grimStripHTML(){const M=moodLine();return `<button type="button" class="grim-strip" id="grimstrip">${grimSVG('gi')}<span><b>${esc(M.t)}</b><small>${donnéAujourdhui()?'Repu jusqu’à demain':'Encore '+plural(nextIn(),'don','dons')+' avant une enluminure'}</small></span><span class="cnt">${gauge()}/${PALIER}</span></button>`}
+function grimPop(){lsSet('grimPop',today());const M=moodLine();
+ sheet(`<div class="grim-pop">${grimSVG()}<p class="eyebrow">Le grimoire · don n° ${dons()+(donnéAujourdhui()?0:1)}</p><h2>${esc(M.t)}</h2><p class="say">« ${esc(M.l)} »</p>${dropsHTML(false)}<p class="next">${nextLine()}</p>
+ ${donnéAujourdhui()?`<button class="btn wide" type="button" id="gp-t">Voir mes trésors</button>`:`<button class="btn wide" type="button" id="gp-go">${ico('i-cam')}Nourrir le grimoire</button>`}<div style="text-align:center"><button class="link" type="button" id="gp-x" style="margin-top:10px">Plus tard</button></div></div>`,
+ s=>{const go=s.querySelector('#gp-go');if(go)go.onclick=()=>{s.close();newEntry(null)};const t=s.querySelector('#gp-t');if(t)t.onclick=()=>{s.close();show({v:'scribe'});setTimeout(()=>{const x=$('#tresor');x&&x.scrollIntoView({behavior:'smooth',block:'start'})},350)};s.querySelector('#gp-x').onclick=()=>s.close()})}
+function maybeGrimPop(){if(lsGet('grimPop')===today()||cur.v!=='home'||document.querySelector('.sheet,.levelup'))return;grimPop()}
+// Après une capture : le don du jour.
+async function offerInk(sp){if(sp.demo||donnéAujourdhui())return false;encre.days.push(today());const won=settle();await saveEncre();
+ const after=()=>{if(document.querySelector('.levelup')){setTimeout(after,500);return}
+  if(won.length)rewardShow(won[0],sp);else toast(`Le grimoire boit. ${nextIn()===PALIER?'':'Encore '+plural(nextIn(),'don','dons')+' avant une enluminure.'}`.trim())};
+ setTimeout(after,700);return true}
+function enlPlate(k,photoId,cls=''){return `<div class="plate${k?' enl enl-'+k:''} ${cls}">${photoId?`<img alt="" data-photo="${esc(photoId)}">`:'<span class="plate-blank"></span>'}</div>`}
+function rewardShow(it,sp){buzz([20,60,20,60,40]);const E=enlOf(it.s);const d=document.createElement('div');d.className='levelup reward';
+ const bonus=bonusAt(it.m),extra=bonus==='ench'&&FEATURES.ench?'<p>Et il murmure un enchantement. Il vous attend dans votre carnet.</p>':bonus==='carte'&&FEATURES.cartes?'<p>Et il laisse tomber une carte. Elle vous attend dans votre carnet.</p>':'';
+ d.innerHTML=`<div class="rays"></div><div><p class="eyebrow">Don n° ${it.m} · le grimoire récompense</p>${enlPlate(it.s,sp&&!sp.enl&&sp.photos[0]?sp.photos[0].id:'')}<h2>${esc(E.n)}.</h2><p>${esc(E.d)}</p>${extra}<div class="acts">${sp&&!sp.enl&&!sp.demo?`<button class="btn" type="button" id="rw-put">La poser sur « ${esc(sp.name)} »</button>`:''}<button class="btn ghost" type="button" id="rw-keep">La garder pour plus tard</button></div></div>`;
+ document.body.appendChild(d);hydrate(d);setTimeout(()=>{const p=d.querySelector('.plate');if(p){burst(...center(p),26);burst(...center(p),14,'var(--gold)')}},600);
+ const close=()=>{d.style.transition='opacity .3s';d.style.opacity=0;setTimeout(()=>d.remove(),300)};
+ d.querySelector('#rw-keep').onclick=()=>{close();toast('Rangée dans votre trésor, onglet Scribe.')};const p=d.querySelector('#rw-put');if(p)p.onclick=()=>{close();confirmEnl(sp,it)}}
+// Poser une enluminure : choix, puis confirmation définitive.
+function enlSheet(sp){const F=freeEnl();if(!F.length){toast('Aucune enluminure en réserve. Le grimoire a encore soif.');return}
+ const ph=sp.photos[0]&&sp.photos[0].id;let sel=F[0];
+ sheet(`<p class="eyebrow">Enluminer « ${esc(sp.name)} »</p><h2>Choisissez l’enluminure.</h2><p class="lead">${plural(F.length,'enluminure','enluminures')} en réserve. Une fois posée, elle ne quittera plus ce spécimen.</p>
+ <div class="enl-pick">${F.map((x,i)=>`<button type="button" data-m="${x.m}" class="${i?'':'on'}">${enlPlate(x.s,ph)}<b>${esc(enlOf(x.s).n)}</b></button>`).join('')}</div><button class="btn wide" type="button" id="ep-go">Poser cette enluminure</button>`,
+ s=>{hydrate(s);s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sel=F.find(x=>x.m===+b.dataset.m);s.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
+  s.querySelector('#ep-go').onclick=()=>{s.close();setTimeout(()=>confirmEnl(sp,sel),250)}})}
+function confirmEnl(sp,it){const E=enlOf(it.s);
+ sheet(`<p class="eyebrow">Attention, scribe</p><h2>C’est pour toujours.</h2><p class="lead">L’enluminure « ${esc(E.n)} » sera posée sur « ${esc(sp.name)} » et ne pourra plus jamais être retirée, ni déplacée.</p>${enlPlate(it.s,sp.photos[0]&&sp.photos[0].id,'confirm-plate')}<div style="height:18px"></div><button class="btn wide" type="button" id="ce-ok">Oui, pour toujours</button><div style="text-align:center"><button class="link" type="button" id="ce-no" style="margin-top:10px">Attendre encore</button></div>`,
+ s=>{hydrate(s);s.querySelector('#ce-no').onclick=()=>s.close();s.querySelector('#ce-ok').onclick=async ev=>{const pt=center(ev.currentTarget);if(sp.enl||it.on){s.close();return}
+  it.on=sp.id;sp.enl=it.s;sp.updated=Date.now();await Store.put(sp);await saveEncre();s.close();burst(...pt,26);burst(...pt,16,'var(--gold)');buzz([10,40,20,40,60]);toast('Enluminé. Le grimoire approuve d’un grognement.');show(cur,false)}})}
+function tresorHTML(){const n=dons(),L=encre.enl;
+ return `<div class="card" id="tresor" style="margin-bottom:22px"><p class="eyebrow">Le trésor du grimoire</p><h2 style="font-size:24px">${plural(n,'don d’encre','dons d’encre')}.</h2>${dropsHTML(false)}<small class="note" style="display:block;text-align:center">${nextLine()}</small>
+ ${L.length?`<div class="tresor">${L.slice().reverse().map(x=>{const sp=x.on&&nodeOf(x.on);return `<button type="button" class="t ${x.on?'':'free'}" data-m="${x.m}">${enlPlate(x.s,sp&&sp.photos[0]?sp.photos[0].id:'')}<b>${esc(enlOf(x.s).n)}</b><small>${x.on?(sp?'Posée sur « '+esc(sp.name)+' »':'Brûlée avec son spécimen'):'En réserve · don n° '+x.m}</small></button>`}).join('')}</div>`:`<p class="note">Aucune enluminure encore. Elles arrivent tous les ${PALIER} dons.</p>`}
+ ${FEATURES.ench?`<p class="eyebrow" style="margin-top:18px">Enchantements</p><p class="note">${plural(enchCount(n),'enchantement gagné','enchantements gagnés')}.</p>`:''}
+ ${FEATURES.cartes?`<p class="eyebrow" style="margin-top:18px">Cartes du grimoire</p><p class="note">${plural(carteCount(n),'carte révélée','cartes révélées')}.</p>`:''}
+ <button class="btn ghost wide" type="button" id="tr-grim" style="margin-top:16px">Écouter le grimoire</button></div>`}
+function bindTresor(b){const g=b.querySelector('#tr-grim');if(g)g.onclick=grimPop;hydrate(b.querySelector('#tresor')||b);
+ b.querySelectorAll('.tresor .t').forEach(x=>x.onclick=()=>{const it=encre.enl.find(e=>e.m===+x.dataset.m);if(!it)return;if(it.on){const sp=nodeOf(it.on);if(sp)show({v:'fiche',id:sp.id});return}pickSpecForEnl(it)})}
+function pickSpecForEnl(it){const L=specs.filter(s=>!s.enl&&!s.demo&&!s.from&&s.photos.length).sort((a,b)=>b.updated-a.updated);if(!L.length){toast('Aucun spécimen à enluminer. Consignez-en un d’abord.');return}
+ sheet(`<p class="eyebrow">${esc(enlOf(it.s).n)}</p><h2>Sur quel spécimen ?</h2><p class="lead">Choisissez avec soin : c’est définitif.</p><div class="enl-pick">${L.slice(0,40).map(s=>`<button type="button" data-s="${esc(s.id)}">${enlPlate(it.s,s.photos[0].id)}<b>${esc(s.name)}</b></button>`).join('')}</div>`,
+ s=>{hydrate(s);s.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{s.close();setTimeout(()=>confirmEnl(nodeOf(b.dataset.s),it),250)})})}
+
 function renderScribe(){
  const m=counts(),b=$('#scribe-body');const tot=Object.values(m).reduce((a,x)=>a+x,0);
  const best=CATS.map(c=>({c,L:levelOf(m[c.k]),n:m[c.k]})).sort((a,x)=>x.L.l-a.L.l||x.n-a.n)[0];
  const hasDemo=especes.some(f=>f.demo)||specs.some(f=>f.demo);const R=repOf(tot);
  b.innerHTML=`<header class="scribe-hero"><p class="eyebrow">Scribe</p><button class="avbtn" type="button" id="sav" aria-label="Changer le portrait">${avatarHTML('',medal(best.n?best.c.c:'var(--rose)',roman(best.L.l)))}<span class="pen">${ico('i-cam')}</span></button><h1>${esc(scribe.nom||'Scribe sans nom')}.</h1><p class="lead">${best.n?esc(rank(best.L.l)+' '+best.c.de):'Sans titre pour l’instant'}. ${plural(especes.length,'espèce','espèces')}, ${plural(specs.length,'spécimen','spécimens')}, ${plural(tot,'image','images')}.</p></header>
  <div class="card" style="margin-bottom:22px"><p class="eyebrow">Réputation</p><h2 style="font-size:24px">${esc(R.t)}</h2><div class="meter"><i data-w="${R.next?Math.round(R.have/R.need*100):100}"></i></div><small class="note">${R.next?`${R.have} sur ${R.need} images avant « ${esc(R.next)} »`:'Plus haut, il n’y a que la lune.'}</small></div>
- <div class="card" style="margin-bottom:22px"><p class="eyebrow">Le carnet du scribe</p>${SCRIBE_FIELDS.some(([k])=>scribe[k])?`<div class="carnet">${SCRIBE_FIELDS.filter(([k])=>k!=='nom'&&k!=='devise').map(([k,l])=>`<div><small>${esc(l)}</small><b>${esc(scribe[k]||'—')}</b></div>`).join('')}</div>${scribe.devise?`<p class="devise">« ${esc(scribe.devise)} »</p>`:''}`:'<p class="note" style="margin-top:0">Les archives ne savent rien de vous. Ni votre âge, ni votre encre préférée. C’est inquiétant.</p>'}<button class="btn outline wide" type="button" id="carnet">${ico('i-quill')}${SCRIBE_FIELDS.some(([k])=>scribe[k])?'Modifier le carnet':'Remplir le carnet'}</button></div>
+ ${tresorHTML()}<div class="card" style="margin-bottom:22px"><p class="eyebrow">Le carnet du scribe</p>${SCRIBE_FIELDS.some(([k])=>scribe[k])?`<div class="carnet">${SCRIBE_FIELDS.filter(([k])=>k!=='nom'&&k!=='devise').map(([k,l])=>`<div><small>${esc(l)}</small><b>${esc(scribe[k]||'—')}</b></div>`).join('')}</div>${scribe.devise?`<p class="devise">« ${esc(scribe.devise)} »</p>`:''}`:'<p class="note" style="margin-top:0">Les archives ne savent rien de vous. Ni votre âge, ni votre encre préférée. C’est inquiétant.</p>'}<button class="btn outline wide" type="button" id="carnet">${ico('i-quill')}${SCRIBE_FIELDS.some(([k])=>scribe[k])?'Modifier le carnet':'Remplir le carnet'}</button></div>
  <p class="eyebrow dim">Vos rangs</p><div class="ranks">${CATS.map(c=>{const L=levelOf(m[c.k]);return `<div class="card rk">${medal(c.c,roman(L.l))}<div><h3>${esc(rank(L.l)+' '+c.de)}</h3><div class="meter"><i data-w="${Math.round(L.r/L.n*100)}"></i></div><small>${L.r} sur ${L.n} images vers ${esc(rank(L.l+1))}</small></div></div>`}).join('')}</div>
  <div class="card" style="margin-top:22px"><p class="eyebrow">L’Inventarium</p><p class="note" style="margin-top:0">${Cloud.user?'Il vit sur ce téléphone et dans les archives célestes.':'Il vit sur ce téléphone. Exportez-le de temps en temps, les grimoires sont fragiles.'}</p>
  <div class="acts"><button class="btn ghost small" type="button" id="exp">Exporter</button><button class="btn ghost small" type="button" id="imp">Importer</button>${hasDemo?'<button class="btn danger small" type="button" id="undemo">Retirer les exemples</button>':''}</div><div id="dl"></div></div><div style="height:22px"></div>${circleHTML()}`;
  requestAnimationFrame(()=>setTimeout(()=>b.querySelectorAll('.meter i').forEach(i=>i.style.width=i.dataset.w+'%'),60));
- $('#carnet').onclick=editScribe;$('#sav').onclick=pickAvatar;bindCircle(b);
+ $('#carnet').onclick=editScribe;$('#sav').onclick=pickAvatar;bindCircle(b);bindTresor(b);
  $('#exp').onclick=exportAll;$('#imp').onclick=()=>{$('#f-imp').value='';$('#f-imp').click()};
  if($('#undemo'))$('#undemo').onclick=async()=>{for(const s of specs.filter(x=>x.demo))await deleteSpec(s);for(const e of especes.filter(x=>x.demo))await Store.del(e.id);especes=especes.filter(x=>!x.demo);
   for(const c of consts.filter(c=>c.demo&&!especes.some(e=>e.constId===c.id)))await dropConst(c);renderScribe();toast('Exemples retirés. Place aux vraies choses.')}}
 const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
 async function exportAll(){const photos={};for(const s of specs)for(const p of s.photos){const ph=await Store.getPhoto(p.id);if(ph)photos[p.id]=await b64(ph.blob)}
- const blob=new Blob([JSON.stringify({app:'grimoire',v:3,date:Date.now(),cats:custom,scribe,especes,specs,consts,photos})],{type:'application/json'});const u=URL.createObjectURL(blob);
+ const blob=new Blob([JSON.stringify({app:'grimoire',v:3,date:Date.now(),cats:custom,scribe,encre,especes,specs,consts,photos})],{type:'application/json'});const u=URL.createObjectURL(blob);
  $('#dl').innerHTML=`<p class="note"><a style="color:var(--rose)" href="${u}" download="inventarium-${ymd(new Date())}.json">Télécharger la sauvegarde (${Math.round(blob.size/1024)} Ko)</a></p>`;$('#dl a').click()}
 $('#f-imp').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const j=JSON.parse(await file.text());if(j.app!=='grimoire')throw 0;
  for(const[id,data]of Object.entries(j.photos||{})){const blob=await(await fetch(data)).blob();await Store.putPhoto(id,blob)}
- for(const c of j.cats||[])if(!CATS.some(x=>x.k===c.k))custom.push(c);setCats();await saveCats();if(j.scribe&&!scribe.nom){scribe=j.scribe;await saveScribe()}
+ for(const c of j.cats||[])if(!CATS.some(x=>x.k===c.k))custom.push(c);setCats();await saveCats();if(j.scribe&&!scribe.nom){scribe=j.scribe;delete scribe.encre;await saveScribe()}if(j.encre){encre=mergeEncre(encre,j.encre);settle();await saveEncre()}
  const rows=[...(j.fiches||[]),...(j.especes||[]),...(j.specs||[])];let n=0;for(const r of rows){const M=migrate(r);for(const x of[...M.esp,...M.spec]){await Store.put(x);n++}}
  for(const c of j.consts||[]){if(!constOf(c.id)){consts.push(c);await saveConst(c)}}
  await loadAll();toast(plural(n,'élément importé','éléments importés'));renderScribe()}catch(err){toast('Ce fichier n’est pas une sauvegarde de l’Inventarium.')}};
@@ -921,12 +1101,12 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   addEventListener('online',()=>this.flushAll())},
  async afterLogin(){try{
   let{data:p,error:e1}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle();this.lastErr=e1?e1.message:'';if(!p&&!e1){const{error:e2}=await this.sb.from('profiles').insert({id:this.user.id});if(e2)this.lastErr=e2.message;({data:p}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle())}this.profile=p||{id:this.user.id,scribe:{}};
-  const remoteScribe=this.profile.scribe||{};
+  const remoteScribe={...(this.profile.scribe||{})};const rEnc=remoteScribe.encre;delete remoteScribe.encre;if(rEnc){encre=mergeEncre(encre,rEnc);settle();await Store.putMeta({id:'encre',data:encre})}
   if(!Object.values(remoteScribe).some(Boolean)&&Object.values(scribe).some(Boolean))await this.pushProfile();
   else if(Object.values(remoteScribe).some(Boolean)){scribe={...remoteScribe};await Store.putMeta({id:'scribe',data:scribe})}
   if(!avatarURL&&this.profile.avatar_v){const{data:bl}=await this.sb.storage.from('photos').download(this.user.id+'/avatar.jpg');if(bl){await Store.putMeta({id:'avatar',blob:bl});await loadAvatar()}}
   else if(avatarURL&&!this.profile.avatar_v){const a=await Store.getMeta('avatar');a&&this.pushAvatar(a.blob)}
-  await this.pull();this.flushAll();consts.filter(c=>!c.demo).forEach(c=>this.pushConst(c));await this.loadFriends();await this.loadInbox();
+  await this.pull();this.flushAll();if(encre.days.length)this.pushProfile();consts.filter(c=>!c.demo).forEach(c=>this.pushConst(c));await this.loadFriends();await this.loadInbox();
   const inv=lsGet('pendingInvite');if(inv){lsSet('pendingInvite',null);await this.acceptInvite(inv)}
   const unread=this.inbox.filter(s=>!s.opened).length;if(unread)toast(unread>1?unread+' parchemins vous attendent.':'Un parchemin vous attend.');
   updateBadge();if(['home','scribe','cercle','arbre'].includes(cur.v))show(cur,false)}catch(e){console.warn(e)}},
@@ -950,7 +1130,7 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   f.synced=f.updated;await rawPut(f)},
  async delFiche(f){if(!this.user||f.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:{},private:true,deleted:true,updated_at:new Date().toISOString()});if(Object.keys(geoOf(f)).length)await this.sb.from('fiches').upsert({owner:this.user.id,id:'geo:'+f.id,data:{},private:true,deleted:true,updated_at:new Date().toISOString()});const paths=(f.photos||[]).map(p=>this.user.id+'/'+p.id+'.jpg');if(paths.length)await this.sb.storage.from('photos').remove(paths)}catch(e){}},
  async pushConst(c){if(!this.user||c.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:'const:'+c.id,data:c,private:false,deleted:!!c.gone,updated_at:new Date().toISOString()})}catch(e){}},
- async pushProfile(){if(!this.user)return;try{await this.sb.from('profiles').update({scribe,updated_at:new Date().toISOString()}).eq('id',this.user.id)}catch(e){}},
+ async pushProfile(){if(!this.user)return;try{await this.sb.from('profiles').update({scribe:{...scribe,encre},updated_at:new Date().toISOString()}).eq('id',this.user.id)}catch(e){}},
  async pushAvatar(blob){if(!this.user)return;try{const v=Date.now();const{error}=await this.sb.storage.from('photos').upload(this.user.id+'/avatar.jpg',blob,{upsert:true,contentType:'image/jpeg'});if(!error)await this.sb.from('profiles').update({avatar_v:v}).eq('id',this.user.id)}catch(e){}},
  async ownPhoto(id){if(!this.user)return null;try{const{data}=await this.sb.storage.from('photos').download(this.user.id+'/'+id+'.jpg');if(data){await rawPutPhoto(id,data);this.up.add(id);return data}}catch(e){}return null},
  async remoteURL(path){if(this.photoCache.has(path))return this.photoCache.get(path);try{const{data}=await this.sb.storage.from('photos').download(path);if(!data)return'';const u=URL.createObjectURL(data);this.photoCache.set(path,u);return u}catch(e){return''}},
@@ -1070,11 +1250,11 @@ function renderExt(){const b=$('#v-ext');if(!ext){show({v:'home'},false);return}
   <div class="wrap fiche"><p class="meta">Espèce</p><p class="eyebrow">${esc(e.cat)}</p><h1>${esc(e.name)}</h1><p class="by">Dans le codex de ${esc(ext.ownerName||'un scribe')}</p>
   ${e.sorcier?`<div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><p style="font-style:italic;font-size:21px;margin:0">${esc(e.sorcier)}</p></div>`:''}
   ${e.wiki&&e.wiki.text?`<p class="eyebrow">La définition savante</p><p class="scene">${esc(e.wiki.text)}</p>`:''}
-  <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(own+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}"><span class="cap"><h3>${esc(s.name)}</h3></span></button>`).join('')}</div>`:'<p class="note">Aucun spécimen visible.</p>'}</div></div>`;
+  <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(own+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}"><span class="cap"><h3>${esc(s.name)}</h3></span></button>`).join('')}</div>`:'<p class="note">Aucun spécimen visible.</p>'}</div></div>`;
   hydrateRemote(b);$('#xb').onclick=()=>goBack({v:'cercle'});
   b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{ext={...ext,kind:'specimen',node:ext.D.specs.find(s=>s.id===x.dataset.s),esp:e};show({v:'ext'})});return}
  const sp=ext.node,e=ext.esp;
- b.innerHTML=`<div class="hero"><div class="car" id="xcar">${sp.photos.map(p=>`<div class="slide"><img alt="" data-rphoto="${esc(own+'/'+p.id+'.jpg')}"></div>`).join('')}</div><button class="ibtn close" type="button" id="xb" aria-label="Fermer">${ico('i-close')}</button>${sp.photos.length>1?`<div class="dots" id="xdots">${sp.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+ b.innerHTML=`<div class="hero${enlC(sp)}"><div class="car" id="xcar">${sp.photos.map(p=>`<div class="slide"><img alt="" data-rphoto="${esc(own+'/'+p.id+'.jpg')}"></div>`).join('')}</div><button class="ibtn close" type="button" id="xb" aria-label="Fermer">${ico('i-close')}</button>${sp.photos.length>1?`<div class="dots" id="xdots">${sp.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
  <div class="wrap fiche"><p class="meta" id="xmeta"></p><p class="eyebrow">${esc(e?e.cat+' › '+e.name:'')}${isShare?' · parchemin reçu':''}</p><h1>${esc(sp.name)}</h1><p class="by">Consigné par ${esc(ext.ownerName||'un scribe')}</p>
  ${(sp.tags||[]).length?`<div class="tagline">${sp.tags.map(t=>`<span class="chip tag">#${esc(t)}</span>`).join('')}</div>`:''}<div id="xnote"></div>
  ${sp.sorcier?`<div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><p style="font-style:italic;font-size:21px;margin:0">${esc(sp.sorcier)}</p></div>`:''}
@@ -1115,7 +1295,7 @@ async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.fin
   if(friendTab==='especes'){const L=D.esp.filter(e=>D.specs.some(s=>s.esp===e.id)||e.links&&e.links.length).sort((a,x)=>a.name.localeCompare(x.name,'fr'));
    fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'espèce','espèces')}</p>${L.length?`<div class="gallery">${L.map((e,i)=>{const n=D.specs.filter(s=>s.esp===e.id).length,cv=cover(e);return `<button type="button" class="plate" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-rphoto="${esc(id+'/'+cv+'.jpg')}">`:`<span class="plate-void">${ico('i-dia')}</span>`}${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)}</small></span></button>`}).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>'}</div>`}
   else{const L=D.specs.slice().sort((a,x)=>(x.updated||0)-(a.updated||0));
-   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'spécimen visible','spécimens visibles')}</p>${L.length?`<div class="gallery">${L.map((s,i)=>{const e=D.esp.find(x=>x.id===s.esp);return `<button type="button" class="plate" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(id+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}"><span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'')}</small></span></button>`}).join('')}</div>`:'<p class="note">Rien de visible pour l’instant.</p>'}</div>`}
+   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'spécimen visible','spécimens visibles')}</p>${L.length?`<div class="gallery">${L.map((s,i)=>{const e=D.esp.find(x=>x.id===s.esp);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(id+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}"><span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'')}</small></span></button>`}).join('')}</div>`:'<p class="note">Rien de visible pour l’instant.</p>'}</div>`}
   hydrateRemote(fb);fb.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>openE(x.dataset.e));fb.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openS(x.dataset.s))};
  tabs.forEach(t=>t.onclick=()=>{friendTab=t.dataset.ft;draw()});draw()}
 
@@ -1368,10 +1548,10 @@ async function loadAll(){let rows=[];try{rows=await Store.all()}catch(e){}espece
 (async()=>{try{if(window.indexedDB)db=await openDB()}catch(e){db=null}
  try{const m=await Store.getMeta('cats');custom=(m&&m.list)||[]}catch(e){custom=[]}
  setCats();await loadConsts();await loadAll();
- try{const sc=await Store.getMeta('scribe');scribe=(sc&&sc.data)||{}}catch(e){scribe={}}
+ try{const sc=await Store.getMeta('scribe');scribe=(sc&&sc.data)||{}}catch(e){scribe={}}delete scribe.encre;await loadEncre();if(settle().length)await saveEncre();
  await loadAvatar();
  try{history.replaceState({v:'home'},'',location.pathname+location.search+location.hash)}catch(e){}
- show({v:'home'},false);
+ show({v:'home'},false);setTimeout(maybeGrimPop,1100);
  Cloud.init().then(checkInvite).catch(()=>checkInvite());
  try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}})();

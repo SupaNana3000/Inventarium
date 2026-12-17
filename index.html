@@ -388,38 +388,39 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .reward .plate{width:220px;margin:0 auto 22px;animation:stamp .8s cubic-bezier(.2,1.6,.4,1) both .2s}
 .reward .acts{display:grid;gap:10px;max-width:320px;margin:0 auto}
 /* ===== Enluminures ===== */
-.plate .cap,.plate .num,.plate .n,.plate .lock{z-index:3}
+.plate .cap,.plate .num,.plate .n,.plate .lock{z-index:4}
 .hero .close,.hero .dots,.hero .ibtn{z-index:6}
 .enl{isolation:isolate}
 .enl::before,.enl::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
-.enl::before{z-index:1}.enl::after{z-index:4}
-.hero.enl::before,.hero.enl::after{bottom:auto;aspect-ratio:1;max-height:72svh}
-.enl-or{border-color:#e3b96a!important}
-.enl-or::after{box-shadow:inset 0 0 0 2px #e9c27a,inset 0 0 0 6px rgba(21,23,30,.55),inset 0 0 0 7px #b8893f,inset 0 0 30px rgba(233,194,122,.35)}
-.enl-or::before{background:linear-gradient(115deg,transparent 38%,rgba(255,232,170,.45) 50%,transparent 62%) 0 0/260% 100%;animation:shine 3.6s ease-in-out infinite;mix-blend-mode:screen}
+.enl::after{z-index:2;background:var(--enl) center/100% 100% no-repeat}
+.enl::before{z-index:3}
+/* Ordre : photo, assombrissement, enluminure, texte */
+.enl-dk{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(transparent 52%,rgba(12,13,18,.92) 80%),linear-gradient(90deg,rgba(8,9,12,.55),transparent 22%,transparent 78%,rgba(8,9,12,.55)),linear-gradient(rgba(8,9,12,.45),transparent 18%)}
+.enl .cap{background:none}
+.hero .enl-dk{background:linear-gradient(90deg,rgba(8,9,12,.5),transparent 20%,transparent 80%,rgba(8,9,12,.5)),linear-gradient(rgba(8,9,12,.4),transparent 16%,transparent 84%,rgba(8,9,12,.4))}
+.hero.enl .slide{aspect-ratio:4/5;max-height:none}
+.hero.enl::before,.hero.enl::after,.hero.enl .enl-dk{bottom:auto;aspect-ratio:4/5;max-height:none}
+
+/* Enluminures de Gaël : l'illustration est dans ::after, les effets dans ::before */
+.enl-automne{--enl:url(enl/automne.webp)}.enl-bonbon{--enl:url(enl/bonbon.webp)}.enl-chibi{--enl:url(enl/chibi.webp)}.enl-ete{--enl:url(enl/ete.webp)}.enl-hiver{--enl:url(enl/hiver.webp)}.enl-kraken{--enl:url(enl/kraken.webp)}.enl-magie{--enl:url(enl/magie.webp)}.enl-mystique{--enl:url(enl/mystique.webp)}.enl-medieval{--enl:url(enl/medieval.webp)}.enl-printemps{--enl:url(enl/printemps.webp)}.enl-tuning{--enl:url(enl/tuning.webp)}
+.enl .cap{padding-right:26%}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes flk{0%,100%{opacity:.6}20%{opacity:1}35%{opacity:.7}60%{opacity:.95}80%{opacity:.65}}
+@keyframes twk2{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes snow{from{background-position:0 0,30px 10px}to{background-position:0 120px,30px 190px}}
+@keyframes sweep{0%,35%{-webkit-mask-position:center,130% 0;mask-position:center,130% 0}75%,100%{-webkit-mask-position:center,-30% 0;mask-position:center,-30% 0}}
+.enl-automne::before{background:radial-gradient(circle at 13% 31%,rgba(255,196,96,.75),rgba(255,160,60,.25) 5%,transparent 11%);mix-blend-mode:screen;animation:glow 2.6s ease-in-out infinite}
+.enl-hiver::before{background:radial-gradient(circle,rgba(255,255,255,.9) 0 1.5px,transparent 2.2px) 0 0/40px 40px,radial-gradient(circle,rgba(230,242,255,.8) 0 1px,transparent 1.8px) 30px 10px/70px 70px;animation:snow 7s linear infinite}
+.enl-hiver::after{background:radial-gradient(circle at 79% 69%,rgba(255,200,110,.45),transparent 9%),var(--enl) center/100% 100% no-repeat}
+.enl-kraken::before{background:radial-gradient(ellipse 13% 9% at 79% 79%,rgba(255,190,40,.85),rgba(255,150,30,.25) 55%,transparent);mix-blend-mode:screen;animation:glow 3.2s ease-in-out infinite}
+.enl-ete::before{background:radial-gradient(circle at 50% 10%,rgba(255,230,120,.7),rgba(255,200,80,.2) 9%,transparent 18%);mix-blend-mode:screen;animation:glow 4s ease-in-out infinite}
+.enl-printemps::before{background:radial-gradient(circle at 49% 6%,rgba(255,236,140,.6),transparent 13%),radial-gradient(circle,rgba(255,250,200,.9) 0 1.3px,transparent 2px) 10px 0/56px 56px;mix-blend-mode:screen;animation:glow 4.5s ease-in-out infinite}
+.enl-magie::before{background:radial-gradient(circle at 13% 27%,rgba(150,255,90,.7),transparent 8%),radial-gradient(circle at 69% 48%,rgba(150,255,90,.6),transparent 7%),radial-gradient(circle at 62% 63%,rgba(150,255,90,.6),transparent 7%),radial-gradient(circle at 70% 6%,rgba(150,255,90,.45),transparent 7%);mix-blend-mode:screen;animation:flk 1.6s steps(1,end) infinite}
+.enl-mystique::before{background:radial-gradient(circle at 82% 50%,rgba(255,200,100,.7),transparent 8%),radial-gradient(circle at 71% 76%,rgba(190,150,255,.6),transparent 10%),radial-gradient(circle at 50% 6%,rgba(255,225,140,.5),transparent 9%);mix-blend-mode:screen;animation:glow 3s ease-in-out infinite}
+.enl-tuning::before{background:radial-gradient(circle at 12% 34%,rgba(255,130,30,.6),transparent 9%),radial-gradient(circle at 88% 68%,rgba(255,130,30,.6),transparent 9%),radial-gradient(circle at 70% 90%,rgba(255,150,40,.6),transparent 12%);mix-blend-mode:screen;animation:flk 1s steps(1,end) infinite}
+.enl-bonbon::before,.enl-chibi::before{background:radial-gradient(circle,#fff 0 1.6px,rgba(255,255,255,.4) 2.4px,transparent 4px) 0 0/90px 90px,radial-gradient(circle,#fff6d0 0 1.2px,transparent 3px) 45px 40px/110px 110px;animation:twk2 2.4s ease-in-out infinite}
+.enl-medieval::before{background:linear-gradient(115deg,transparent 40%,rgba(255,240,190,.9) 50%,transparent 60%);-webkit-mask:url(enl/medieval.webp?masque) center/100% 100% no-repeat;mask:url(enl/medieval.webp?masque) center/100% 100% no-repeat;background-size:260% 100%;animation:shine 4s ease-in-out infinite}
 @keyframes shine{0%,30%{background-position:120% 0}70%,100%{background-position:-60% 0}}
-.enl-ronces{border-color:#56713f!important}
-.enl-ronces::after{box-shadow:inset 0 0 0 3px #3f5a2e,inset 0 0 0 4px #8fae6b,inset 0 0 34px rgba(30,60,22,.75);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%238fae6b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 56C6 30 18 12 56 4'/%3E%3Cpath d='M14 34l-8-3M22 22l-7-7M34 12l-3-8M9 46l-6 1'/%3E%3C/g%3E%3Ccircle cx='40' cy='9' r='3.2' fill='%23c87b8e'/%3E%3Ccircle cx='11' cy='38' r='2.6' fill='%23c87b8e'/%3E%3C/svg%3E") top left/34% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%238fae6b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M56 4C54 30 42 48 4 56'/%3E%3Cpath d='M46 26l8 3M38 38l7 7M26 48l3 8M51 14l6-1'/%3E%3C/g%3E%3Ccircle cx='20' cy='51' r='3.2' fill='%23c87b8e'/%3E%3C/svg%3E") bottom right/34% auto no-repeat}
-.enl-etoiles{border-color:#8f9bd6!important}
-.enl-etoiles::after{box-shadow:inset 0 0 0 1px rgba(200,210,255,.7),inset 0 0 36px rgba(110,125,220,.45)}
-.enl-etoiles::before{z-index:4;background:radial-gradient(circle,#fff 0 1.3px,transparent 2px) 12% 18%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 78% 10%/22px 22px no-repeat,radial-gradient(circle,#dfe4ff 0 1.6px,transparent 2.4px) 88% 42%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 30% 52%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1.3px,transparent 2px) 64% 64%/22px 22px no-repeat,radial-gradient(circle,#e8d9ff 0 1px,transparent 1.6px) 8% 70%/22px 22px no-repeat,radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 50% 28%/22px 22px no-repeat;animation:twk 2.6s ease-in-out infinite alternate}
-@keyframes twk{from{opacity:.35}to{opacity:1}}
-.enl-sceau::after{box-shadow:inset 0 0 0 1px rgba(196,72,64,.7);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='34%25'%3E%3Cstop offset='0' stop-color='%23e0675c'/%3E%3Cstop offset='1' stop-color='%23861d1d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M50 6l9 6 11-1 5 10 10 5-1 11 6 9-6 9 1 11-10 5-5 10-11-1-9 6-9-6-11 1-5-10-10-5 1-11-6-9 6-9-1-11 10-5 5-10 11 1z' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23f2b6a8' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M50 33l4.5 11.5L66 46l-9 7.5 3 12-10-6.5-10 6.5 3-12-9-7.5 11.5-1.5z' fill='%23f2b6a8' fill-opacity='.8'/%3E%3C/svg%3E") right 10px top 44px/26% auto no-repeat}
-.enl-encre{border-color:#7a5cc8!important}
-.enl-encre::after{animation:ink 5s ease-in-out infinite}
-@keyframes ink{0%,100%{box-shadow:inset 0 0 0 2px #7a5cc8,inset 0 0 38px rgba(110,70,200,.6)}50%{box-shadow:inset 0 0 0 2px #4f9b86,inset 0 0 46px rgba(60,160,140,.55)}}
-.enl-encre::before{z-index:4;background:radial-gradient(ellipse 40% 26% at 0 0,rgba(40,20,80,.85),transparent 70%),radial-gradient(ellipse 30% 20% at 100% 100%,rgba(20,60,60,.8),transparent 70%)}
-.enl-flamme{border-color:#e08a3c!important}
-.enl-flamme::after{box-shadow:inset 0 0 0 1px #f0a35a;animation:flick 1.8s ease-in-out infinite}
-.enl-flamme::before{z-index:2;background:radial-gradient(ellipse 80% 45% at 50% 105%,rgba(255,140,40,.55),transparent 70%);animation:flick2 1.3s ease-in-out infinite alternate}
-@keyframes flick{0%,100%{box-shadow:inset 0 0 0 1px #f0a35a,inset 0 -20px 40px -10px rgba(255,150,50,.5)}45%{box-shadow:inset 0 0 0 1px #f0a35a,inset 0 -28px 50px -10px rgba(255,120,30,.65)}}
-@keyframes flick2{from{opacity:.65}to{opacity:1}}
-.enl-givre{border-color:#bfe3f2!important}
-.enl-givre::after{box-shadow:inset 0 0 0 2px rgba(205,236,250,.85),inset 0 0 30px rgba(180,225,250,.5);background:radial-gradient(circle at 0 0,rgba(235,248,255,.6),transparent 26%),radial-gradient(circle at 100% 0,rgba(235,248,255,.45),transparent 20%),radial-gradient(circle at 100% 100%,rgba(235,248,255,.35),transparent 22%)}
-.enl-givre::before{z-index:2;background:rgba(170,210,240,.12);mix-blend-mode:screen}
-.enl-rubrique{border-color:var(--rose)!important}
-.enl-rubrique::after{border:5px double var(--rose)}
-.enl-rubrique::before{z-index:4;background:linear-gradient(var(--rose),var(--rose)) left 50% top 6px/34% 2px no-repeat,linear-gradient(var(--rose),var(--rose)) left 50% bottom 6px/34% 2px no-repeat}
 </style>
 </head>
 <body>
@@ -691,7 +692,7 @@ function renderHome(){
  else{
   if(tags.length)html+=`<div class="chips tagrow">${tags.map(t=>`<button type="button" class="chip tag ${tagFilter===t?'on':''}" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`;
   const list=specs.filter(s=>{const e=espOf(s);return(!filter||(e&&e.cat===filter))&&(!tagFilter||(s.tags||[]).includes(tagFilter))&&(!q||(s.name+' '+(e?e.name:'')+' '+(s.tags||[]).join(' ')).toLowerCase().includes(q))}).sort((a,b)=>b.updated-a.updated);
-  html+=list.length?`<div class="gallery">${list.map((s,i)=>{const e=espOf(s);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}"><span class="num">N° ${specNo(s)}</span>${s.photos.length>1?`<span class="n">${s.photos.length}</span>`:''}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'Espèce perdue')}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucun spécimen ne correspond.</p>`}
+  html+=list.length?`<div class="gallery">${list.map((s,i)=>{const e=espOf(s);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}<span class="num">N° ${specNo(s)}</span>${s.photos.length>1?`<span class="n">${s.photos.length}</span>`:''}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'Espèce perdue')}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucun spécimen ne correspond.</p>`}
  body.innerHTML=html;
  $('#cm-e').onclick=()=>{codexMode='especes';renderHome()};$('#cm-s').onclick=()=>{codexMode='specimens';renderHome()};
  body.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{tagFilter=tagFilter===b.dataset.t?'':b.dataset.t;renderHome()});
@@ -708,7 +709,7 @@ function renderEspece(id){$('#v-fiche').innerHTML='';const e=nodeOf(id);const b=
  <div class="facts"><div><small>${ico('i-dia')}Catégorie</small><b>${esc(e.cat)}</b></div><div><small>${ico('i-star')}Spécimens</small><b>${S.length}</b></div><div><small>${ico('i-const')}Constellation</small><b>${C?esc(C.name):'Errante'}</b></div><div><small>${ico('i-moon')}Images</small><b>${S.reduce((a,s)=>a+s.photos.length,0)}</b></div></div>
  <div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><textarea class="sorcier" id="sorc" rows="3" placeholder="Que dit le sorcier de cette espèce en général ?">${esc(e.sorcier||'')}</textarea><div class="saved" id="svd"></div></div>
  <p class="eyebrow">La définition savante</p><div id="wiki">${wikiHTML(e)}</div>
- <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ils sont tous frères et sœurs, enfants de l’espèce « ${esc(e.name)} ».</p>`:''}
+ <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ils sont tous frères et sœurs, enfants de l’espèce « ${esc(e.name)} ».</p>`:''}
  <button class="btn outline wide" type="button" id="adds" style="margin-top:14px">${ico('i-cam')}Ajouter un spécimen</button></div>
  ${familyHTML(e)}
  <div class="acts" style="margin-top:22px"><button class="btn ghost small" type="button" id="edite">Modifier l’espèce</button></div>
@@ -730,10 +731,10 @@ async function deleteSpec(sp){for(const p of sp.photos)await Store.delPhoto(p.id
 
 /* ---------- Page d'un spécimen ---------- */
 function renderSpec(id){$('#v-espece').innerHTML='';const s=nodeOf(id);const b=$('#v-fiche');if(!s||s.kind!=='specimen'){show({v:'home'},false);return}const e=espOf(s);
- const canEnl=!s.enl&&!s.demo&&freeEnl().length&&s.photos.length;
- b.innerHTML=`<div class="hero${enlC(s)}"><div class="car" id="car">${s.photos.map(p=>`<div class="slide"><img alt="${esc(s.name)}" data-photo="${esc(p.id)}"></div>`).join('')}</div>
+ const canEnl=!s.enl&&!s.demo&&freeEnl().length&&s.photos.length;setTimeout(()=>{const r=$('#enl-rm');if(r)r.onclick=()=>maitreRemove(s);const eb=$('#enlb');if(eb)eb.onclick=()=>enlSheet(s)},0);
+ b.innerHTML=`<div class="hero${enlC(s)}">${enlDk(s)}<div class="car" id="car">${s.photos.map(p=>`<div class="slide"><img alt="${esc(s.name)}" data-photo="${esc(p.id)}"></div>`).join('')}</div>
   <button class="ibtn close" type="button" id="fb" aria-label="Fermer">${ico('i-close')}</button>${canEnl?`<button class="ibtn enlbtn" type="button" id="enlb" aria-label="Poser une enluminure">${ico('i-enl')}</button>`:''}${s.photos.length>1?`<div class="dots" id="dots">${s.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
- <div class="wrap fiche"><p class="meta" id="meta"></p><button class="eyebrow linkish" type="button" id="toesp">${esc(e?e.cat:'')} › ${esc(e?e.name:'Espèce perdue')}${s.demo?' · exemple':''}</button><h1>${esc(s.name)}</h1>${s.enl&&enlOf(s.enl)?`<p class="eyebrow enl-badge" style="margin:-2px 0 6px">${ico('i-enl')} ${esc(enlOf(s.enl).n)}</p>`:''}<p class="by">${s.from?'Recopié des archives de '+esc(s.from):'Spécimen N° '+specNo(s)}</p>
+ <div class="wrap fiche"><p class="meta" id="meta"></p><button class="eyebrow linkish" type="button" id="toesp">${esc(e?e.cat:'')} › ${esc(e?e.name:'Espèce perdue')}${s.demo?' · exemple':''}</button><h1>${esc(s.name)}</h1>${s.enl&&enlOf(s.enl)?`<p class="eyebrow enl-badge" style="margin:-2px 0 6px">${ico('i-enl')} ${esc(enlOf(s.enl).n)}${maitre?` · <button class="link" type="button" id="enl-rm">retirer (mode maître)</button>`:''}</p>`:''}<p class="by">${s.from?'Recopié des archives de '+esc(s.from):'Spécimen N° '+specNo(s)}</p>
  <div class="facts"><div><small>${ico('i-moon')}Vu le</small><b id="fd"></b></div><div><small>${ico('i-pin')}Lieu</small><b id="fl"></b></div><div><small>${ico('i-dia')}Espèce</small><b>${esc(e?e.name:'—')}</b></div><div><small>${ico('i-star')}Spécimen</small><b>N° ${specNo(s)}</b></div></div>
  <div class="tagline">${(s.tags||[]).map(t=>`<button type="button" class="chip tag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}<button type="button" class="chip new" id="tagadd">+ étiquette</button></div>
  <div id="vnote"></div>
@@ -925,17 +926,29 @@ function pickAvatar(){$('#f-ava').value='';$('#f-ava').click()}
 /* ---------- Le grimoire assoiffé : dons d'encre et enluminures ---------- */
 const FEATURES={ench:false,cartes:false};
 const ENL=[
- {k:'or',n:'Feuille d’or',d:'Un double filet doré, et un reflet qui passe de temps en temps sur la photo.'},
- {k:'ronces',n:'Cadre de ronces',d:'Des ronces s’enroulent dans deux coins, avec de petites baies roses.'},
- {k:'etoiles',n:'Poussière d’étoiles',d:'Une lueur bleutée et des étoiles minuscules qui scintillent.'},
- {k:'sceau',n:'Sceau de cire',d:'Un sceau de cire rouge frappé d’une étoile. Le grimoire authentifie.'},
- {k:'encre',n:'Encre vivante',d:'Le cadre respire lentement, du violet au vert. Quelque chose habite la photo.'},
- {k:'flamme',n:'Flamme de cierge',d:'Une lueur chaude qui vacille par le bas, comme une bougie posée devant.'},
- {k:'givre',n:'Givre ancien',d:'Des coins gelés et un voile froid, comme une page oubliée dehors en hiver.'},
- {k:'rubrique',n:'Rubrique écarlate',d:'Un double trait rose, comme les titres des vieux manuscrits.'}];
+ {k:'automne',n:'Automne flamboyant',d:'Feuilles rousses, champignons et lanterne qui veille. Pour les promenades qui sentent le sous-bois.'},
+ {k:'bonbon',n:'Bonbonnière',d:'Rubans roses, fraises et un chat qui fait la sieste. Le grimoire a un faible pour la douceur.'},
+ {k:'chibi',n:'La Compagnie',d:'Une bande d’aventuriers et un slime ravi s’accrochent au cadre pour admirer votre trouvaille.'},
+ {k:'ete',n:'Plein été',d:'Soleil, hibiscus et jus de fruit. Le spécimen part en vacances, et il ne revient pas.'},
+ {k:'hiver',n:'Cœur d’hiver',d:'Branches givrées, écharpe tissée et lanterne au chaud. La neige tombe doucement sur la photo.'},
+ {k:'kraken',n:'Étreinte du Kraken',d:'Des tentacules l’enserrent, et un œil vous observe. Il ne rendra pas ce spécimen.'},
+ {k:'magie',n:'Grimoire interdit',d:'Crâne, potion et flammes vertes. Ce spécimen a été consigné dans le mauvais livre.'},
+ {k:'mystique',n:'Nuit mystique',d:'Lunes, encens et boule de cristal. Le spécimen connaît votre avenir, mais il se tait.'},
+ {k:'medieval',n:'Marge médiévale',d:'Rinceaux dorés, fleurs de lys, et un lapin chevalier qui charge à dos d’escargot.'},
+ {k:'printemps',n:'Éveil du printemps',d:'Bourgeons, muguet et violettes. Tout repousse, même le moral du grimoire.'},
+ {k:'tuning',n:'Turbo infernal',d:'Damier, flammes et turbo. Ce spécimen fait du 0 à 100 en 3 secondes, au moins.'}];
 const enlOf=k=>ENL.find(x=>x.k===k);
 const enlC=s=>s&&s.enl&&enlOf(s.enl)?' enl enl-'+s.enl:'';
+const enlDk=s=>s&&s.enl&&enlOf(s.enl)?'<i class="enl-dk" aria-hidden="true"></i>':'';
 const PALIER=10;
+// Mode maître : réservé aux comptes dont l'e-mail (haché, jamais écrit en clair) est dans cette liste.
+const MAITRES=['557149b3f0a33fcd68e4f43b919ff447580e6e4cc2db43949fc966a94b8f13b4'];
+let maitre=false;
+async function checkMaitre(){try{const e=Cloud.user&&Cloud.user.email;if(!e){maitre=false;return}const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(e.trim().toLowerCase())))].map(b=>b.toString(16).padStart(2,'0')).join('');maitre=MAITRES.includes(h)}catch(e){maitre=false}
+ if(maitre&&cur.v==='scribe')show(cur,false)}
+function maitreGive(){sheet(`<p class="eyebrow">Mode maître</p><h2>Quelle enluminure ?</h2><p class="lead">Elle rejoint votre réserve, sans compter de don. Personne d’autre n’a ce passe-droit.</p><div class="enl-pick">${ENL.map(x=>`<button type="button" data-k="${x.k}">${enlPlate(x.k,'')}<b>${esc(x.n)}</b></button>`).join('')}</div>`,
+ s=>s.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{encre.enl.push({m:-Date.now(),s:b.dataset.k,on:null});await saveEncre();s.close();toast('Le grimoire s’incline devant son maître.');show(cur,false)}))}
+async function maitreRemove(sp){const it=encre.enl.find(x=>x.on===sp.id);if(it)it.on=null;sp.enl=null;sp.updated=Date.now();await Store.put(sp);await saveEncre();toast('Enluminure retirée et remise en réserve (mode maître).');show(cur,false)}
 let encre={days:[],enl:[]};
 const dons=()=>encre.days.length;
 const today=()=>ymd(new Date());
@@ -991,7 +1004,7 @@ async function offerInk(sp){if(sp.demo||donnéAujourdhui())return false;encre.da
  const after=()=>{if(document.querySelector('.levelup')){setTimeout(after,500);return}
   if(won.length)rewardShow(won[0],sp);else toast(`Le grimoire boit. ${nextIn()===PALIER?'':'Encore '+plural(nextIn(),'don','dons')+' avant une enluminure.'}`.trim())};
  setTimeout(after,700);return true}
-function enlPlate(k,photoId,cls=''){return `<div class="plate${k?' enl enl-'+k:''} ${cls}">${photoId?`<img alt="" data-photo="${esc(photoId)}">`:'<span class="plate-blank"></span>'}</div>`}
+function enlPlate(k,photoId,cls=''){return `<div class="plate${k?' enl enl-'+k:''} ${cls}">${photoId?`<img alt="" data-photo="${esc(photoId)}">`:'<span class="plate-blank"></span>'}${k?'<i class="enl-dk" aria-hidden="true"></i>':''}</div>`}
 function rewardShow(it,sp){buzz([20,60,20,60,40]);const E=enlOf(it.s);const d=document.createElement('div');d.className='levelup reward';
  const bonus=bonusAt(it.m),extra=bonus==='ench'&&FEATURES.ench?'<p>Et il murmure un enchantement. Il vous attend dans votre carnet.</p>':bonus==='carte'&&FEATURES.cartes?'<p>Et il laisse tomber une carte. Elle vous attend dans votre carnet.</p>':'';
  d.innerHTML=`<div class="rays"></div><div><p class="eyebrow">Don n° ${it.m} · le grimoire récompense</p>${enlPlate(it.s,sp&&!sp.enl&&sp.photos[0]?sp.photos[0].id:'')}<h2>${esc(E.n)}.</h2><p>${esc(E.d)}</p>${extra}<div class="acts">${sp&&!sp.enl&&!sp.demo?`<button class="btn" type="button" id="rw-put">La poser sur « ${esc(sp.name)} »</button>`:''}<button class="btn ghost" type="button" id="rw-keep">La garder pour plus tard</button></div></div>`;
@@ -1014,8 +1027,8 @@ function tresorHTML(){const n=dons(),L=encre.enl;
  ${L.length?`<div class="tresor">${L.slice().reverse().map(x=>{const sp=x.on&&nodeOf(x.on);return `<button type="button" class="t ${x.on?'':'free'}" data-m="${x.m}">${enlPlate(x.s,sp&&sp.photos[0]?sp.photos[0].id:'')}<b>${esc(enlOf(x.s).n)}</b><small>${x.on?(sp?'Posée sur « '+esc(sp.name)+' »':'Brûlée avec son spécimen'):'En réserve · don n° '+x.m}</small></button>`}).join('')}</div>`:`<p class="note">Aucune enluminure encore. Elles arrivent tous les ${PALIER} dons.</p>`}
  ${FEATURES.ench?`<p class="eyebrow" style="margin-top:18px">Enchantements</p><p class="note">${plural(enchCount(n),'enchantement gagné','enchantements gagnés')}.</p>`:''}
  ${FEATURES.cartes?`<p class="eyebrow" style="margin-top:18px">Cartes du grimoire</p><p class="note">${plural(carteCount(n),'carte révélée','cartes révélées')}.</p>`:''}
- <button class="btn ghost wide" type="button" id="tr-grim" style="margin-top:16px">Écouter le grimoire</button></div>`}
-function bindTresor(b){const g=b.querySelector('#tr-grim');if(g)g.onclick=grimPop;hydrate(b.querySelector('#tresor')||b);
+ <button class="btn ghost wide" type="button" id="tr-grim" style="margin-top:16px">Écouter le grimoire</button>${maitre?`<button class="btn ghost wide" type="button" id="tr-m" style="margin-top:10px">${ico('i-enl')}Mode maître · recevoir une enluminure</button>`:''}</div>`}
+function bindTresor(b){const g=b.querySelector('#tr-grim');if(g)g.onclick=grimPop;const tm=b.querySelector('#tr-m');if(tm)tm.onclick=maitreGive;hydrate(b.querySelector('#tresor')||b);
  b.querySelectorAll('.tresor .t').forEach(x=>x.onclick=()=>{const it=encre.enl.find(e=>e.m===+x.dataset.m);if(!it)return;if(it.on){const sp=nodeOf(it.on);if(sp)show({v:'fiche',id:sp.id});return}pickSpecForEnl(it)})}
 function pickSpecForEnl(it){const L=specs.filter(s=>!s.enl&&!s.demo&&!s.from&&s.photos.length).sort((a,b)=>b.updated-a.updated);if(!L.length){toast('Aucun spécimen à enluminer. Consignez-en un d’abord.');return}
  sheet(`<p class="eyebrow">${esc(enlOf(it.s).n)}</p><h2>Sur quel spécimen ?</h2><p class="lead">Choisissez avec soin : c’est définitif.</p><div class="enl-pick">${L.slice(0,40).map(s=>`<button type="button" data-s="${esc(s.id)}">${enlPlate(it.s,s.photos[0].id)}<b>${esc(s.name)}</b></button>`).join('')}</div>`,
@@ -1099,7 +1112,7 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   this.sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPasswordSheet,300);const nu=session?session.user:null;if(nu&&(!this.user||this.user.id!==nu.id)){this.user=nu;this.afterLogin()}else if(!nu&&this.user){this.user=null;this.friends=[];this.inbox=[];if(cur.v==='scribe')renderScribe()}});
   const {data}=await this.sb.auth.getSession();if(data&&data.session&&!this.user){this.user=data.session.user;await this.afterLogin()}
   addEventListener('online',()=>this.flushAll())},
- async afterLogin(){try{
+ async afterLogin(){checkMaitre();try{
   let{data:p,error:e1}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle();this.lastErr=e1?e1.message:'';if(!p&&!e1){const{error:e2}=await this.sb.from('profiles').insert({id:this.user.id});if(e2)this.lastErr=e2.message;({data:p}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle())}this.profile=p||{id:this.user.id,scribe:{}};
   const remoteScribe={...(this.profile.scribe||{})};const rEnc=remoteScribe.encre;delete remoteScribe.encre;if(rEnc){encre=mergeEncre(encre,rEnc);settle();await Store.putMeta({id:'encre',data:encre})}
   if(!Object.values(remoteScribe).some(Boolean)&&Object.values(scribe).some(Boolean))await this.pushProfile();
@@ -1234,7 +1247,7 @@ function bindCircle(b){
  const up=b.querySelector('#c-up');if(up)up.onclick=()=>authSheet('up');const ci=b.querySelector('#c-in');if(ci)ci.onclick=()=>authSheet('in');const cg=b.querySelector('#c-google');if(cg)cg.onclick=googleLogin;
  const iv=b.querySelector('#c-inv');if(iv)iv.onclick=inviteSheet;
  const cc=b.querySelector('#c-code');if(cc)cc.onclick=()=>sheet(`<h2>Un code d’invitation ?</h2><p class="lead">Le code de scribe de votre ami, en lettres et chiffres.</p><label class="field"><span>Code</span><input id="cc-v" autocomplete="off" autocapitalize="off" placeholder="ex. 3f9a1c0b7d2e"></label><button class="btn wide" type="button" id="cc-go">Sceller le lien</button>`,s=>{s.querySelector('#cc-go').onclick=()=>{const v=s.querySelector('#cc-v').value.trim().toLowerCase();if(!/^[a-z0-9]{6,}$/.test(v)){toast('Ce code ne ressemble à rien de connu.');return}s.close();Cloud.acceptInvite(v)}});
- const out=b.querySelector('#c-out');if(out)out.onclick=async()=>{if(!out.dataset.sure){out.dataset.sure=1;out.textContent='Vraiment ?';return}await Cloud.sb.auth.signOut();Cloud.user=null;Cloud.friends=[];Cloud.inbox=[];updateBadge();toast('Déconnecté. Vos pages restent sur ce téléphone.');renderScribe()};
+ const out=b.querySelector('#c-out');if(out)out.onclick=async()=>{if(!out.dataset.sure){out.dataset.sure=1;out.textContent='Vraiment ?';return}await Cloud.sb.auth.signOut();Cloud.user=null;maitre=false;Cloud.friends=[];Cloud.inbox=[];updateBadge();toast('Déconnecté. Vos pages restent sur ce téléphone.');renderScribe()};
  b.querySelectorAll('[data-friend]').forEach(x=>x.onclick=()=>show({v:'friend',id:x.dataset.friend}));
  b.querySelectorAll('[data-share]').forEach(x=>x.onclick=()=>openShare(x.dataset.share));
  hydrateAvatars(b)}
@@ -1250,11 +1263,11 @@ function renderExt(){const b=$('#v-ext');if(!ext){show({v:'home'},false);return}
   <div class="wrap fiche"><p class="meta">Espèce</p><p class="eyebrow">${esc(e.cat)}</p><h1>${esc(e.name)}</h1><p class="by">Dans le codex de ${esc(ext.ownerName||'un scribe')}</p>
   ${e.sorcier?`<div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><p style="font-style:italic;font-size:21px;margin:0">${esc(e.sorcier)}</p></div>`:''}
   ${e.wiki&&e.wiki.text?`<p class="eyebrow">La définition savante</p><p class="scene">${esc(e.wiki.text)}</p>`:''}
-  <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(own+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}"><span class="cap"><h3>${esc(s.name)}</h3></span></button>`).join('')}</div>`:'<p class="note">Aucun spécimen visible.</p>'}</div></div>`;
+  <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(own+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}">${enlDk(s)}<span class="cap"><h3>${esc(s.name)}</h3></span></button>`).join('')}</div>`:'<p class="note">Aucun spécimen visible.</p>'}</div></div>`;
   hydrateRemote(b);$('#xb').onclick=()=>goBack({v:'cercle'});
   b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{ext={...ext,kind:'specimen',node:ext.D.specs.find(s=>s.id===x.dataset.s),esp:e};show({v:'ext'})});return}
  const sp=ext.node,e=ext.esp;
- b.innerHTML=`<div class="hero${enlC(sp)}"><div class="car" id="xcar">${sp.photos.map(p=>`<div class="slide"><img alt="" data-rphoto="${esc(own+'/'+p.id+'.jpg')}"></div>`).join('')}</div><button class="ibtn close" type="button" id="xb" aria-label="Fermer">${ico('i-close')}</button>${sp.photos.length>1?`<div class="dots" id="xdots">${sp.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+ b.innerHTML=`<div class="hero${enlC(sp)}">${enlDk(sp)}<div class="car" id="xcar">${sp.photos.map(p=>`<div class="slide"><img alt="" data-rphoto="${esc(own+'/'+p.id+'.jpg')}"></div>`).join('')}</div><button class="ibtn close" type="button" id="xb" aria-label="Fermer">${ico('i-close')}</button>${sp.photos.length>1?`<div class="dots" id="xdots">${sp.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
  <div class="wrap fiche"><p class="meta" id="xmeta"></p><p class="eyebrow">${esc(e?e.cat+' › '+e.name:'')}${isShare?' · parchemin reçu':''}</p><h1>${esc(sp.name)}</h1><p class="by">Consigné par ${esc(ext.ownerName||'un scribe')}</p>
  ${(sp.tags||[]).length?`<div class="tagline">${sp.tags.map(t=>`<span class="chip tag">#${esc(t)}</span>`).join('')}</div>`:''}<div id="xnote"></div>
  ${sp.sorcier?`<div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><p style="font-style:italic;font-size:21px;margin:0">${esc(sp.sorcier)}</p></div>`:''}
@@ -1295,7 +1308,7 @@ async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.fin
   if(friendTab==='especes'){const L=D.esp.filter(e=>D.specs.some(s=>s.esp===e.id)||e.links&&e.links.length).sort((a,x)=>a.name.localeCompare(x.name,'fr'));
    fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'espèce','espèces')}</p>${L.length?`<div class="gallery">${L.map((e,i)=>{const n=D.specs.filter(s=>s.esp===e.id).length,cv=cover(e);return `<button type="button" class="plate" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-rphoto="${esc(id+'/'+cv+'.jpg')}">`:`<span class="plate-void">${ico('i-dia')}</span>`}${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)}</small></span></button>`}).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>'}</div>`}
   else{const L=D.specs.slice().sort((a,x)=>(x.updated||0)-(a.updated||0));
-   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'spécimen visible','spécimens visibles')}</p>${L.length?`<div class="gallery">${L.map((s,i)=>{const e=D.esp.find(x=>x.id===s.esp);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(id+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}"><span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'')}</small></span></button>`}).join('')}</div>`:'<p class="note">Rien de visible pour l’instant.</p>'}</div>`}
+   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'spécimen visible','spécimens visibles')}</p>${L.length?`<div class="gallery">${L.map((s,i)=>{const e=D.esp.find(x=>x.id===s.esp);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(id+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}">${enlDk(s)}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'')}</small></span></button>`}).join('')}</div>`:'<p class="note">Rien de visible pour l’instant.</p>'}</div>`}
   hydrateRemote(fb);fb.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>openE(x.dataset.e));fb.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openS(x.dataset.s))};
  tabs.forEach(t=>t.onclick=()=>{friendTab=t.dataset.ft;draw()});draw()}
 

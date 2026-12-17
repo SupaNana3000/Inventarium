@@ -349,7 +349,7 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .grim-strip small{display:block;color:var(--ink2);font-style:italic;font-size:15px;line-height:1.3}
 .grim-strip .cnt{font:600 14px Cinzel,serif;color:var(--gold)}
 .drops{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
-.drops svg{width:20px;height:26px}
+.drops{gap:12px}.drops svg{width:30px;height:39px}
 .drops .on path{fill:#3d2b5c;stroke:#9d7fe0}
 .drops .off path{fill:none;stroke:#3a3c48}
 .drops .new{animation:dropin .7s cubic-bezier(.2,1.6,.4,1) both .35s}
@@ -971,7 +971,7 @@ const FOILS=['bronze','argent','or','prisme'];
 const foilVars=id=>{const h=hash(String(id||Math.random()));return `--fa:${95+h%50}deg;--fx:${h%100}%;--fy:${(h>>7)%100}%;--fd:-${(h>>3)%9}s`};
 const foilEl=(k,id)=>FOILS.includes(k)?`<i class="enl-foil" aria-hidden="true" style="${foilVars(id)}"></i>`:'';
 const enlDk=s=>s&&s.enl&&enlOf(s.enl)?'<i class="enl-dk" aria-hidden="true"></i>'+foilEl(s.enl,s.id):'';
-const PALIER=10;
+const PALIER=3;
 // Mode maître : réservé aux comptes dont l'e-mail (haché, jamais écrit en clair) est dans cette liste.
 const MAITRES=['557149b3f0a33fcd68e4f43b919ff447580e6e4cc2db43949fc966a94b8f13b4'];
 let maitre=false;
@@ -989,23 +989,24 @@ async function saveEncre(){await Store.putMeta({id:'encre',data:encre});Cloud.pu
 function mergeEncre(a,b){if(!b)return a;const days=[...new Set([...(a.days||[]),...(b.days||[])])].sort();const map=new Map();
  for(const x of[...(a.enl||[]),...(b.enl||[])]){const h=map.get(x.m);if(!h||(!h.on&&x.on))map.set(x.m,{...x})}
  return{days,enl:[...map.values()].sort((x,y)=>x.m-y.m)}}
-// Toutes les 10 gouttes, une enluminure. Toutes les 20, un bonus en alternance (enchantement, puis carte) : codé, pas encore activé.
+// Tous les 3 dons, une enluminure. Tous les 6, un bonus en alternance (enchantement, puis carte) : codé, pas encore activé.
 function settle(){const won=[];const n=dons();for(let m=PALIER;m<=n;m+=PALIER){if(encre.enl.some(x=>x.m===m))continue;
  const owned=new Set(encre.enl.map(x=>x.s));const pool=ENL.filter(x=>!owned.has(x.k));const s=pick(pool.length?pool:ENL).k;const it={m,s,on:null};encre.enl.push(it);won.push(it)}return won}
-const enchCount=n=>n>=20?Math.floor((n-20)/40)+1:0;
-const carteCount=n=>Math.floor(n/40);
-const bonusAt=m=>m%20?null:((m/20)%2===1?'ench':'carte');
+const BONUS=PALIER*2;
+const enchCount=n=>n>=BONUS?Math.floor((n-BONUS)/(BONUS*2))+1:0;
+const carteCount=n=>Math.floor(n/(BONUS*2));
+const bonusAt=m=>m%BONUS?null:((m/BONUS)%2===1?'ench':'carte');
 const freeEnl=()=>encre.enl.filter(x=>!x.on);
 const nextIn=()=>{const n=dons();return PALIER-(n%PALIER)};
 function lastGap(){const d=encre.days.slice().sort();if(!d.length)return -1;const last=d[d.length-1];const[y,m,dd]=last.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((t-new Date(y,m-1,dd))/864e5)}
 function mood(){if(donnéAujourdhui())return'repu';const g=lastGap();if(g<0)return'eveil';if(g<=1)return'soif';if(g<=3)return'impatient';if(g<=7)return'boudeur';return'theatral'}
 const MOODS={
- eveil:{t:'Le grimoire s’éveille.',l:['Je suis le grimoire. J’ai soif. Pas d’eau : d’encre. Montrez-moi une chose du monde, et je la boirai.','Mes pages sont blanches et ça me démange. Nourrissez-moi d’une image.','On m’a enfermé dans un téléphone. Le moins que vous puissiez faire, c’est me montrer quelque chose.']},
- soif:{t:'Le grimoire a soif.',l:['Ma gorge de papier crisse. Une photo, scribe. Une seule.','J’ai rêvé d’une tasse cette nuit. Trouvez-m’en une vraie.','L’encre d’hier est déjà sèche. Je réclame ma ration.','Aujourd’hui j’ai envie de quelque chose de rond. Ou de vert. Je ne suis pas difficile, j’ai juste soif.','Le monde est rempli de choses que je n’ai jamais bues. C’est insupportable.','Un pigeon. Un nuage. Une poignée de porte. N’importe quoi, mais vite.']},
- impatient:{t:'Le grimoire s’impatiente.',l:['Deux jours sans encre. Je commence à compter mes propres pages.','Je ne dis rien. Je tourne juste mes pages très fort.','Vous avez des yeux, un téléphone et un grimoire assoiffé. Faites le calcul.','J’ai vu passer une mouche. J’ai failli la consigner moi-même.']},
- boudeur:{t:'Le grimoire boude.',l:['Je ne vous parle plus. Bon. Une photo, et on n’en parle plus.','Mes marges jaunissent. C’est votre faute, et je le note.','Je me suis mis à lire le mode d’emploi du téléphone. Voilà où j’en suis.','Une araignée a tissé sa toile sur ma reliure. Elle, au moins, me tient compagnie.']},
- theatral:{t:'Le grimoire se meurt.',l:['Tant de jours… Je me dessèche. Dites à mes pages que je les aimais.','Je commence à manger mes propres marges. Elles ont un goût de regret.','Est-ce ainsi que finissent les grimoires ? Oubliés, assoiffés, au fond d’une poche ?','J’ai écrit mon testament. Il tient en un mot : encre.']},
- repu:{t:'Le grimoire est repu.',l:['Je digère. Ne me secouez pas.','Repu pour aujourd’hui. Mes pages ronronnent.','Merci, scribe. Demain, j’aurai soif à nouveau. C’est ma malédiction, et la vôtre.','Un cru remarquable. Revenez demain, j’aurai de la place.']}};
+ eveil:{t:'Le grimoire s’éveille.',l:['J’ai soif. D’encre. Montrez-moi un truc.','Bonjour. Je mange des photos. Merci.','Mes pages sont vides. C’est gênant.']},
+ soif:{t:'Le grimoire a soif.',l:['Une photo. Une seule. Allez.','N’importe quoi. Même un caillou.','Gloups ? Gloups.','Je boirais bien une tasse. En photo.','Le monde est grand. Mon ventre aussi.','Psst. Une photo ?']},
+ impatient:{t:'Le grimoire s’impatiente.',l:['Je tape du pied. Enfin, de la reliure.','Toujours rien ? Sérieusement ?','J’ai failli manger une mouche.','Trop de pages vides. Beaucoup trop.']},
+ boudeur:{t:'Le grimoire boude.',l:['Hmpf.','Je boude. Une photo et j’arrête.','Même l’araignée me rend visite, elle.','Je ne parle plus. Sauf aux photos.']},
+ theatral:{t:'Le grimoire agonise.',l:['Je me meurs… d’ennui.','Adieu, monde cruel. Sauf si photo.','Je mange mes marges. C’est fade.','Mon testament tient en un mot : encre.']},
+ repu:{t:'Le grimoire est repu.',l:['Burp. Pardon.','Délicieux. À demain.','Je digère. Chut.','Miam. Revenez demain, j’aurai de la place.']}};
 const daySeed=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function moodLine(){const k=mood(),M=MOODS[k];return{k,t:M.t,l:M.l[daySeed(today()+k)%M.l.length]}}
 function grimSVG(cls='gill'){return `<svg class="${cls}" viewBox="0 0 200 160" aria-hidden="true"><defs><linearGradient id="gcv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c4e"/><stop offset="1" stop-color="#2a1830"/></linearGradient></defs>
@@ -1023,7 +1024,7 @@ function grimSVG(cls='gill'){return `<svg class="${cls}" viewBox="0 0 200 160" a
 const DROP='<path d="M10 2c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" stroke-width="1.6"/>';
 const gauge=()=>{const n=dons();return n&&n%PALIER===0&&donnéAujourdhui()?PALIER:n%PALIER};
 function dropsHTML(fresh){const f=gauge();return `<div class="drops" aria-label="${f} gouttes sur ${PALIER}">${Array.from({length:PALIER},(_,i)=>`<svg viewBox="0 0 20 26" class="${i<f?'on':'off'}${fresh&&i===f-1?' new':''}">${DROP}</svg>`).join('')}</div>`}
-function nextLine(){const r=nextIn();return donnéAujourdhui()?`Il a bu aujourd’hui. Prochaine enluminure dans <b>${plural(r,'don','dons')}</b>.`:`Prochaine enluminure dans <b>${plural(r,'don','dons')}</b>. Un don par jour, une photo suffit.`}
+function nextLine(){const r=nextIn();return donnéAujourdhui()?`Repu. Prochaine enluminure dans <b>${plural(r,'don','dons')}</b>.`:`Prochaine enluminure dans <b>${plural(r,'don','dons')}</b>. Une photo par jour suffit.`}
 function grimStripHTML(){const M=moodLine();return `<button type="button" class="grim-strip" id="grimstrip">${grimSVG('gi')}<span><b>${esc(M.t)}</b><small>${donnéAujourdhui()?'Repu jusqu’à demain':'Encore '+plural(nextIn(),'don','dons')+' avant une enluminure'}</small></span><span class="cnt">${gauge()}/${PALIER}</span></button>`}
 function grimPop(){lsSet('grimPop',today());const M=moodLine();
  sheet(`<div class="grim-pop">${grimSVG()}<p class="eyebrow">Le grimoire · don n° ${dons()+(donnéAujourdhui()?0:1)}</p><h2>${esc(M.t)}</h2><p class="say">« ${esc(M.l)} »</p>${dropsHTML(false)}<p class="next">${nextLine()}</p>

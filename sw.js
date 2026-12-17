@@ -1,5 +1,5 @@
 // Inventarium : garde l'application disponible même sans réseau.
-const CACHE = 'inventarium-v21';
+const CACHE = 'inventarium-v22';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Ressources externes qui ne changent jamais : polices, bibliothèques, modèle de l'oracle.
 const STATIC = /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|tfhub\.dev|kaggle\.com|storage\.googleapis\.com/;

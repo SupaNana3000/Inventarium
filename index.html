@@ -381,6 +381,8 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .enl-pick button.on b{color:var(--gold)}
 .enl-pick button.on .plate{outline:2px solid var(--gold);outline-offset:3px}
 .enl-badge{color:var(--gold)}
+.enl-cta{background:linear-gradient(120deg,#cf9f62,#e9c27a);color:#1c1508}
+.stack{position:absolute;top:8px;right:8px;z-index:5;background:var(--gold);color:#1c1508;font:700 13px Cinzel,serif;padding:2px 9px;border-radius:99px}
 .hero .enlbtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;z-index:6;color:var(--gold);border-color:#5c4a30}
 .hero .enlbtn::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold);animation:halo 2.2s ease-out infinite}
 @keyframes halo{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
@@ -731,7 +733,7 @@ async function deleteSpec(sp){for(const p of sp.photos)await Store.delPhoto(p.id
 
 /* ---------- Page d'un spécimen ---------- */
 function renderSpec(id){$('#v-espece').innerHTML='';const s=nodeOf(id);const b=$('#v-fiche');if(!s||s.kind!=='specimen'){show({v:'home'},false);return}const e=espOf(s);
- const canEnl=!s.enl&&!s.demo&&freeEnl().length&&s.photos.length;setTimeout(()=>{const r=$('#enl-rm');if(r)r.onclick=()=>maitreRemove(s);const eb=$('#enlb');if(eb)eb.onclick=()=>enlSheet(s)},0);
+ const canEnl=!s.enl&&!s.demo&&freeEnl().length&&s.photos.length;setTimeout(()=>{const r=$('#enl-rm');if(r)r.onclick=()=>maitreRemove(s);const eb=$('#enlb');if(eb)eb.onclick=()=>enlSheet(s);const eb2=$('#enlb2');if(eb2)eb2.onclick=()=>enlSheet(s)},0);
  b.innerHTML=`<div class="hero${enlC(s)}">${enlDk(s)}<div class="car" id="car">${s.photos.map(p=>`<div class="slide"><img alt="${esc(s.name)}" data-photo="${esc(p.id)}"></div>`).join('')}</div>
   <button class="ibtn close" type="button" id="fb" aria-label="Fermer">${ico('i-close')}</button>${canEnl?`<button class="ibtn enlbtn" type="button" id="enlb" aria-label="Poser une enluminure">${ico('i-enl')}</button>`:''}${s.photos.length>1?`<div class="dots" id="dots">${s.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
  <div class="wrap fiche"><p class="meta" id="meta"></p><button class="eyebrow linkish" type="button" id="toesp">${esc(e?e.cat:'')} › ${esc(e?e.name:'Espèce perdue')}${s.demo?' · exemple':''}</button><h1>${esc(s.name)}</h1>${s.enl&&enlOf(s.enl)?`<p class="eyebrow enl-badge" style="margin:-2px 0 6px">${ico('i-enl')} ${esc(enlOf(s.enl).n)}${maitre?` · <button class="link" type="button" id="enl-rm">retirer (mode maître)</button>`:''}</p>`:''}<p class="by">${s.from?'Recopié des archives de '+esc(s.from):'Spécimen N° '+specNo(s)}</p>
@@ -740,7 +742,7 @@ function renderSpec(id){$('#v-espece').innerHTML='';const s=nodeOf(id);const b=$
  <div id="vnote"></div>
  <div class="meaning" style="margin-top:6px"><p class="eyebrow">La définition du sorcier</p><textarea class="sorcier" id="sorc" rows="3" placeholder="Que dit le sorcier de ce spécimen ? Une tasse à cœurs, par exemple, invoque la magie de l’amour et des boissons chaudes.">${esc(s.sorcier||'')}</textarea><div class="saved" id="svd"></div></div>
  ${e&&e.wiki&&e.wiki.text?`<p class="eyebrow">La définition savante de l’espèce</p><p class="scene">${esc(e.wiki.text)}</p><p class="src">Selon <a href="${esc(e.wiki.url)}" target="_blank" rel="noopener">Wikipédia, « ${esc(e.wiki.title)} »</a>.</p>`:''}
- ${familyHTML(s)}<div style="height:22px"></div><button class="btn outline wide" type="button" id="addp">${ico('i-cam')}Ajouter une photo</button>
+ ${familyHTML(s)}<div style="height:22px"></div>${canEnl?`<button class="btn wide enl-cta" type="button" id="enlb2">${ico('i-enl')}Poser une enluminure · ${freeEnl().length} en réserve</button><div style="height:10px"></div>`:''}<button class="btn outline wide" type="button" id="addp">${ico('i-cam')}Ajouter une photo</button>
  <div class="acts"><button class="btn ghost small" type="button" id="sendf">${ico('i-send')}Envoyer</button><button class="btn ghost small lockbtn ${s.private?'on':''}" type="button" id="lockf">${ico(s.private?'i-lock':'i-unlock')}${s.private?'Secret':'Visible'}</button><button class="btn ghost small" type="button" id="edits">Modifier</button><button class="btn ghost small" type="button" id="editp">Modifier la photo</button></div>
  <p class="quote">« ${esc(QUOTES[hash(s.id)%QUOTES.length])} »<small>Proverbe du scribe</small></p></div>`;
  hydrate(b);
@@ -1012,10 +1014,12 @@ function rewardShow(it,sp){buzz([20,60,20,60,40]);const E=enlOf(it.s);const d=do
  const close=()=>{d.style.transition='opacity .3s';d.style.opacity=0;setTimeout(()=>d.remove(),300)};
  d.querySelector('#rw-keep').onclick=()=>{close();toast('Rangée dans votre trésor, onglet Scribe.')};const p=d.querySelector('#rw-put');if(p)p.onclick=()=>{close();confirmEnl(sp,it)}}
 // Poser une enluminure : choix, puis confirmation définitive.
-function enlSheet(sp){const F=freeEnl();if(!F.length){toast('Aucune enluminure en réserve. Le grimoire a encore soif.');return}
+const groupFree=()=>{const g=new Map();for(const x of freeEnl()){if(!enlOf(x.s))continue;if(!g.has(x.s))g.set(x.s,[]);g.get(x.s).push(x)}return[...g.entries()].map(([k,l])=>({k,l}))};
+function enlSheet(sp){const G=groupFree();if(!G.length){toast('Aucune enluminure en réserve. Le grimoire a encore soif.');return}
+ const F=G.map(g=>g.l[0]);const N=Object.fromEntries(G.map(g=>[g.k,g.l.length]));
  const ph=sp.photos[0]&&sp.photos[0].id;let sel=F[0];
- sheet(`<p class="eyebrow">Enluminer « ${esc(sp.name)} »</p><h2>Choisissez l’enluminure.</h2><p class="lead">${plural(F.length,'enluminure','enluminures')} en réserve. Une fois posée, elle ne quittera plus ce spécimen.</p>
- <div class="enl-pick">${F.map((x,i)=>`<button type="button" data-m="${x.m}" class="${i?'':'on'}">${enlPlate(x.s,ph)}<b>${esc(enlOf(x.s).n)}</b></button>`).join('')}</div><button class="btn wide" type="button" id="ep-go">Poser cette enluminure</button>`,
+ sheet(`<p class="eyebrow">Enluminer « ${esc(sp.name)} »</p><h2>Choisissez l’enluminure.</h2><p class="lead">${plural(freeEnl().length,'enluminure','enluminures')} en réserve. Une fois posée, elle ne quittera plus ce spécimen.</p>
+ <div class="enl-pick">${F.map((x,i)=>`<button type="button" data-m="${x.m}" class="${i?'':'on'}" style="position:relative">${enlPlate(x.s,ph)}${N[x.s]>1?`<span class="stack">×${N[x.s]}</span>`:''}<b>${esc(enlOf(x.s).n)}</b></button>`).join('')}</div><button class="btn wide" type="button" id="ep-go">Poser cette enluminure</button>`,
  s=>{hydrate(s);s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sel=F.find(x=>x.m===+b.dataset.m);s.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
   s.querySelector('#ep-go').onclick=()=>{s.close();setTimeout(()=>confirmEnl(sp,sel),250)}})}
 function confirmEnl(sp,it){const E=enlOf(it.s);
@@ -1024,7 +1028,8 @@ function confirmEnl(sp,it){const E=enlOf(it.s);
   it.on=sp.id;sp.enl=it.s;sp.updated=Date.now();await Store.put(sp);await saveEncre();s.close();burst(...pt,26);burst(...pt,16,'var(--gold)');buzz([10,40,20,40,60]);toast('Enluminé. Le grimoire approuve d’un grognement.');show(cur,false)}})}
 function tresorHTML(){const n=dons(),L=encre.enl;
  return `<div class="card" id="tresor" style="margin-bottom:22px"><p class="eyebrow">Le trésor du grimoire</p><h2 style="font-size:24px">${plural(n,'don d’encre','dons d’encre')}.</h2>${dropsHTML(false)}<small class="note" style="display:block;text-align:center">${nextLine()}</small>
- ${L.length?`<div class="tresor">${L.slice().reverse().map(x=>{const sp=x.on&&nodeOf(x.on);return `<button type="button" class="t ${x.on?'':'free'}" data-m="${x.m}">${enlPlate(x.s,sp&&sp.photos[0]?sp.photos[0].id:'')}<b>${esc(enlOf(x.s).n)}</b><small>${x.on?(sp?'Posée sur « '+esc(sp.name)+' »':'Brûlée avec son spécimen'):'En réserve · don n° '+x.m}</small></button>`}).join('')}</div>`:`<p class="note">Aucune enluminure encore. Elles arrivent tous les ${PALIER} dons.</p>`}
+ ${L.length?`${groupFree().length?`<p class="eyebrow" style="margin-top:16px">En réserve</p><div class="tresor">${groupFree().map(g=>`<button type="button" class="t free" data-m="${g.l[0].m}" style="position:relative">${enlPlate(g.k,'')}${g.l.length>1?`<span class="stack">×${g.l.length}</span>`:''}<b>${esc(enlOf(g.k).n)}</b><small>Toucher pour la poser</small></button>`).join('')}</div>`:''}
+ ${L.some(x=>x.on)?`<p class="eyebrow" style="margin-top:16px">Posées</p><div class="tresor">${L.filter(x=>x.on&&enlOf(x.s)).slice().reverse().map(x=>{const sp=nodeOf(x.on);return `<button type="button" class="t" data-m="${x.m}">${enlPlate(x.s,sp&&sp.photos[0]?sp.photos[0].id:'')}<b>${esc(enlOf(x.s).n)}</b><small>${sp?'Sur « '+esc(sp.name)+' »':'Brûlée avec son spécimen'}</small></button>`}).join('')}</div>`:''}`:`<p class="note">Aucune enluminure encore. Elles arrivent tous les ${PALIER} dons.</p>`}
  ${FEATURES.ench?`<p class="eyebrow" style="margin-top:18px">Enchantements</p><p class="note">${plural(enchCount(n),'enchantement gagné','enchantements gagnés')}.</p>`:''}
  ${FEATURES.cartes?`<p class="eyebrow" style="margin-top:18px">Cartes du grimoire</p><p class="note">${plural(carteCount(n),'carte révélée','cartes révélées')}.</p>`:''}
  <button class="btn ghost wide" type="button" id="tr-grim" style="margin-top:16px">Écouter le grimoire</button>${maitre?`<button class="btn ghost wide" type="button" id="tr-m" style="margin-top:10px">${ico('i-enl')}Mode maître · recevoir une enluminure</button>`:''}</div>`}

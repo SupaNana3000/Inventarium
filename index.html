@@ -399,6 +399,7 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 /* Ordre : photo, assombrissement, enluminure, texte */
 .enl-dk{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(transparent 52%,rgba(12,13,18,.92) 80%),linear-gradient(90deg,rgba(8,9,12,.55),transparent 22%,transparent 78%,rgba(8,9,12,.55)),linear-gradient(rgba(8,9,12,.45),transparent 18%)}
 .enl .cap{background:none}
+.enl .cap h3,.enl .cap small{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
 .hero .enl-dk{background:linear-gradient(90deg,rgba(8,9,12,.5),transparent 20%,transparent 80%,rgba(8,9,12,.5)),linear-gradient(rgba(8,9,12,.4),transparent 16%,transparent 84%,rgba(8,9,12,.4))}
 .hero.enl .slide{aspect-ratio:4/5;max-height:none}
 .hero.enl::before,.hero.enl::after,.hero.enl .enl-dk{bottom:auto;aspect-ratio:4/5;max-height:none}
@@ -423,6 +424,24 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .enl-bonbon::before,.enl-chibi::before{background:radial-gradient(circle,#fff 0 1.6px,rgba(255,255,255,.4) 2.4px,transparent 4px) 0 0/90px 90px,radial-gradient(circle,#fff6d0 0 1.2px,transparent 3px) 45px 40px/110px 110px;animation:twk2 2.4s ease-in-out infinite}
 .enl-medieval::before{background:linear-gradient(115deg,transparent 40%,rgba(255,240,190,.9) 50%,transparent 60%);-webkit-mask:url(enl/medieval.webp?masque) center/100% 100% no-repeat;mask:url(enl/medieval.webp?masque) center/100% 100% no-repeat;background-size:260% 100%;animation:shine 4s ease-in-out infinite}
 @keyframes shine{0%,30%{background-position:120% 0}70%,100%{background-position:-60% 0}}
+
+/* ===== Foils : cadre métal (::after) + reflet holographique (.enl-foil) ===== */
+.enl-bronze::after,.enl-argent::after,.enl-or::after,.enl-prisme::after{padding:7px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.enl-bronze::after{background:linear-gradient(135deg,#4a2a12,#b8773f 18%,#f2c08a 30%,#8a5428 44%,#d9a066 60%,#f7d2a4 72%,#6b3d1a 88%,#c88a50)}
+.enl-argent::after{background:linear-gradient(135deg,#5b6170,#d9dee7 16%,#ffffff 26%,#8d93a1 40%,#eef1f6 56%,#a9b0bd 70%,#ffffff 80%,#6b7280)}
+.enl-or::after{background:linear-gradient(135deg,#6b4708,#e9b949 16%,#fff1b8 27%,#b8860b 40%,#ffd86b 56%,#fff6d0 66%,#a87412 82%,#f0c75a)}
+.enl-prisme::after{padding:6px;background:linear-gradient(135deg,#ff6b8b,#ffd36b,#7dffb0,#6bd8ff,#b08bff,#ff7ad9,#ff6b8b) 0 0/300% 300%;animation:prism 6s linear infinite}
+@keyframes prism{to{background-position:300% 300%}}
+.enl-bronze::before,.enl-argent::before,.enl-or::before,.enl-prisme::before{inset:7px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 18px rgba(0,0,0,.45)}
+.enl-foil{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;mix-blend-mode:color-dodge;background-repeat:no-repeat,repeat;background-size:320% 320%,auto;background-position:var(--fx) var(--fy),0 0;
+ -webkit-mask:radial-gradient(ellipse 58% 52% at 50% 46%,rgba(0,0,0,.1) 35%,#000 85%);mask:radial-gradient(ellipse 58% 52% at 50% 46%,rgba(0,0,0,.1) 35%,#000 85%);animation:foil 10s ease-in-out infinite alternate;animation-delay:var(--fd,0s)}
+@keyframes foil{from{background-position:var(--fx) var(--fy),0 0}to{background-position:calc(100% - var(--fx)) calc(100% - var(--fy)),0 0}}
+.enl-bronze .enl-foil{mix-blend-mode:screen;opacity:.62;background-image:repeating-linear-gradient(var(--fa),transparent 0px,#c87a3a 20px,#ffd9a8 34px,#b0662a 48px,transparent 70px,transparent 96px),radial-gradient(circle,rgba(255,215,160,.4) 0 .8px,transparent 1.5px);background-size:320% 320%,17px 19px}
+.enl-argent .enl-foil{mix-blend-mode:screen;opacity:.6;background-image:repeating-linear-gradient(var(--fa),transparent 0px,#b8c4ff 16px,#ffffff 28px,#ffd0ee 40px,#c8fff2 52px,transparent 74px,transparent 100px),radial-gradient(circle,rgba(255,255,255,.45) 0 .8px,transparent 1.5px);background-size:320% 320%,14px 15px}
+.enl-or .enl-foil{mix-blend-mode:screen;opacity:.66;background-image:repeating-linear-gradient(var(--fa),transparent 0px,#e0a020 16px,#fff2b0 28px,#ffc040 40px,transparent 64px,transparent 90px),radial-gradient(circle,rgba(255,245,190,.55) 0 1px,transparent 1.7px);background-size:320% 320%,11px 13px}
+.enl-prisme .enl-foil{opacity:.55;background-size:220% 220%,auto;background-image:repeating-linear-gradient(var(--fa),#ff5a7a 0%,#ffc05a 3.5%,#f4ff5a 7%,#5aff96 10.5%,#5ad8ff 14%,#8a5aff 17.5%,#ff5ad8 21%,#ff5a7a 24.5%),repeating-linear-gradient(calc(var(--fa) + 70deg),transparent 0 5px,rgba(255,255,255,.14) 5px 6px)}
+.hero .enl-foil{bottom:auto;aspect-ratio:4/5;background-position:clamp(0%,calc(var(--fx) + var(--tx,0%)),100%) clamp(0%,calc(var(--fy) + var(--ty,0%)),100%),0 0}
+.hero.enl-bronze::before,.hero.enl-argent::before,.hero.enl-or::before,.hero.enl-prisme::before{bottom:auto;border-radius:0}
 </style>
 </head>
 <body>
@@ -598,11 +617,12 @@ async function photoURL(id){if(!id)return'';if(urls.has(id))return urls.get(id);
 function hydrate(root){root.querySelectorAll('img[data-photo]').forEach(async im=>{const u=await photoURL(im.dataset.photo);if(u)im.src=u})}
 
 /* ---------- Données : espèces et spécimens ---------- */
-let especes=[],specs=[],codexMode='especes',filter='',tagFilter='',query='';
+let especes=[],specs=[],codexMode='specimens',filter='',tagFilter='',query='';
 const nodeOf=id=>id&&(especes.find(x=>x.id===id)||specs.find(x=>x.id===id));
 const espOf=s=>s&&especes.find(e=>e.id===s.esp);
 const specsOf=e=>specs.filter(s=>s.esp===e.id);
-const coverOf=e=>{const s=specsOf(e).find(s=>s.photos.length);return s?s.photos[0].id:''};
+const coverSpec=e=>{const L=specsOf(e).filter(s=>s.photos.length);return L.find(s=>s.enl)||L[0]||null};
+const coverOf=e=>{const s=coverSpec(e);return s?s.photos[0].id:''};
 const constHolder=n=>n&&(n.kind==='specimen'?espOf(n):n);
 const counts=()=>{const m={};CATS.forEach(c=>m[c.k]=0);specs.forEach(s=>{const e=espOf(s);if(e)m[e.cat]=(m[e.cat]||0)+s.photos.length});return m};
 const specNo=s=>String(specs.slice().sort((a,b)=>a.created-b.created).indexOf(s)+1).padStart(3,'0');
@@ -687,16 +707,16 @@ function renderHome(){
  $('#chipnew').onclick=()=>newCategory(c=>{filter=c.k;renderHome()});
  const fc=filter&&catOf(filter);$('#catedit').innerHTML=fc&&fc.custom?`<button class="link" type="button" id="ce">Modifier la catégorie</button>`:'';if($('#ce'))$('#ce').onclick=()=>editCategory(fc);
  const q=query.trim().toLowerCase();const tags=allTags();
- let html=`<div class="seg" style="margin-bottom:14px"><button type="button" id="cm-e" class="${codexMode==='especes'?'on':''}">Espèces · ${especes.length}</button><button type="button" id="cm-s" class="${codexMode==='specimens'?'on':''}">Spécimens · ${specs.length}</button></div>`;
+ let html=`<div class="seg" style="margin-bottom:14px"><button type="button" id="cm-s" class="${codexMode==='specimens'?'on':''}">Spécimens · ${specs.length}</button><button type="button" id="cm-e" class="${codexMode==='especes'?'on':''}">Espèces · ${especes.length}</button></div>`;
  if(codexMode==='especes'){
   const list=especes.filter(e=>(!filter||e.cat===filter)&&(!q||(e.name+' '+specsOf(e).map(s=>s.name).join(' ')).toLowerCase().includes(q))).sort((a,b)=>b.updated-a.updated);
-  html+=list.length?`<div class="gallery">${list.map((e,i)=>{const n=specsOf(e).length,cv=coverOf(e);return `<button type="button" class="plate" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-photo="${esc(cv)}">`:`<span class="plate-void">${ico('i-dia')}</span>`}<span class="num">N° ${espNo(e)}</span>${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)} · ${n?plural(n,'spécimen','spécimens'):'sans spécimen'}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucune espèce ne correspond. Le monde est pourtant vaste.</p>`}
+  html+=list.length?`<div class="gallery">${list.map((e,i)=>{const n=specsOf(e).length,cv=coverOf(e);const cs=coverSpec(e);return `<button type="button" class="plate${enlC(cs)}" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-photo="${esc(cv)}">${enlDk(cs)}`:`<span class="plate-void">${ico('i-dia')}</span>`}<span class="num">N° ${espNo(e)}</span>${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)} · ${n?plural(n,'spécimen','spécimens'):'sans spécimen'}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucune espèce ne correspond. Le monde est pourtant vaste.</p>`}
  else{
   if(tags.length)html+=`<div class="chips tagrow">${tags.map(t=>`<button type="button" class="chip tag ${tagFilter===t?'on':''}" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`;
   const list=specs.filter(s=>{const e=espOf(s);return(!filter||(e&&e.cat===filter))&&(!tagFilter||(s.tags||[]).includes(tagFilter))&&(!q||(s.name+' '+(e?e.name:'')+' '+(s.tags||[]).join(' ')).toLowerCase().includes(q))}).sort((a,b)=>b.updated-a.updated);
   html+=list.length?`<div class="gallery">${list.map((s,i)=>{const e=espOf(s);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}<span class="num">N° ${specNo(s)}</span>${s.photos.length>1?`<span class="n">${s.photos.length}</span>`:''}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'Espèce perdue')}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucun spécimen ne correspond.</p>`}
  body.innerHTML=html;
- $('#cm-e').onclick=()=>{codexMode='especes';renderHome()};$('#cm-s').onclick=()=>{codexMode='specimens';renderHome()};
+ $('#cm-e').onclick=()=>{codexMode='especes';lsSet('codexMode',codexMode);renderHome()};$('#cm-s').onclick=()=>{codexMode='specimens';lsSet('codexMode',codexMode);renderHome()};
  body.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{tagFilter=tagFilter===b.dataset.t?'':b.dataset.t;renderHome()});
  body.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>show({v:'espece',id:b.dataset.e}));
  body.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show({v:'fiche',id:b.dataset.s}));
@@ -705,19 +725,21 @@ $('#q').addEventListener('input',e=>{query=e.target.value;renderHome()});
 
 /* ---------- Page d'une espèce ---------- */
 function renderEspece(id){$('#v-fiche').innerHTML='';const e=nodeOf(id);const b=$('#v-espece');if(!e||e.kind!=='espece'){show({v:'home'},false);return}
- const S=specsOf(e),cv=coverOf(e),C=constOf(e.constId);
- b.innerHTML=`<div class="hero">${cv?`<div class="car"><div class="slide"><img alt="" data-photo="${esc(cv)}"></div></div>`:`<div class="hero-void">${ico('i-dia')}</div>`}<button class="ibtn close" type="button" id="eb" aria-label="Fermer">${ico('i-close')}</button></div>
- <div class="wrap fiche"><p class="meta">Espèce N° ${espNo(e)}</p><p class="eyebrow">${esc(e.cat)}${e.demo?' · exemple':''}</p><h1>${esc(e.name)}</h1><p class="by">${S.length?plural(S.length,'spécimen consigné','spécimens consignés'):'Aucun spécimen encore. Une espèce rêvée.'}</p>
+ const S=specsOf(e),cv=coverOf(e),C=constOf(e.constId),cs=coverSpec(e);
+ const candE=S.filter(x=>!x.enl&&!x.demo&&x.photos.length),canE=candE.length&&freeEnl().length;
+ b.innerHTML=`<div class="hero${cv?enlC(cs):''}">${cv?`${enlDk(cs)}<div class="car"><div class="slide"><img alt="" data-photo="${esc(cv)}"></div></div>`:`<div class="hero-void">${ico('i-dia')}</div>`}<button class="ibtn close" type="button" id="eb" aria-label="Fermer">${ico('i-close')}</button>${canE?`<button class="ibtn enlbtn" type="button" id="eenl" aria-label="Poser une enluminure">${ico('i-enl')}</button>`:''}</div>
+ <div class="wrap fiche"><p class="meta">Espèce N° ${espNo(e)}</p><p class="eyebrow">${esc(e.cat)}${e.demo?' · exemple':''}</p><h1>${esc(e.name)}</h1>${cs&&cs.enl&&enlOf(cs.enl)?`<p class="eyebrow enl-badge" style="margin:-2px 0 6px">${ico('i-enl')} ${esc(enlOf(cs.enl).n)}</p>`:''}<p class="by">${S.length?plural(S.length,'spécimen consigné','spécimens consignés'):'Aucun spécimen encore. Une espèce rêvée.'}</p>
  <div class="facts"><div><small>${ico('i-dia')}Catégorie</small><b>${esc(e.cat)}</b></div><div><small>${ico('i-star')}Spécimens</small><b>${S.length}</b></div><div><small>${ico('i-const')}Constellation</small><b>${C?esc(C.name):'Errante'}</b></div><div><small>${ico('i-moon')}Images</small><b>${S.reduce((a,s)=>a+s.photos.length,0)}</b></div></div>
  <div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><textarea class="sorcier" id="sorc" rows="3" placeholder="Que dit le sorcier de cette espèce en général ?">${esc(e.sorcier||'')}</textarea><div class="saved" id="svd"></div></div>
  <p class="eyebrow">La définition savante</p><div id="wiki">${wikiHTML(e)}</div>
- <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ils sont tous frères et sœurs, enfants de l’espèce « ${esc(e.name)} ».</p>`:''}
- <button class="btn outline wide" type="button" id="adds" style="margin-top:14px">${ico('i-cam')}Ajouter un spécimen</button></div>
+ <div class="fam">${S.length===1?`<p class="eyebrow">Son spécimen</p><button type="button" class="btn outline wide" data-s="${esc(S[0].id)}">${ico('i-star')}Ouvrir la fiche de « ${esc(S[0].name)} »</button>`:''}${S.length>1?`<p class="eyebrow">Ses spécimens</p><div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ils sont tous frères et sœurs, enfants de l’espèce « ${esc(e.name)} ».</p>`:''}
+ ${canE?`<button class="btn wide enl-cta" type="button" id="eenl2" style="margin-top:14px">${ico('i-enl')}Poser une enluminure · ${freeEnl().length} en réserve</button>`:''}<button class="btn outline wide" type="button" id="adds" style="margin-top:14px">${ico('i-cam')}Ajouter un spécimen</button></div>
  ${familyHTML(e)}
  <div class="acts" style="margin-top:22px"><button class="btn ghost small" type="button" id="edite">Modifier l’espèce</button></div>
  <p class="quote">« ${esc(QUOTES[hash(e.id)%QUOTES.length])} »<small>Proverbe du scribe</small></p></div>`;
  hydrate(b);
  $('#eb').onclick=()=>goBack({v:'home'});
+ const goEnl=()=>{if(candE.length===1)enlSheet(candE[0]);else pickSpecThenEnl(candE)};['#eenl','#eenl2'].forEach(q=>{const x=$(q);if(x)x.onclick=goEnl});
  sorcierBind(e);bindWiki(e);bindFamily(e,()=>renderEspece(e.id));
  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>show({v:'fiche',id:x.dataset.s}));
  $('#adds').onclick=()=>newEntry({esp:e.id});$('#edite').onclick=()=>editEspece(e)}
@@ -938,10 +960,17 @@ const ENL=[
  {k:'mystique',n:'Nuit mystique',d:'Lunes, encens et boule de cristal. Le spécimen connaît votre avenir, mais il se tait.'},
  {k:'medieval',n:'Marge médiévale',d:'Rinceaux dorés, fleurs de lys, et un lapin chevalier qui charge à dos d’escargot.'},
  {k:'printemps',n:'Éveil du printemps',d:'Bourgeons, muguet et violettes. Tout repousse, même le moral du grimoire.'},
- {k:'tuning',n:'Turbo infernal',d:'Damier, flammes et turbo. Ce spécimen fait du 0 à 100 en 3 secondes, au moins.'}];
+ {k:'tuning',n:'Turbo infernal',d:'Damier, flammes et turbo. Ce spécimen fait du 0 à 100 en 3 secondes, au moins.'},
+ {k:'bronze',n:'Foil de bronze',d:'Un cadre de bronze martelé et un reflet cuivré qui ondule. Chaque carte a son propre reflet.'},
+ {k:'argent',n:'Foil d’argent',d:'Argent poli et irisations froides, comme une carte rare qu’on n’ose pas sortir du classeur.'},
+ {k:'or',n:'Foil d’or',d:'Or fin et paillettes. Le spécimen brille, et il le sait.'},
+ {k:'prisme',n:'Prisme arc-en-ciel',d:'Holographique de bord à bord. Inclinez le téléphone : le spécimen change de couleur.'}];
 const enlOf=k=>ENL.find(x=>x.k===k);
 const enlC=s=>s&&s.enl&&enlOf(s.enl)?' enl enl-'+s.enl:'';
-const enlDk=s=>s&&s.enl&&enlOf(s.enl)?'<i class="enl-dk" aria-hidden="true"></i>':'';
+const FOILS=['bronze','argent','or','prisme'];
+const foilVars=id=>{const h=hash(String(id||Math.random()));return `--fa:${95+h%50}deg;--fx:${h%100}%;--fy:${(h>>7)%100}%;--fd:-${(h>>3)%9}s`};
+const foilEl=(k,id)=>FOILS.includes(k)?`<i class="enl-foil" aria-hidden="true" style="${foilVars(id)}"></i>`:'';
+const enlDk=s=>s&&s.enl&&enlOf(s.enl)?'<i class="enl-dk" aria-hidden="true"></i>'+foilEl(s.enl,s.id):'';
 const PALIER=10;
 // Mode maître : réservé aux comptes dont l'e-mail (haché, jamais écrit en clair) est dans cette liste.
 const MAITRES=['557149b3f0a33fcd68e4f43b919ff447580e6e4cc2db43949fc966a94b8f13b4'];
@@ -1000,13 +1029,16 @@ function grimPop(){lsSet('grimPop',today());const M=moodLine();
  sheet(`<div class="grim-pop">${grimSVG()}<p class="eyebrow">Le grimoire · don n° ${dons()+(donnéAujourdhui()?0:1)}</p><h2>${esc(M.t)}</h2><p class="say">« ${esc(M.l)} »</p>${dropsHTML(false)}<p class="next">${nextLine()}</p>
  ${donnéAujourdhui()?`<button class="btn wide" type="button" id="gp-t">Voir mes trésors</button>`:`<button class="btn wide" type="button" id="gp-go">${ico('i-cam')}Nourrir le grimoire</button>`}<div style="text-align:center"><button class="link" type="button" id="gp-x" style="margin-top:10px">Plus tard</button></div></div>`,
  s=>{const go=s.querySelector('#gp-go');if(go)go.onclick=()=>{s.close();newEntry(null)};const t=s.querySelector('#gp-t');if(t)t.onclick=()=>{s.close();show({v:'scribe'});setTimeout(()=>{const x=$('#tresor');x&&x.scrollIntoView({behavior:'smooth',block:'start'})},350)};s.querySelector('#gp-x').onclick=()=>s.close()})}
+function tiltFoil(){const h=document.querySelector('.view:not([hidden]) .hero .enl-foil');if(!h)return;h.style.animationPlayState='paused'}
+let _tilt=0;window.addEventListener('deviceorientation',ev=>{if(_tilt++%3)return;const f=document.querySelector('.view:not([hidden]) .hero .enl-foil');if(!f||ev.gamma==null)return;f.style.setProperty('--tx',(ev.gamma*2)+'%');f.style.setProperty('--ty',((ev.beta-45)*1.6)+'%')},{passive:true});
+document.addEventListener('pointermove',ev=>{const f=ev.target.closest&&ev.target.closest('.hero')&&ev.target.closest('.hero').querySelector('.enl-foil');if(!f)return;const r=f.getBoundingClientRect();f.style.setProperty('--tx',((ev.clientX-r.left)/r.width*100-50)+'%');f.style.setProperty('--ty',((ev.clientY-r.top)/r.height*100-50)+'%')},{passive:true});
 function maybeGrimPop(){if(lsGet('grimPop')===today()||cur.v!=='home'||document.querySelector('.sheet,.levelup'))return;grimPop()}
 // Après une capture : le don du jour.
 async function offerInk(sp){if(sp.demo||donnéAujourdhui())return false;encre.days.push(today());const won=settle();await saveEncre();
  const after=()=>{if(document.querySelector('.levelup')){setTimeout(after,500);return}
   if(won.length)rewardShow(won[0],sp);else toast(`Le grimoire boit. ${nextIn()===PALIER?'':'Encore '+plural(nextIn(),'don','dons')+' avant une enluminure.'}`.trim())};
  setTimeout(after,700);return true}
-function enlPlate(k,photoId,cls=''){return `<div class="plate${k?' enl enl-'+k:''} ${cls}">${photoId?`<img alt="" data-photo="${esc(photoId)}">`:'<span class="plate-blank"></span>'}${k?'<i class="enl-dk" aria-hidden="true"></i>':''}</div>`}
+function enlPlate(k,photoId,cls=''){return `<div class="plate${k?' enl enl-'+k:''} ${cls}">${photoId?`<img alt="" data-photo="${esc(photoId)}">`:'<span class="plate-blank"></span>'}${k?'<i class="enl-dk" aria-hidden="true"></i>'+foilEl(k,photoId+k):''}</div>`}
 function rewardShow(it,sp){buzz([20,60,20,60,40]);const E=enlOf(it.s);const d=document.createElement('div');d.className='levelup reward';
  const bonus=bonusAt(it.m),extra=bonus==='ench'&&FEATURES.ench?'<p>Et il murmure un enchantement. Il vous attend dans votre carnet.</p>':bonus==='carte'&&FEATURES.cartes?'<p>Et il laisse tomber une carte. Elle vous attend dans votre carnet.</p>':'';
  d.innerHTML=`<div class="rays"></div><div><p class="eyebrow">Don n° ${it.m} · le grimoire récompense</p>${enlPlate(it.s,sp&&!sp.enl&&sp.photos[0]?sp.photos[0].id:'')}<h2>${esc(E.n)}.</h2><p>${esc(E.d)}</p>${extra}<div class="acts">${sp&&!sp.enl&&!sp.demo?`<button class="btn" type="button" id="rw-put">La poser sur « ${esc(sp.name)} »</button>`:''}<button class="btn ghost" type="button" id="rw-keep">La garder pour plus tard</button></div></div>`;
@@ -1028,16 +1060,15 @@ function confirmEnl(sp,it){const E=enlOf(it.s);
   it.on=sp.id;sp.enl=it.s;sp.updated=Date.now();await Store.put(sp);await saveEncre();s.close();burst(...pt,26);burst(...pt,16,'var(--gold)');buzz([10,40,20,40,60]);toast('Enluminé. Le grimoire approuve d’un grognement.');show(cur,false)}})}
 function tresorHTML(){const n=dons(),L=encre.enl;
  return `<div class="card" id="tresor" style="margin-bottom:22px"><p class="eyebrow">Le trésor du grimoire</p><h2 style="font-size:24px">${plural(n,'don d’encre','dons d’encre')}.</h2>${dropsHTML(false)}<small class="note" style="display:block;text-align:center">${nextLine()}</small>
- ${L.length?`${groupFree().length?`<p class="eyebrow" style="margin-top:16px">En réserve</p><div class="tresor">${groupFree().map(g=>`<button type="button" class="t free" data-m="${g.l[0].m}" style="position:relative">${enlPlate(g.k,'')}${g.l.length>1?`<span class="stack">×${g.l.length}</span>`:''}<b>${esc(enlOf(g.k).n)}</b><small>Toucher pour la poser</small></button>`).join('')}</div>`:''}
+ ${L.length?`${groupFree().length?`<p class="eyebrow" style="margin-top:16px">En réserve</p><div class="tresor">${groupFree().map(g=>`<button type="button" class="t free" data-m="${g.l[0].m}" style="position:relative">${enlPlate(g.k,'')}${g.l.length>1?`<span class="stack">×${g.l.length}</span>`:''}<b>${esc(enlOf(g.k).n)}</b><small>À poser depuis une page</small></button>`).join('')}</div>`:''}
  ${L.some(x=>x.on)?`<p class="eyebrow" style="margin-top:16px">Posées</p><div class="tresor">${L.filter(x=>x.on&&enlOf(x.s)).slice().reverse().map(x=>{const sp=nodeOf(x.on);return `<button type="button" class="t" data-m="${x.m}">${enlPlate(x.s,sp&&sp.photos[0]?sp.photos[0].id:'')}<b>${esc(enlOf(x.s).n)}</b><small>${sp?'Sur « '+esc(sp.name)+' »':'Brûlée avec son spécimen'}</small></button>`}).join('')}</div>`:''}`:`<p class="note">Aucune enluminure encore. Elles arrivent tous les ${PALIER} dons.</p>`}
  ${FEATURES.ench?`<p class="eyebrow" style="margin-top:18px">Enchantements</p><p class="note">${plural(enchCount(n),'enchantement gagné','enchantements gagnés')}.</p>`:''}
  ${FEATURES.cartes?`<p class="eyebrow" style="margin-top:18px">Cartes du grimoire</p><p class="note">${plural(carteCount(n),'carte révélée','cartes révélées')}.</p>`:''}
  <button class="btn ghost wide" type="button" id="tr-grim" style="margin-top:16px">Écouter le grimoire</button>${maitre?`<button class="btn ghost wide" type="button" id="tr-m" style="margin-top:10px">${ico('i-enl')}Mode maître · recevoir une enluminure</button>`:''}</div>`}
 function bindTresor(b){const g=b.querySelector('#tr-grim');if(g)g.onclick=grimPop;const tm=b.querySelector('#tr-m');if(tm)tm.onclick=maitreGive;hydrate(b.querySelector('#tresor')||b);
- b.querySelectorAll('.tresor .t').forEach(x=>x.onclick=()=>{const it=encre.enl.find(e=>e.m===+x.dataset.m);if(!it)return;if(it.on){const sp=nodeOf(it.on);if(sp)show({v:'fiche',id:sp.id});return}pickSpecForEnl(it)})}
-function pickSpecForEnl(it){const L=specs.filter(s=>!s.enl&&!s.demo&&!s.from&&s.photos.length).sort((a,b)=>b.updated-a.updated);if(!L.length){toast('Aucun spécimen à enluminer. Consignez-en un d’abord.');return}
- sheet(`<p class="eyebrow">${esc(enlOf(it.s).n)}</p><h2>Sur quel spécimen ?</h2><p class="lead">Choisissez avec soin : c’est définitif.</p><div class="enl-pick">${L.slice(0,40).map(s=>`<button type="button" data-s="${esc(s.id)}">${enlPlate(it.s,s.photos[0].id)}<b>${esc(s.name)}</b></button>`).join('')}</div>`,
- s=>{hydrate(s);s.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{s.close();setTimeout(()=>confirmEnl(nodeOf(b.dataset.s),it),250)})})}
+ b.querySelectorAll('.tresor .t').forEach(x=>x.onclick=()=>{const it=encre.enl.find(e=>e.m===+x.dataset.m);if(!it)return;if(it.on){const sp=nodeOf(it.on);if(sp)show({v:'fiche',id:sp.id});return}toast('Ouvrez la page d’un spécimen pour y poser cette enluminure.')})}
+function pickSpecThenEnl(L){sheet(`<p class="eyebrow">Enluminer</p><h2>Quel spécimen ?</h2><p class="lead">L’enluminure se pose sur la photo d’un spécimen.</p><div class="enl-pick">${L.map(x=>`<button type="button" data-s="${esc(x.id)}">${enlPlate('',x.photos[0].id)}<b>${esc(x.name)}</b></button>`).join('')}</div>`,
+ s=>{hydrate(s);s.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{s.close();setTimeout(()=>enlSheet(nodeOf(b.dataset.s)),250)})})}
 
 function renderScribe(){
  const m=counts(),b=$('#scribe-body');const tot=Object.values(m).reduce((a,x)=>a+x,0);
@@ -1309,9 +1340,9 @@ async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.fin
   const openE=eid=>{ext={kind:'espece',node:D.esp.find(x=>x.id===eid),D,owner:id,ownerName:friendD.name};show({v:'ext'})};
   const openS=sid=>{const s=D.specs.find(x=>x.id===sid);ext={kind:'specimen',node:s,esp:D.esp.find(x=>x.id===s.esp),D,owner:id,ownerName:friendD.name};show({v:'ext'})};
   if(friendTab==='arbre'){fb.innerHTML='<div id="fr-sky"></div>';drawSky($('#fr-sky'),D,{readonly:true,owner:id,key:'friend:'+id,onOpen:n=>n.kind==='espece'?openE(n.id):openS(n.id)});return}
-  const cover=e=>{const s=D.specs.find(s=>s.esp===e.id&&s.photos.length);return s?s.photos[0].id:''};
+  const coverS=e=>{const L=D.specs.filter(s=>s.esp===e.id&&s.photos.length);return L.find(s=>s.enl)||L[0]||null};const cover=e=>{const s=coverS(e);return s?s.photos[0].id:''};
   if(friendTab==='especes'){const L=D.esp.filter(e=>D.specs.some(s=>s.esp===e.id)||e.links&&e.links.length).sort((a,x)=>a.name.localeCompare(x.name,'fr'));
-   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'espèce','espèces')}</p>${L.length?`<div class="gallery">${L.map((e,i)=>{const n=D.specs.filter(s=>s.esp===e.id).length,cv=cover(e);return `<button type="button" class="plate" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-rphoto="${esc(id+'/'+cv+'.jpg')}">`:`<span class="plate-void">${ico('i-dia')}</span>`}${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)}</small></span></button>`}).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>'}</div>`}
+   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'espèce','espèces')}</p>${L.length?`<div class="gallery">${L.map((e,i)=>{const n=D.specs.filter(s=>s.esp===e.id).length,cv=cover(e);return `<button type="button" class="plate${enlC(coverS(e))}" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-rphoto="${esc(id+'/'+cv+'.jpg')}">${enlDk(coverS(e))}`:`<span class="plate-void">${ico('i-dia')}</span>`}${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)}</small></span></button>`}).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>'}</div>`}
   else{const L=D.specs.slice().sort((a,x)=>(x.updated||0)-(a.updated||0));
    fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'spécimen visible','spécimens visibles')}</p>${L.length?`<div class="gallery">${L.map((s,i)=>{const e=D.esp.find(x=>x.id===s.esp);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(id+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}">${enlDk(s)}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'')}</small></span></button>`}).join('')}</div>`:'<p class="note">Rien de visible pour l’instant.</p>'}</div>`}
   hydrateRemote(fb);fb.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>openE(x.dataset.e));fb.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openS(x.dataset.s))};
@@ -1569,7 +1600,7 @@ async function loadAll(){let rows=[];try{rows=await Store.all()}catch(e){}espece
  try{const sc=await Store.getMeta('scribe');scribe=(sc&&sc.data)||{}}catch(e){scribe={}}delete scribe.encre;await loadEncre();if(settle().length)await saveEncre();
  await loadAvatar();
  try{history.replaceState({v:'home'},'',location.pathname+location.search+location.hash)}catch(e){}
- show({v:'home'},false);setTimeout(maybeGrimPop,1100);
+ {const cm=lsGet('codexMode');if(cm==='especes'||cm==='specimens')codexMode=cm}show({v:'home'},false);setTimeout(maybeGrimPop,1100);
  Cloud.init().then(checkInvite).catch(()=>checkInvite());
  try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}})();

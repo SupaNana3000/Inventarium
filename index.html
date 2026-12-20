@@ -522,6 +522,7 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 <input class="hidden-input" type="file" id="f-ava" accept="image/*">
 <input class="hidden-input" type="file" id="f-imp" accept="application/json,.json">
 
+<script src="./collection.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -621,8 +622,49 @@ const Store={
  putMeta:o=>db?tx('meta','readwrite',s=>s.put(o)):Promise.resolve(mem.meta.set(o.id,o))};
 const saveCats=()=>Store.putMeta({id:'cats',list:custom});
 const urls=new Map();
-async function photoURL(id){if(!id)return'';if(urls.has(id))return urls.get(id);let r=await Store.getPhoto(id);if(!r){const bl=await Cloud.ownPhoto(id);if(bl)r={blob:bl}}if(!r)return'';const u=URL.createObjectURL(r.blob);urls.set(id,u);return u}
-function hydrate(root){root.querySelectorAll('img[data-photo]').forEach(async im=>{const u=await photoURL(im.dataset.photo);if(u)im.src=u})}
+const previews=new Map();
+async function photoURL(id,small){
+ if(!id)return '';
+ const cache=small?previews:urls;
+ if(cache.has(id))return cache.get(id);
+ let blob=(await Store.getPhoto(id))?.blob || await Cloud.ownPhoto(id);
+ if(!blob)return '';
+ if(small && window.createImageBitmap){
+  try{
+   const bitmap=await createImageBitmap(blob);
+   const canvas=document.createElement('canvas');
+   const scale=Math.min(1,240/Math.max(bitmap.width,bitmap.height));
+   canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+   canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+   bitmap.close();
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.84))||blob;
+  }catch(e){/* Format sans décodage bitmap, garder la photo originale. */}
+ }
+ if(cache.has(id))return cache.get(id);
+ const url=URL.createObjectURL(blob);
+ cache.set(id,url);
+ while(cache.size>(small?120:32)){
+  const key=cache.keys().next().value;
+  URL.revokeObjectURL(cache.get(key));cache.delete(key);
+ }
+ return url;
+}
+const observers=new WeakMap();
+function hydrate(root){
+ observers.get(root)?.disconnect();
+ async function load(im){
+  const id=im.dataset.photo;
+  const url=await photoURL(id,!!im.closest('.gallery'));
+  if(url && im.isConnected && im.dataset.photo===id)im.src=url;
+ }
+ const observer=window.IntersectionObserver && new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   observer.unobserve(entry.target);load(entry.target);
+  }
+ },{rootMargin:'350px'});
+ if(observer)observers.set(root,observer);
+ root.querySelectorAll('img[data-photo]').forEach(im=>observer?observer.observe(im):load(im));
+}
 
 /* ---------- Données : espèces et spécimens ---------- */
 let especes=[],specs=[],codexMode='specimens',filter='',tagFilter='',query='';
@@ -633,7 +675,7 @@ const coverSpec=e=>{const L=specsOf(e).filter(s=>s.photos.length);return L.find(
 const coverOf=e=>{const s=coverSpec(e);return s?s.photos[0].id:''};
 const constHolder=n=>n&&(n.kind==='specimen'?espOf(n):n);
 const counts=()=>{const m={};CATS.forEach(c=>m[c.k]=0);specs.forEach(s=>{const e=espOf(s);if(e)m[e.cat]=(m[e.cat]||0)+s.photos.length});return m};
-const specNo=s=>String(specs.slice().sort((a,b)=>a.created-b.created).indexOf(s)+1).padStart(3,'0');
+
 const espNo=e=>String(especes.slice().sort((a,b)=>a.created-b.created).indexOf(e)+1).padStart(3,'0');
 const allTags=()=>[...new Set(specs.flatMap(s=>s.tags||[]))].sort((a,b)=>a.localeCompare(b,'fr'));
 const guessGenre=n=>{n=String(n||'').trim().toLowerCase();if(/^(les|des)\s/.test(n)||(/s$/.test(n)&&!/ss$/.test(n)&&n.split(' ').length===1))return'p';if(/(e|tion|ure|ette|ise)$/.test(n.split(' ')[0])&&!/é$/.test(n.split(' ')[0]))return'f';return'm'};
@@ -714,12 +756,24 @@ function bindCat(s){const sel=s.querySelector('#x-cat');if(!sel)return;let prev=
 const genreField=n=>`<label class="field"><span>On en parle au</span><select id="x-g">${GENRES.map(([k,l])=>`<option value="${k}" ${genreOf(n)===k?'selected':''}>${l}</option>`).join('')}</select></label>`;
 
 /* ---------- Codex ---------- */
-function renderHome(){
+let searchTimer;
+function renderHome(searchOnly=false){
+ clearTimeout(searchTimer);
+ const byId=new Map(especes.map(e=>[e.id,e]));
+ const espOf=s=>byId.get(s.esp);
+ const grouped=new Map();
+ for(const s of specs){
+  if(!grouped.has(s.esp))grouped.set(s.esp,[]);
+  grouped.get(s.esp).push(s);
+ }
+ const specsOf=e=>grouped.get(e.id)||[];
+ const body=$('#home-body');
+ if(!searchOnly){
  const m=counts();const p=moonPhase();
  $('#moon').innerHTML=`<div class="card moon-card"><button class="moon-btn" type="button" id="moonbtn" aria-label="Faire tourner la lune">${moonSVG(p)}</button><div><p class="eyebrow">La lune ce soir</p><h2>${esc(p.name)}</h2><div class="pct">${Math.round(p.illum*100)} % illuminée</div><p>${esc(p.line)}</p></div></div>`;
  $('#moon').insertAdjacentHTML('beforeend',grimStripHTML());$('#grimstrip').onclick=grimPop;
  let mc=0;$('#moonbtn').onclick=e=>{const b=e.currentTarget;b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');burst(...center(b),10,'var(--gold)');toast(MOON_QUIPS[Math.min(mc++,MOON_QUIPS.length-1)])};
- const body=$('#home-body');const empty=!especes.length&&!specs.length;
+ const empty=!especes.length&&!specs.length;
  $('#searchbox').hidden=empty;$('#chips').hidden=empty;
  if(empty){$('#catedit').innerHTML='';body.innerHTML=`<div class="card empty"><svg class="ico q"><use href="#i-quill"/></svg><h2>Rien de consigné encore.</h2><p>Commencez par une chose de votre journée. Une tasse, un pigeon, un nuage qui ressemble à un chien.</p><div class="acts"><button class="btn" type="button" id="e-cap">Consigner</button></div></div>`;
   $('#e-cap').onclick=()=>newEntry(null);return}
@@ -728,6 +782,8 @@ function renderHome(){
  $('#chips').querySelectorAll('.chip[data-c]').forEach(b=>b.onclick=()=>{filter=b.dataset.c;renderHome()});
  $('#chipnew').onclick=()=>newCategory(c=>{filter=c.k;renderHome()});
  const fc=filter&&catOf(filter);$('#catedit').innerHTML=fc&&fc.custom?`<button class="link" type="button" id="ce">Modifier la catégorie</button>`:'';if($('#ce'))$('#ce').onclick=()=>editCategory(fc);
+ }else if(!especes.length&&!specs.length)return;
+ const specNo=numberSpecs(specs);
  const q=query.trim().toLowerCase();const tags=allTags();
  let html=`<div class="seg" style="margin-bottom:14px"><button type="button" id="cm-s" class="${codexMode==='specimens'?'on':''}">Spécimens · ${specs.length}</button><button type="button" id="cm-e" class="${codexMode==='especes'?'on':''}">Espèces · ${especes.length}</button></div>`;
  if(codexMode==='especes'){
@@ -743,12 +799,12 @@ function renderHome(){
  body.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>show({v:'espece',id:b.dataset.e}));
  body.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show({v:'fiche',id:b.dataset.s}));
  hydrate(body)}
-$('#q').addEventListener('input',e=>{query=e.target.value;renderHome()});
+$('#q').addEventListener('input',e=>{query=e.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(cur.v==='home')renderHome(true)},200)});
 
 /* ---------- Page d'une espèce ---------- */
 const espRows=(L,n)=>`<div class="elist">${L.map((e,i)=>{const k=n(e);return `<button type="button" class="erow" style="--i:${i}" data-e="${esc(e.id)}"><span class="edot" style="background:${(CATS.find(c=>c.k===e.cat)||{}).c||'var(--rose)'}"></span><span class="et"><b>${esc(e.name)}</b><small>${esc(e.cat)}</small></span><span class="en">${k?plural(k,'spécimen','spécimens'):'aucun'}</span>${ico('i-next')}</button>`}).join('')}</div>`;
 function renderEspece(id){$('#v-fiche').innerHTML='';const e=nodeOf(id);const b=$('#v-espece');if(!e||e.kind!=='espece'){show({v:'home'},false);return}
- const S=specsOf(e);
+ const S=specsOf(e);const specNo=numberSpecs(specs);
  b.innerHTML=`<div class="wrap fiche esp-page"><div class="esp-top"><button class="ibtn" type="button" id="eb" aria-label="Fermer">${ico('i-close')}</button></div>
  <p class="meta">Espèce N° ${espNo(e)}</p><p class="eyebrow">${esc(e.cat)}${e.demo?' · exemple':''}</p><h1>${esc(e.name)}</h1><p class="by">${S.length?plural(S.length,'spécimen consigné','spécimens consignés'):'Aucun spécimen encore. Une espèce rêvée.'}</p>
  <div class="fam" style="margin-top:6px">${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div>`:''}
@@ -767,11 +823,11 @@ function editEspece(e){const n=specsOf(e).length;sheet(`<h2>Modifier l’espèce
  bindCat(s);
  s.querySelector('#x-ok').onclick=async()=>{const before=counts();e.name=s.querySelector('#x-name').value.trim()||e.name;e.cat=s.querySelector('#x-cat').value;e.genre=s.querySelector('#x-g').value;e.updated=Date.now();await Store.put(e);s.close();renderEspece(e.id);checkLevel(before)};
  const del=s.querySelector('#x-del');del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Vraiment ? Toucher pour brûler';del.classList.add('wiggle');return}
-  burst(...center(del),18,'#e08b8b');for(const sp of specsOf(e))await deleteSpec(sp);especes=especes.filter(x=>x!==e);await Store.del(e.id);s.close();toast('L’espèce est partie en fumée. Paix à ses cendres.');show({v:'home'})}})}
-async function deleteSpec(sp){for(const p of sp.photos)await Store.delPhoto(p.id);specs=specs.filter(x=>x!==sp);await Store.del(sp.id)}
+  burst(...center(del),18,'#e08b8b');for(const sp of specsOf(e))await deleteSpec(sp);await Store.del(e.id);especes=especes.filter(x=>x!==e);s.close();toast('L’espèce est partie en fumée. Paix à ses cendres.');show({v:'home'})}})}
+async function deleteSpec(sp){await Store.del(sp.id);specs=specs.filter(x=>x!==sp)}
 
 /* ---------- Page d'un spécimen ---------- */
-function renderSpec(id){$('#v-espece').innerHTML='';const s=nodeOf(id);const b=$('#v-fiche');if(!s||s.kind!=='specimen'){show({v:'home'},false);return}const e=espOf(s);
+function renderSpec(id){$('#v-espece').innerHTML='';const s=nodeOf(id);const b=$('#v-fiche');if(!s||s.kind!=='specimen'){show({v:'home'},false);return}const e=espOf(s);const specNo=numberSpecs(specs);
  const canEnl=!s.enl&&!s.demo&&freeEnl().length&&s.photos.length;setTimeout(()=>{const r=$('#enl-rm');if(r)r.onclick=()=>maitreRemove(s);const eb=$('#enlb');if(eb)eb.onclick=()=>enlSheet(s);const eb2=$('#enlb2');if(eb2)eb2.onclick=()=>enlSheet(s)},0);
  b.innerHTML=`<div class="hero${enlC(s)}">${enlDk(s)}<div class="car" id="car">${s.photos.map(p=>`<div class="slide"><img alt="${esc(s.name)}" data-photo="${esc(p.id)}"></div>`).join('')}</div>
   <button class="ibtn close" type="button" id="fb" aria-label="Fermer">${ico('i-close')}</button>${canEnl?`<button class="ibtn enlbtn" type="button" id="enlb" aria-label="Poser une enluminure">${ico('i-enl')}</button>`:''}${s.photos.length>1?`<div class="dots" id="dots">${s.photos.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
@@ -869,13 +925,13 @@ function renderCapture(){const b=$('#cap-body');const sp=cap.target&&nodeOf(cap.
 function renderOracle(){const o=$('#oracle');if(!o||!cap)return;const g=cap.guess;const sc=$('#scan');if(sc)sc.hidden=g!==null;
  o.innerHTML=`${ico('i-eye')}<div><p class="eyebrow">L’oracle</p><p>${g===null?'L’Inventarium plisse les yeux et examine l’image…':g===false?'L’oracle reste muet. Il fait parfois ça. À vous de nommer la chose.':`L’oracle y voit <b>${esc(g.cat)}${g.sub?' › '+esc(g.sub):''}</b>.<br>Il murmure en langue étrangère : « ${esc(g.label)} ». À vous de trouver son vrai nom.`}</p></div>`}
 async function saveCapture(){const btn=$('#x-save');btn.disabled=true;const pt=center(btn);
- const date=$('#x-d').value,place=$('#x-p').value.trim(),txt=$('#x-s').value.trim();const before=counts();const pid=uid();await Store.putPhoto(pid,cap.blob);urls.set(pid,cap.url);
+ const date=$('#x-d').value,place=$('#x-p').value.trim(),txt=$('#x-s').value.trim();const before=counts();const pid=uid();await Store.putPhoto(pid,cap.blob);
  const photo={id:pid,date,place,note:'',lat:cap.lat,lon:cap.lon};let sp;
  if(cap.mode==='photo'){sp=nodeOf(cap.target);photo.note=txt;sp.photos.push(photo);sp.updated=Date.now();await Store.put(sp)}
  else{const en=$('#x-esp-q').value.trim();let E=cap.espId&&nodeOf(cap.espId);
   if(!E){if(!en){btn.disabled=false;const q=$('#x-esp-q');q.classList.remove('wiggle');void q.offsetWidth;q.classList.add('wiggle');toast('Donnez au moins un nom d’espèce. Même approximatif.');return}E=await createEspece(en,$('#x-cat')?$('#x-cat').value:cap.cat,cap.wikiTitle)}
   const now=Date.now();sp={id:uid(),kind:'specimen',esp:E.id,name:$('#x-name').value.trim()||E.name,photos:[photo],tags:parseTags($('#x-tags').value),sorcier:txt,genre:'',links:[],private:false,created:now,updated:now};specs.push(sp);await Store.put(sp)}
- cap=null;burst(...pt,22);buzz([10,40,20]);history.replaceState({v:'fiche',id:sp.id},'');show({v:'fiche',id:sp.id},false);
+ URL.revokeObjectURL(cap.url);cap=null;burst(...pt,22);buzz([10,40,20]);history.replaceState({v:'fiche',id:sp.id},'');show({v:'fiche',id:sp.id},false);
  const lv=checkLevel(before);const don=await offerInk(sp);if(!lv&&!don)toast(pick(SAVE_QUIPS))}
 function checkLevel(before){const after=counts();for(const c of CATS){const a=levelOf(before[c.k]||0).l,b=levelOf(after[c.k]).l;if(b>a){setTimeout(()=>levelUp(c,b),350);return true}}return false}
 function levelUp(c,l){buzz([20,60,20,60,40]);const d=document.createElement('div');d.className='levelup';
@@ -1158,14 +1214,21 @@ const strip=f=>{const o={...f};delete o.synced;if(o.photos)o.photos=o.photos.map
 const geoOf=f=>{const g={};(f.photos||[]).forEach(p=>{if(p.lat!=null&&p.lon!=null)g[p.id]=[p.lat,p.lon]});return g};
 const isGeoRow=r=>String(r.id).startsWith('geo:');
 const isConstRow=r=>String(r.id).startsWith('const:');
-const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),queue:new Set(),timer:null,photoCache:new Map(),
+// Le SDK peut être indisponible lors d'un démarrage sans réseau.
+function storedOwner(){
+ try{
+  const project=new URL(SB_URL).hostname.split('.')[0];
+  return JSON.parse(lsGet('sb-'+project+'-auth-token'))?.user?.id;
+ }catch{return null}
+}
+const Cloud={removed:new Set(),sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),queue:new Set(),timer:null,photoCache:new Map(),
  on(){return !!(SB_URL&&SB_KEY)},
  async init(){if(!this.on()||this.sb)return;
   try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js');this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){return}
   try{const u=await Store.getMeta('uploaded');this.up=new Set((u&&u.list)||[])}catch(e){}
   this.sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPasswordSheet,300);const nu=session?session.user:null;if(nu&&(!this.user||this.user.id!==nu.id)){this.user=nu;this.afterLogin()}else if(!nu&&this.user){this.user=null;this.friends=[];this.inbox=[];if(cur.v==='scribe')renderScribe()}});
   const {data}=await this.sb.auth.getSession();if(data&&data.session&&!this.user){this.user=data.session.user;await this.afterLogin()}
-  addEventListener('online',()=>this.flushAll())},
+  },
  async afterLogin(){checkMaitre();try{
   let{data:p,error:e1}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle();this.lastErr=e1?e1.message:'';if(!p&&!e1){const{error:e2}=await this.sb.from('profiles').insert({id:this.user.id});if(e2)this.lastErr=e2.message;({data:p}=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle())}this.profile=p||{id:this.user.id,scribe:{}};
   const remoteScribe={...(this.profile.scribe||{})};const rEnc=remoteScribe.encre;delete remoteScribe.encre;if(rEnc){encre=mergeEncre(encre,rEnc);settle();await Store.putMeta({id:'encre',data:encre})}
@@ -1173,13 +1236,20 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   else if(Object.values(remoteScribe).some(Boolean)){scribe={...remoteScribe};await Store.putMeta({id:'scribe',data:scribe})}
   if(!avatarURL&&this.profile.avatar_v){const{data:bl}=await this.sb.storage.from('photos').download(this.user.id+'/avatar.jpg');if(bl){await Store.putMeta({id:'avatar',blob:bl});await loadAvatar()}}
   else if(avatarURL&&!this.profile.avatar_v){const a=await Store.getMeta('avatar');a&&this.pushAvatar(a.blob)}
-  await this.pull();this.flushAll();if(encre.days.length)this.pushProfile();consts.filter(c=>!c.demo).forEach(c=>this.pushConst(c));await this.loadFriends();await this.loadInbox();
+  try{await this.pull()}catch(e){console.warn(e)}this.flushAll();if(encre.days.length)this.pushProfile();consts.filter(c=>!c.demo).forEach(c=>this.pushConst(c));await this.loadFriends();await this.loadInbox();
   const inv=lsGet('pendingInvite');if(inv){lsSet('pendingInvite',null);await this.acceptInvite(inv)}
   const unread=this.inbox.filter(s=>!s.opened).length;if(unread)toast(unread>1?unread+' parchemins vous attendent.':'Un parchemin vous attend.');
   updateBadge();if(['home','scribe','cercle','arbre'].includes(cur.v))show(cur,false)}catch(e){console.warn(e)}},
- async pull(){const{data,error}=await this.sb.from('fiches').select('*').eq('owner',this.user.id);if(error||!data)return;
+ async pull(){
+  const owner=this.user.id;
+  const versions=new Map([...especes,...specs].map(f=>[f.id,f.updated||0]));
+  const before=await this.deletions(owner);
+  const rows=await readFiches(this.sb,owner,versions);
+  const pending=new Set(before.concat(await this.deletions(owner)).map(j=>j.key));
+  if(this.user?.id!==owner)return;
+  const data=rows.filter(r=>!pending.has(r.id)&&!pending.has(r.id.replace(/^geo:/,'')));
   const geos=data.filter(r=>isGeoRow(r)&&!r.deleted);
-  for(const row of data){if(isGeoRow(row))continue;if(isConstRow(row)){const cid=row.id.slice(6);const had=constOf(cid);if(row.deleted){if(had){consts=consts.filter(x=>x!==had);try{db?await tx('meta','readwrite',s=>s.delete(row.id)):mem.meta.delete(row.id)}catch(e){}}}else{if(had)Object.assign(had,row.data);else consts.push(row.data);await Store.putMeta({id:row.id,data:row.data})}continue}
+  for(const row of data){if(this.removed.has(owner+':'+row.id))continue;if(isGeoRow(row))continue;if(isConstRow(row)){const cid=row.id.slice(6);const had=constOf(cid);if(row.deleted){if(had){consts=consts.filter(x=>x!==had);try{db?await tx('meta','readwrite',s=>s.delete(row.id)):mem.meta.delete(row.id)}catch(e){}}}else{if(had)Object.assign(had,row.data);else consts.push(row.data);await Store.putMeta({id:row.id,data:row.data})}continue}
    const rt=Date.parse(row.updated_at);const loc=nodeOf(row.id);
    if(row.deleted){if(loc&&(loc.updated||0)<=rt){especes=especes.filter(f=>f!==loc);specs=specs.filter(f=>f!==loc);await rawDel(loc.id)}continue}
    if(!loc||rt>(loc.updated||0)){const M=migrate({...row.data,id:row.id});for(const x of[...M.esp,...M.spec]){x.updated=M.old?Date.now():rt;x.synced=M.old?0:rt;if(x.kind==='specimen')x.private=row.private;const l=nodeOf(x.id);if(l)Object.assign(l,x);else(x.kind==='espece'?especes:specs).push(x);await rawPut(l||x);
@@ -1189,15 +1259,51 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
   if(!(await Store.getMeta('geoSplit'))){specs.filter(f=>!f.demo&&Object.keys(geoOf(f)).length).forEach(f=>this.queue.add(f.id));await Store.putMeta({id:'geoSplit',v:1})}},
  queueFiche(f){if(!this.user||f.demo)return;this.queue.add(f.id);clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),1200)},
  flushAll(){if(!this.user)return;[...especes,...specs].filter(f=>!f.demo&&(f.updated||0)>(f.synced||0)).forEach(f=>this.queue.add(f.id));this.flush()},
- async flush(){if(!this.user||!navigator.onLine)return;for(const id of [...this.queue]){const f=nodeOf(id);if(!f){this.queue.delete(id);continue}try{await this.pushFiche(f);this.queue.delete(id)}catch(e){console.warn(e)}}},
- async pushFiche(f){if(!this.user||f.demo)return;
-  for(const p of(f.photos||[])){if(this.up.has(p.id))continue;const ph=await Store.getPhoto(p.id);if(!ph)continue;const{error}=await this.sb.storage.from('photos').upload(this.user.id+'/'+p.id+'.jpg',ph.blob,{upsert:true,contentType:'image/jpeg'});if(error&&!/exists/i.test(error.message))throw error;this.up.add(p.id)}
+ async deletions(owner){
+  const prefix='delete:'+owner+':';
+  return db?tx('meta','readonly',s=>s.getAll(IDBKeyRange.bound(prefix,prefix+'\uffff'))):
+   [...mem.meta.values()].filter(o=>o.id.startsWith(prefix));
+ },
+ async flush(){
+  if(!this.user||!navigator.onLine)return;
+  if(this.busy){this.again=true;return}
+  this.busy=true;
+  const owner=this.user.id;
+  let retry=false;
+  try{
+   for(const job of await this.deletions(owner)){
+    if(this.user?.id!==owner)return;
+    try{
+     if(!nodeOf(job.key)){
+      await sendDeletion(this.sb,job);
+      job.photos.forEach(id=>this.up.delete(id));
+     }
+     if(db)await tx('meta','readwrite',s=>s.delete(job.id));else mem.meta.delete(job.id);
+    }catch(e){retry=true;console.warn(e)}
+   }
+   for(const id of [...this.queue]){
+    if(this.user?.id!==owner)return;
+    const f=nodeOf(id);this.queue.delete(id);
+    if(!f)continue;
+    try{await this.pushFiche(f)}catch(e){this.queue.add(id);retry=true;console.warn(e)}
+   }
+  }finally{
+   this.busy=false;
+   clearTimeout(this.retryTimer);
+   if(this.again||retry)this.retryTimer=setTimeout(()=>this.flush(),this.again?0:30000);
+   this.again=false;
+  }
+ },
+ async pushFiche(f){if(!this.user||f.demo)return;const version=f.updated,owner=this.user.id;
+  for(const p of(f.photos||[])){if(this.up.has(p.id))continue;const ph=await Store.getPhoto(p.id);if(this.user?.id!==owner)return;if(!ph)continue;const{error}=await this.sb.storage.from('photos').upload(this.user.id+'/'+p.id+'.jpg',ph.blob,{upsert:true,contentType:'image/jpeg'});if(error&&!/exists/i.test(error.message))throw error;this.up.add(p.id)}
+  if(this.user?.id!==owner||!nodeOf(f.id))return;
   await Store.putMeta({id:'uploaded',list:[...this.up]});
   const{error}=await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:strip(f),private:f.kind==='espece'?espHidden(f):!!f.private,deleted:false,updated_at:new Date(f.updated||Date.now()).toISOString()});if(error)throw error;
+  if(this.user?.id!==owner)return;
   if(f.kind==='specimen'){const g=geoOf(f);if(Object.keys(g).length){const{error:ge}=await this.sb.from('fiches').upsert({owner:this.user.id,id:'geo:'+f.id,data:{g},private:true,deleted:false,updated_at:new Date().toISOString()});if(ge)throw ge}}
-  f.synced=f.updated;await rawPut(f);
+  if(this.user?.id!==owner||!nodeOf(f.id)||f.updated!==version)return;f.synced=version;await rawPut(f);
   if(f.kind==='specimen'){const e=espOf(f);if(e&&!e.demo){const want=espHidden(e);if(e._pp!==want){e._pp=want;await rawPut(e);await this.pushFiche(e)}}}},
- async delFiche(f){if(!this.user||f.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:{},private:true,deleted:true,updated_at:new Date().toISOString()});if(Object.keys(geoOf(f)).length)await this.sb.from('fiches').upsert({owner:this.user.id,id:'geo:'+f.id,data:{},private:true,deleted:true,updated_at:new Date().toISOString()});const paths=(f.photos||[]).map(p=>this.user.id+'/'+p.id+'.jpg');if(paths.length)await this.sb.storage.from('photos').remove(paths)}catch(e){}},
+
  async pushConst(c){if(!this.user||c.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:'const:'+c.id,data:c,private:false,deleted:!!c.gone,updated_at:new Date().toISOString()})}catch(e){}},
  async pushProfile(){if(!this.user)return;try{await this.sb.from('profiles').update({scribe:{...scribe,encre},updated_at:new Date().toISOString()}).eq('id',this.user.id)}catch(e){}},
  async pushAvatar(blob){if(!this.user)return;try{const v=Date.now();const{error}=await this.sb.storage.from('photos').upload(this.user.id+'/avatar.jpg',blob,{upsert:true,contentType:'image/jpeg'});if(!error)await this.sb.from('profiles').update({avatar_v:v}).eq('id',this.user.id)}catch(e){}},
@@ -1207,7 +1313,7 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
  async loadFriends(){if(!this.user)return;const{data:fr}=await this.sb.from('friendships').select('b').eq('a',this.user.id);const ids=(fr||[]).map(x=>x.b);
   if(!ids.length){this.friends=[];return}const{data:ps}=await this.sb.from('profiles').select('*').in('id',ids);this.friends=ps||[]},
  async loadInbox(){if(!this.user)return;const{data}=await this.sb.from('shares').select('*').eq('to_user',this.user.id).order('created_at',{ascending:false});this.inbox=data||[]},
- async friendData(id){const{data}=await this.sb.from('fiches').select('*').eq('owner',id).eq('deleted',false);const D={esp:[],specs:[],consts:[]};
+ async friendData(id){const data=await readFiches(this.sb,id);const D={esp:[],specs:[],consts:[]};
   (data||[]).forEach(r=>{if(isGeoRow(r))return;if(isConstRow(r)){D.consts.push(r.data);return}const M=migrate({...r.data,id:r.id});D.esp.push(...M.esp);D.specs.push(...M.spec)});
   D.esp=D.esp.filter((e,i,a)=>a.findIndex(x=>x.id===e.id)===i);return D},
  inviteLink(){return location.origin+location.pathname+'?invite='+(this.profile?this.profile.invite_code:'')},
@@ -1220,7 +1326,16 @@ const rawDel=id=>db?tx('fiches','readwrite',s=>s.delete(id)):Promise.resolve(mem
 const rawPutPhoto=(id,blob)=>db?tx('photos','readwrite',s=>s.put({id,blob})):Promise.resolve(mem.photos.set(id,{id,blob}));
 {const _put=Store.put,_del=Store.del,_meta=Store.putMeta;
  Store.put=async f=>{await _put(f);Cloud.queueFiche(f)};
- Store.del=async id=>{const f=nodeOf(id)||{id};await _del(id);Cloud.delFiche(f)};
+ Store.del=async id=>{
+  const f=nodeOf(id);
+  if(!f)return _del(id);
+  const owner=Cloud.user?.id||storedOwner();
+  if(owner&&!f.demo)Cloud.removed.add(owner+':'+id);
+  try{await removeLocal(db,mem,f,owner)}
+  catch(e){Cloud.removed.delete(owner+':'+id);throw e}
+  Cloud.queue.delete(id);
+  setTimeout(()=>Cloud.flush(),0);
+ };
  Store.putMeta=async o=>{await _meta(o);if(o.id==='scribe')Cloud.pushProfile()}}
 function updateBadge(){const n=Cloud.inbox.filter(s=>!s.opened).length;const t=$('#t-cercle');let b=t.querySelector('.badge');if(!n){b&&b.remove();return}if(!b){b=document.createElement('span');b.className='badge';t.appendChild(b)}b.textContent=n}
 
@@ -1623,6 +1738,7 @@ async function loadAll(){let rows=[];try{rows=await Store.all()}catch(e){}espece
  await loadAvatar();
  try{history.replaceState({v:'home'},'',location.pathname+location.search+location.hash)}catch(e){}
  {const cm=lsGet('codexMode');if(cm==='especes'||cm==='specimens')codexMode=cm}show({v:'home'},false);setTimeout(maybeGrimPop,1100);
+ addEventListener('online',()=>Cloud.sb?Cloud.flushAll():Cloud.init());
  Cloud.init().then(checkInvite).catch(()=>checkInvite());
  try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}})();

@@ -1,13 +1,13 @@
 // Inventarium : garde l'application disponible même sans réseau.
-const CACHE = 'inventarium-v25';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'inventarium-v26';
+const SHELL = ['./', './index.html', './collection.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Ressources externes qui ne changent jamais : polices, bibliothèques, modèle de l'oracle.
 const STATIC = /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|tfhub\.dev|kaggle\.com|storage\.googleapis\.com/;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('inventarium-v') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;

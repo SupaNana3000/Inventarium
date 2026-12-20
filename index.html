@@ -299,7 +299,7 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .sugg button{border:1px solid #2f4a44;background:#1a2826;color:#8fcab8;border-radius:999px;padding:6px 14px;font-size:16px;animation:rise .3s both}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(5,6,9,.62);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
 .sheet>div{width:100%;max-width:600px;max-height:90svh;overflow:auto;background:#1f212b;border-radius:28px 28px 0 0;padding:14px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));animation:sheetup .38s cubic-bezier(.2,1,.3,1)}
-.sheet .grab{width:44px;height:5px;border-radius:3px;background:#3a3c48;margin:0 auto 22px}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#4a4c58;margin:-14px auto 8px;box-sizing:content-box;padding:16px 40px;background-clip:content-box;cursor:grab;touch-action:none}
 .sheet h2{font-size:26px;margin-bottom:6px}
 .sheet .lead{margin:0 0 20px}
 @keyframes fade{from{opacity:0}}
@@ -442,6 +442,14 @@ textarea.sorcier::placeholder{color:var(--ink3)}
 .enl-prisme .enl-foil{opacity:.55;background-size:220% 220%,auto;background-image:repeating-linear-gradient(var(--fa),#ff5a7a 0%,#ffc05a 3.5%,#f4ff5a 7%,#5aff96 10.5%,#5ad8ff 14%,#8a5aff 17.5%,#ff5ad8 21%,#ff5a7a 24.5%),repeating-linear-gradient(calc(var(--fa) + 70deg),transparent 0 5px,rgba(255,255,255,.14) 5px 6px)}
 .hero .enl-foil{bottom:auto;aspect-ratio:4/5;background-position:clamp(0%,calc(var(--fx) + var(--tx,0%)),100%) clamp(0%,calc(var(--fy) + var(--ty,0%)),100%),0 0}
 .hero.enl-bronze::before,.hero.enl-argent::before,.hero.enl-or::before,.hero.enl-prisme::before{bottom:auto;border-radius:0}
+.elist{display:grid;gap:8px}
+.erow{display:grid;grid-template-columns:10px minmax(0,1fr) auto 18px;gap:12px;align-items:center;width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;animation:rise .4s both;animation-delay:calc(var(--i,0)*30ms)}
+.erow .edot{width:10px;height:10px;border-radius:50%}
+.erow b{display:block;font:600 18px Cinzel,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erow small{display:block;color:var(--ink2);font-style:italic;font-size:15px}
+.erow .en{font:500 14px 'Crimson Pro',serif;color:var(--gold);white-space:nowrap}
+.erow svg{width:18px;height:18px;color:var(--ink2)}
+.esp-top{display:flex;justify-content:flex-end;padding-top:calc(env(safe-area-inset-top,0px) + 12px);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -653,7 +661,17 @@ const goBack=fallback=>{history.length>1?history.back():show(fallback)};
 function toast(msg){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)},2800)}
 function sheet(html,bind){const s=document.createElement('div');s.className='sheet';s.innerHTML='<div><div class="grab"></div>'+html+'</div>';s.addEventListener('click',e=>{if(e.target===s)close()});
  const close=()=>{const p=s.firstChild;p.style.transition='transform .25s';p.style.transform='translateY(100%)';s.style.transition='opacity .25s';s.style.opacity=0;setTimeout(()=>s.remove(),250);$('nav.bar').classList.remove('hide')};s.close=close;
- document.body.appendChild(s);bind&&bind(s);return s}
+ document.body.appendChild(s);dragClose(s,close);bind&&bind(s);return s}
+// Rabattre un panneau vers le bas : on le tire depuis la poignée, ou n'importe où quand il est déjà en haut de son contenu.
+function dragClose(s,close){const p=s.firstChild;let y0=null,dy=0,t0=0,drag=false;
+ const start=y=>{y0=y;dy=0;t0=Date.now();drag=false};
+ const move=(y,ev)=>{if(y0===null)return;const d=y-y0;if(!drag){if(d>6&&p.scrollTop<=0)drag=true;else if(d<-6){y0=null;return}else return}
+  dy=Math.max(0,d);p.style.transition='none';p.style.transform=`translateY(${dy}px)`;s.style.background=`rgba(5,6,9,${.62*Math.max(0,1-dy/400)})`;if(ev.cancelable)ev.preventDefault()};
+ const end=()=>{if(y0===null)return;y0=null;if(!drag)return;const v=dy/Math.max(1,Date.now()-t0);if(dy>110||v>.6)close();else{p.style.transition='transform .25s cubic-bezier(.2,1,.3,1)';p.style.transform='';s.style.background=''}};
+ p.addEventListener('touchstart',e=>start(e.touches[0].clientY),{passive:true});
+ p.addEventListener('touchmove',e=>move(e.touches[0].clientY,e),{passive:false});
+ p.addEventListener('touchend',end);p.addEventListener('touchcancel',end);
+ const g=p.querySelector('.grab');if(g){g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;start(e.clientY);const mv=ev=>move(ev.clientY,ev),up=()=>{end();removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});g.addEventListener('click',()=>{if(!drag)close()})}}
 
 /* ---------- Nouvelle entrée ---------- */
 function newEntry(opt){capFor=opt||null;const sp=opt&&opt.spec&&nodeOf(opt.spec),ep=opt&&opt.esp&&nodeOf(opt.esp);
@@ -670,6 +688,10 @@ function newEspeceSheet(name,cat,done){sheet(`<p class="eyebrow">Nouvelle espèc
  <label class="field"><span>Son nom</span><input id="ne-n" value="${esc(name||'')}" placeholder="ex. Vaisselle" autocomplete="off"></label>${catFields(cat||'Objets')}<button class="btn wide" type="button" id="ne-ok">Créer l’espèce</button>`,s=>{
  bindCat(s);s.querySelector('#ne-ok').onclick=async e=>{const pt=center(e.currentTarget);const n=s.querySelector('#ne-n').value.trim();if(!n){s.querySelector('#ne-n').classList.add('wiggle');return}
   const E=await createEspece(n,s.querySelector('#x-cat').value);burst(...pt,18);s.close();toast('L’espèce « '+E.name+' » entre dans l’Inventarium.');done&&done(E)}})}
+// Les définitions du sorcier vivent sur les spécimens : on recopie une fois celle de l'espèce sur ses spécimens qui n'en ont pas.
+// Une espèce dont tous les spécimens sont secrets devient secrète elle aussi : les amis ne la voient pas.
+const espHidden=e=>{const L=specsOf(e);return L.length>0&&L.every(x=>x.private)};
+async function moveSorcier(){try{if(await Store.getMeta('sorcierSpecs'))return;for(const e of especes){if(!e.sorcier)continue;for(const x of specsOf(e))if(!x.sorcier){x.sorcier=e.sorcier;x.updated=Date.now();await Store.put(x)}}await Store.putMeta({id:'sorcierSpecs',v:1})}catch(e){}}
 async function createEspece(name,cat,wikiTitle){const now=Date.now();const E={id:uid(),kind:'espece',name:name.replace(/^./,c=>c.toUpperCase()),cat:cat||'Curiosités',wiki:null,wikiTitle:wikiTitle||'',sorcier:'',genre:'',links:[],constId:null,created:now,updated:now};
  especes.push(E);await Store.put(E);wikiSummary(wikiTitle||name).then(async w=>{if(!w.amb){E.wiki=w;E.wikiTitle=w.title;E.updated=Date.now();await Store.put(E);if(cur.v==='espece'&&cur.id===E.id){const b=$('#wiki');if(b){b.innerHTML=wikiHTML(E);bindWiki(E)}}}}).catch(()=>{});return E}
 
@@ -709,8 +731,8 @@ function renderHome(){
  const q=query.trim().toLowerCase();const tags=allTags();
  let html=`<div class="seg" style="margin-bottom:14px"><button type="button" id="cm-s" class="${codexMode==='specimens'?'on':''}">Spécimens · ${specs.length}</button><button type="button" id="cm-e" class="${codexMode==='especes'?'on':''}">Espèces · ${especes.length}</button></div>`;
  if(codexMode==='especes'){
-  const list=especes.filter(e=>(!filter||e.cat===filter)&&(!q||(e.name+' '+specsOf(e).map(s=>s.name).join(' ')).toLowerCase().includes(q))).sort((a,b)=>b.updated-a.updated);
-  html+=list.length?`<div class="gallery">${list.map((e,i)=>{const n=specsOf(e).length,cv=coverOf(e);const cs=coverSpec(e);return `<button type="button" class="plate${enlC(cs)}" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-photo="${esc(cv)}">${enlDk(cs)}`:`<span class="plate-void">${ico('i-dia')}</span>`}<span class="num">N° ${espNo(e)}</span>${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)} · ${n?plural(n,'spécimen','spécimens'):'sans spécimen'}</small></span></button>`}).join('')}</div>`:`<p class="note">Aucune espèce ne correspond. Le monde est pourtant vaste.</p>`}
+  const list=especes.filter(e=>(!filter||e.cat===filter)&&(!q||(e.name+' '+specsOf(e).map(s=>s.name).join(' ')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  html+=list.length?espRows(list,e=>specsOf(e).length):`<p class="note">Aucune espèce ne correspond. Le monde est pourtant vaste.</p>`}
  else{
   if(tags.length)html+=`<div class="chips tagrow">${tags.map(t=>`<button type="button" class="chip tag ${tagFilter===t?'on':''}" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`;
   const list=specs.filter(s=>{const e=espOf(s);return(!filter||(e&&e.cat===filter))&&(!tagFilter||(s.tags||[]).includes(tagFilter))&&(!q||(s.name+' '+(e?e.name:'')+' '+(s.tags||[]).join(' ')).toLowerCase().includes(q))}).sort((a,b)=>b.updated-a.updated);
@@ -724,23 +746,18 @@ function renderHome(){
 $('#q').addEventListener('input',e=>{query=e.target.value;renderHome()});
 
 /* ---------- Page d'une espèce ---------- */
+const espRows=(L,n)=>`<div class="elist">${L.map((e,i)=>{const k=n(e);return `<button type="button" class="erow" style="--i:${i}" data-e="${esc(e.id)}"><span class="edot" style="background:${(CATS.find(c=>c.k===e.cat)||{}).c||'var(--rose)'}"></span><span class="et"><b>${esc(e.name)}</b><small>${esc(e.cat)}</small></span><span class="en">${k?plural(k,'spécimen','spécimens'):'aucun'}</span>${ico('i-next')}</button>`}).join('')}</div>`;
 function renderEspece(id){$('#v-fiche').innerHTML='';const e=nodeOf(id);const b=$('#v-espece');if(!e||e.kind!=='espece'){show({v:'home'},false);return}
- const S=specsOf(e),cv=coverOf(e),C=constOf(e.constId),cs=coverSpec(e);
- const candE=S.filter(x=>!x.enl&&!x.demo&&x.photos.length),canE=candE.length&&freeEnl().length;
- b.innerHTML=`<div class="hero${cv?enlC(cs):''}">${cv?`${enlDk(cs)}<div class="car"><div class="slide"><img alt="" data-photo="${esc(cv)}"></div></div>`:`<div class="hero-void">${ico('i-dia')}</div>`}<button class="ibtn close" type="button" id="eb" aria-label="Fermer">${ico('i-close')}</button>${canE?`<button class="ibtn enlbtn" type="button" id="eenl" aria-label="Poser une enluminure">${ico('i-enl')}</button>`:''}</div>
- <div class="wrap fiche"><p class="meta">Espèce N° ${espNo(e)}</p><p class="eyebrow">${esc(e.cat)}${e.demo?' · exemple':''}</p><h1>${esc(e.name)}</h1>${cs&&cs.enl&&enlOf(cs.enl)?`<p class="eyebrow enl-badge" style="margin:-2px 0 6px">${ico('i-enl')} ${esc(enlOf(cs.enl).n)}</p>`:''}<p class="by">${S.length?plural(S.length,'spécimen consigné','spécimens consignés'):'Aucun spécimen encore. Une espèce rêvée.'}</p>
- <div class="facts"><div><small>${ico('i-dia')}Catégorie</small><b>${esc(e.cat)}</b></div><div><small>${ico('i-star')}Spécimens</small><b>${S.length}</b></div><div><small>${ico('i-const')}Constellation</small><b>${C?esc(C.name):'Errante'}</b></div><div><small>${ico('i-moon')}Images</small><b>${S.reduce((a,s)=>a+s.photos.length,0)}</b></div></div>
- <div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><textarea class="sorcier" id="sorc" rows="3" placeholder="Que dit le sorcier de cette espèce en général ?">${esc(e.sorcier||'')}</textarea><div class="saved" id="svd"></div></div>
- <p class="eyebrow">La définition savante</p><div id="wiki">${wikiHTML(e)}</div>
- <div class="fam">${S.length===1?`<p class="eyebrow">Son spécimen</p><button type="button" class="btn outline wide" data-s="${esc(S[0].id)}">${ico('i-star')}Ouvrir la fiche de « ${esc(S[0].name)} »</button>`:''}${S.length>1?`<p class="eyebrow">Ses spécimens</p><div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ils sont tous frères et sœurs, enfants de l’espèce « ${esc(e.name)} ».</p>`:''}
- ${canE?`<button class="btn wide enl-cta" type="button" id="eenl2" style="margin-top:14px">${ico('i-enl')}Poser une enluminure · ${freeEnl().length} en réserve</button>`:''}<button class="btn outline wide" type="button" id="adds" style="margin-top:14px">${ico('i-cam')}Ajouter un spécimen</button></div>
+ const S=specsOf(e);
+ b.innerHTML=`<div class="wrap fiche esp-page"><div class="esp-top"><button class="ibtn" type="button" id="eb" aria-label="Fermer">${ico('i-close')}</button></div>
+ <p class="meta">Espèce N° ${espNo(e)}</p><p class="eyebrow">${esc(e.cat)}${e.demo?' · exemple':''}</p><h1>${esc(e.name)}</h1><p class="by">${S.length?plural(S.length,'spécimen consigné','spécimens consignés'):'Aucun spécimen encore. Une espèce rêvée.'}</p>
+ <div class="fam" style="margin-top:6px">${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-photo="${esc(s.photos[0]?s.photos[0].id:'')}">${enlDk(s)}${s.private?`<span class="lock">${ico('i-lock')}</span>`:''}<span class="cap"><h3>${esc(s.name)}</h3><small>${(s.tags||[]).slice(0,2).map(t=>'#'+esc(t)).join(' ')||'N° '+specNo(s)}</small></span></button>`).join('')}</div>`:''}
+ <button class="btn outline wide" type="button" id="adds" style="margin-top:14px">${ico('i-cam')}Ajouter un spécimen</button></div>
  ${familyHTML(e)}
- <div class="acts" style="margin-top:22px"><button class="btn ghost small" type="button" id="edite">Modifier l’espèce</button></div>
- <p class="quote">« ${esc(QUOTES[hash(e.id)%QUOTES.length])} »<small>Proverbe du scribe</small></p></div>`;
+ <div class="acts" style="margin-top:22px"><button class="btn ghost small" type="button" id="edite">Modifier l’espèce</button></div></div>`;
  hydrate(b);
  $('#eb').onclick=()=>goBack({v:'home'});
- const goEnl=()=>{if(candE.length===1)enlSheet(candE[0]);else pickSpecThenEnl(candE)};['#eenl','#eenl2'].forEach(q=>{const x=$(q);if(x)x.onclick=goEnl});
- sorcierBind(e);bindWiki(e);bindFamily(e,()=>renderEspece(e.id));
+ bindFamily(e,()=>renderEspece(e.id));
  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>show({v:'fiche',id:x.dataset.s}));
  $('#adds').onclick=()=>newEntry({esp:e.id});$('#edite').onclick=()=>editEspece(e)}
 function sorcierBind(n){const ta=$('#sorc');const grow=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};grow();
@@ -1168,6 +1185,7 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
    if(!loc||rt>(loc.updated||0)){const M=migrate({...row.data,id:row.id});for(const x of[...M.esp,...M.spec]){x.updated=M.old?Date.now():rt;x.synced=M.old?0:rt;if(x.kind==='specimen')x.private=row.private;const l=nodeOf(x.id);if(l)Object.assign(l,x);else(x.kind==='espece'?especes:specs).push(x);await rawPut(l||x);
      if(x.kind==='espece'&&!CATS.some(c=>c.k===x.cat)){custom.push({k:x.cat,de:deOf(x.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats();saveCats()}}}}
   for(const row of geos){const sp=nodeOf(row.id.slice(4));const g=(row.data&&row.data.g)||{};if(!sp||!sp.photos)continue;let ch=false;sp.photos.forEach(p=>{const c=g[p.id];if(c&&(p.lat!==c[0]||p.lon!==c[1])){p.lat=c[0];p.lon=c[1];ch=true}});if(ch)await rawPut(sp)}
+  if(!(await Store.getMeta('privEsp'))){especes.filter(e=>!e.demo&&espHidden(e)).forEach(e=>this.queue.add(e.id));await Store.putMeta({id:'privEsp',v:1})}
   if(!(await Store.getMeta('geoSplit'))){specs.filter(f=>!f.demo&&Object.keys(geoOf(f)).length).forEach(f=>this.queue.add(f.id));await Store.putMeta({id:'geoSplit',v:1})}},
  queueFiche(f){if(!this.user||f.demo)return;this.queue.add(f.id);clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),1200)},
  flushAll(){if(!this.user)return;[...especes,...specs].filter(f=>!f.demo&&(f.updated||0)>(f.synced||0)).forEach(f=>this.queue.add(f.id));this.flush()},
@@ -1175,9 +1193,10 @@ const Cloud={sb:null,user:null,profile:null,friends:[],inbox:[],up:new Set(),que
  async pushFiche(f){if(!this.user||f.demo)return;
   for(const p of(f.photos||[])){if(this.up.has(p.id))continue;const ph=await Store.getPhoto(p.id);if(!ph)continue;const{error}=await this.sb.storage.from('photos').upload(this.user.id+'/'+p.id+'.jpg',ph.blob,{upsert:true,contentType:'image/jpeg'});if(error&&!/exists/i.test(error.message))throw error;this.up.add(p.id)}
   await Store.putMeta({id:'uploaded',list:[...this.up]});
-  const{error}=await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:strip(f),private:!!f.private,deleted:false,updated_at:new Date(f.updated||Date.now()).toISOString()});if(error)throw error;
+  const{error}=await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:strip(f),private:f.kind==='espece'?espHidden(f):!!f.private,deleted:false,updated_at:new Date(f.updated||Date.now()).toISOString()});if(error)throw error;
   if(f.kind==='specimen'){const g=geoOf(f);if(Object.keys(g).length){const{error:ge}=await this.sb.from('fiches').upsert({owner:this.user.id,id:'geo:'+f.id,data:{g},private:true,deleted:false,updated_at:new Date().toISOString()});if(ge)throw ge}}
-  f.synced=f.updated;await rawPut(f)},
+  f.synced=f.updated;await rawPut(f);
+  if(f.kind==='specimen'){const e=espOf(f);if(e&&!e.demo){const want=espHidden(e);if(e._pp!==want){e._pp=want;await rawPut(e);await this.pushFiche(e)}}}},
  async delFiche(f){if(!this.user||f.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:f.id,data:{},private:true,deleted:true,updated_at:new Date().toISOString()});if(Object.keys(geoOf(f)).length)await this.sb.from('fiches').upsert({owner:this.user.id,id:'geo:'+f.id,data:{},private:true,deleted:true,updated_at:new Date().toISOString()});const paths=(f.photos||[]).map(p=>this.user.id+'/'+p.id+'.jpg');if(paths.length)await this.sb.storage.from('photos').remove(paths)}catch(e){}},
  async pushConst(c){if(!this.user||c.demo)return;try{await this.sb.from('fiches').upsert({owner:this.user.id,id:'const:'+c.id,data:c,private:false,deleted:!!c.gone,updated_at:new Date().toISOString()})}catch(e){}},
  async pushProfile(){if(!this.user)return;try{await this.sb.from('profiles').update({scribe:{...scribe,encre},updated_at:new Date().toISOString()}).eq('id',this.user.id)}catch(e){}},
@@ -1294,13 +1313,15 @@ let ext=null,friendD=null,friendTab='especes';
 function sharePack(s){if(s.data.specimen)return{spec:s.data.specimen,esp:s.data.espece};const M=migrate(s.data.fiche||{});const sp=M.spec[0]||{id:'x',kind:'specimen',name:'?',photos:[],tags:[]};const e=M.esp[0];sp.photos=(s.data.fiche.variants||[]).map(v=>({id:v.photo,date:v.date,place:v.place,note:v.note}));return{spec:sp,esp:e}}
 async function openShare(id){const s=Cloud.inbox.find(x=>x.id===id);if(!s)return;if(!s.opened){s.opened=true;Cloud.sb.from('shares').update({opened:true}).eq('id',id).then(()=>{});updateBadge()}
  const P=sharePack(s);ext={kind:'specimen',node:P.spec,esp:P.esp,owner:s.data.from,ownerName:s.data.fromName,share:s};show({v:'ext'})}
+// Recopier depuis la page d'un ami : un spécimen par scribe et par jour. Les parchemins reçus ne comptent pas.
+const COPIE_MAX=1;
+function copyLog(){try{const j=JSON.parse(lsGet('copies')||'{}');return j.d===today()?j:{d:today(),o:{}}}catch(e){return{d:today(),o:{}}}}
+function noteCopy(o){const j=copyLog();j.o[o]=(j.o[o]||0)+1;lsSet('copies',JSON.stringify(j))}
+function copiesToday(o){const fromSpecs=specs.filter(x=>x.fromId===o&&x.fromVia==='page'&&ymd(new Date(x.created))===today()).length;return Math.max(fromSpecs,copyLog().o[o]||0)}
 function renderExt(){const b=$('#v-ext');if(!ext){show({v:'home'},false);return}const isShare=!!ext.share;const own=ext.owner;
- if(ext.kind==='espece'){const e=ext.node;const S=(ext.D?ext.D.specs:[]).filter(s=>s.esp===e.id);const cv=S.find(s=>s.photos.length);
-  b.innerHTML=`<div class="hero">${cv?`<div class="car"><div class="slide"><img alt="" data-rphoto="${esc(own+'/'+cv.photos[0].id+'.jpg')}"></div></div>`:`<div class="hero-void">${ico('i-dia')}</div>`}<button class="ibtn close" type="button" id="xb" aria-label="Fermer">${ico('i-close')}</button></div>
-  <div class="wrap fiche"><p class="meta">Espèce</p><p class="eyebrow">${esc(e.cat)}</p><h1>${esc(e.name)}</h1><p class="by">Dans le codex de ${esc(ext.ownerName||'un scribe')}</p>
-  ${e.sorcier?`<div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><p style="font-style:italic;font-size:21px;margin:0">${esc(e.sorcier)}</p></div>`:''}
-  ${e.wiki&&e.wiki.text?`<p class="eyebrow">La définition savante</p><p class="scene">${esc(e.wiki.text)}</p>`:''}
-  <div class="fam"><p class="eyebrow">Ses spécimens</p>${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(own+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}">${enlDk(s)}<span class="cap"><h3>${esc(s.name)}</h3></span></button>`).join('')}</div>`:'<p class="note">Aucun spécimen visible.</p>'}</div></div>`;
+ if(ext.kind==='espece'){const e=ext.node;const S=(ext.D?ext.D.specs:[]).filter(s=>s.esp===e.id);
+  b.innerHTML=`<div class="wrap fiche esp-page"><div class="esp-top"><button class="ibtn" type="button" id="xb" aria-label="Fermer">${ico('i-close')}</button></div><p class="meta">Espèce</p><p class="eyebrow">${esc(e.cat)}</p><h1>${esc(e.name)}</h1><p class="by">Dans le codex de ${esc(ext.ownerName||'un scribe')} · ${plural(S.length,'spécimen','spécimens')}</p>
+  <div class="fam" style="margin-top:6px">${S.length?`<div class="gallery">${S.map((s,i)=>`<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(own+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}">${enlDk(s)}<span class="cap"><h3>${esc(s.name)}</h3></span></button>`).join('')}</div>`:'<p class="note">Aucun spécimen visible.</p>'}</div></div>`;
   hydrateRemote(b);$('#xb').onclick=()=>goBack({v:'cercle'});
   b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{ext={...ext,kind:'specimen',node:ext.D.specs.find(s=>s.id===x.dataset.s),esp:e};show({v:'ext'})});return}
  const sp=ext.node,e=ext.esp;
@@ -1309,16 +1330,16 @@ function renderExt(){const b=$('#v-ext');if(!ext){show({v:'home'},false);return}
  ${(sp.tags||[]).length?`<div class="tagline">${sp.tags.map(t=>`<span class="chip tag">#${esc(t)}</span>`).join('')}</div>`:''}<div id="xnote"></div>
  ${sp.sorcier?`<div class="meaning" style="margin-top:0"><p class="eyebrow">La définition du sorcier</p><p style="font-style:italic;font-size:21px;margin:0">${esc(sp.sorcier)}</p></div>`:''}
  ${e&&e.wiki&&e.wiki.text?`<p class="eyebrow">La définition savante de l’espèce</p><p class="scene">${esc(e.wiki.text)}</p>`:''}
- <div style="height:22px"></div><button class="btn wide" type="button" id="xcopy">${ico('i-star')}Recopier chez moi</button>
+ <div style="height:22px"></div>${!isShare&&copiesToday(own)>=COPIE_MAX?`<button class="btn wide" type="button" disabled>${ico('i-star')}Déjà recopié chez ce scribe aujourd’hui</button><p class="note" style="text-align:center;margin-top:8px">Un spécimen par scribe et par jour. Revenez demain.</p>`:`<button class="btn wide" type="button" id="xcopy">${ico('i-star')}Recopier chez moi</button>`}
  ${isShare?'<div class="acts"><button class="btn ghost small" type="button" id="xdel">Jeter le parchemin</button></div>':''}</div>`;
  hydrateRemote(b);
  const car=$('#xcar');let idx=-1;const setSlide=i=>{if(i===idx)return;idx=i;const p=sp.photos[i]||sp.photos[0];if(!p)return;$('#xmeta').textContent=[p.date?fmtDate(p.date):'',p.place].filter(Boolean).join(' · ');$('#xnote').innerHTML=p.note?`<p class="vnote">${esc(p.note)}</p>`:'';document.querySelectorAll('#xdots i').forEach((d,j)=>d.classList.toggle('on',j===i))};
  setSlide(0);car.addEventListener('scroll',()=>setSlide(Math.round(car.scrollLeft/car.clientWidth)),{passive:true});
  $('#xb').onclick=()=>goBack({v:'cercle'});
- $('#xcopy').onclick=async ev=>{const pt=center(ev.currentTarget);const btn=ev.currentTarget;btn.disabled=true;btn.innerHTML='<span class="busy"></span> Recopie à la plume…';
+ const xc=$('#xcopy');if(xc)xc.onclick=async ev=>{if(!isShare&&copiesToday(own)>=COPIE_MAX){toast('Un spécimen par scribe et par jour. Revenez demain.');return}const pt=center(ev.currentTarget);const btn=ev.currentTarget;btn.disabled=true;btn.innerHTML='<span class="busy"></span> Recopie à la plume…';
   try{const before=counts();let E=e&&especes.find(x=>x.name.toLowerCase()===e.name.toLowerCase());
    if(!E){E=await createEspece(e?e.name:'Chose venue d’ailleurs',e?e.cat:'Curiosités');if(e){E.wiki=e.wiki||null;E.sorcier=e.sorcier||'';E.from=ext.ownerName||'';E.updated=Date.now();await Store.put(E)}if(!CATS.some(c=>c.k===E.cat)){custom.push({k:E.cat,de:deOf(E.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats();await saveCats()}}
-   const now=Date.now();const ns={id:uid(),kind:'specimen',esp:E.id,name:sp.name,photos:[],tags:sp.tags||[],sorcier:sp.sorcier||'',genre:sp.genre||'',links:[],private:false,created:now,updated:now,from:ext.ownerName||'un scribe'};
+   if(!isShare)noteCopy(own);const now=Date.now();const ns={id:uid(),kind:'specimen',esp:E.id,name:sp.name,photos:[],tags:sp.tags||[],sorcier:sp.sorcier||(e&&e.sorcier)||'',genre:sp.genre||'',links:[],private:false,created:now,updated:now,fromId:own,fromVia:isShare?'parchemin':'page',from:ext.ownerName||'un scribe'};
    for(const p of sp.photos){const blob=await Cloud.remoteBlob(own+'/'+p.id+'.jpg');const pid=uid();if(blob)await Store.putPhoto(pid,blob);ns.photos.push({...p,id:pid})}
    specs.push(ns);await Store.put(ns);burst(...pt,24);buzz([10,40,20]);toast('Recopié dans votre Inventarium. Le savoir se partage.');show({v:'fiche',id:ns.id});checkLevel(before)}
   catch(x){btn.disabled=false;btn.textContent='Échec. Réessayer ?'}};
@@ -1342,8 +1363,8 @@ async function renderFriend(id){const b=$('#v-friend');const p=Cloud.friends.fin
   const openS=sid=>{const s=D.specs.find(x=>x.id===sid);ext={kind:'specimen',node:s,esp:D.esp.find(x=>x.id===s.esp),D,owner:id,ownerName:friendD.name};show({v:'ext'})};
   if(friendTab==='arbre'){fb.innerHTML='<div id="fr-sky"></div>';drawSky($('#fr-sky'),D,{readonly:true,owner:id,key:'friend:'+id,onOpen:n=>n.kind==='espece'?openE(n.id):openS(n.id)});return}
   const coverS=e=>{const L=D.specs.filter(s=>s.esp===e.id&&s.photos.length);return L.find(s=>s.enl)||L[0]||null};const cover=e=>{const s=coverS(e);return s?s.photos[0].id:''};
-  if(friendTab==='especes'){const L=D.esp.filter(e=>D.specs.some(s=>s.esp===e.id)||e.links&&e.links.length).sort((a,x)=>a.name.localeCompare(x.name,'fr'));
-   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'espèce','espèces')}</p>${L.length?`<div class="gallery">${L.map((e,i)=>{const n=D.specs.filter(s=>s.esp===e.id).length,cv=cover(e);return `<button type="button" class="plate${enlC(coverS(e))}" style="--i:${i}" data-e="${esc(e.id)}">${cv?`<img alt="" data-rphoto="${esc(id+'/'+cv+'.jpg')}">${enlDk(coverS(e))}`:`<span class="plate-void">${ico('i-dia')}</span>`}${n?`<span class="n">${n}</span>`:''}<span class="cap"><h3>${esc(e.name)}</h3><small>${esc(e.cat)}</small></span></button>`}).join('')}</div>`:'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>'}</div>`}
+  if(friendTab==='especes'){const L=D.esp.filter(e=>D.specs.some(s=>s.esp===e.id)).sort((a,x)=>a.name.localeCompare(x.name,'fr'));
+   fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'espèce','espèces')}</p>${L.length?espRows(L,e=>D.specs.filter(s=>s.esp===e.id).length):'<p class="note">Ses étagères sont vides, ou bien secrètes.</p>'}</div>`}
   else{const L=D.specs.slice().sort((a,x)=>(x.updated||0)-(a.updated||0));
    fb.innerHTML=`<div class="wrap"><p class="eyebrow dim">${plural(L.length,'spécimen visible','spécimens visibles')}</p>${L.length?`<div class="gallery">${L.map((s,i)=>{const e=D.esp.find(x=>x.id===s.esp);return `<button type="button" class="plate${enlC(s)}" style="--i:${i}" data-s="${esc(s.id)}"><img alt="" data-rphoto="${esc(id+'/'+(s.photos[0]?s.photos[0].id:'x')+'.jpg')}">${enlDk(s)}<span class="cap"><h3>${esc(s.name)}</h3><small>${esc(e?e.name:'')}</small></span></button>`}).join('')}</div>`:'<p class="note">Rien de visible pour l’instant.</p>'}</div>`}
   hydrateRemote(fb);fb.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>openE(x.dataset.e));fb.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openS(x.dataset.s))};
@@ -1597,7 +1618,7 @@ async function loadAll(){let rows=[];try{rows=await Store.all()}catch(e){}espece
  especes.forEach(e=>{if(!CATS.some(c=>c.k===e.cat)){custom.push({k:e.cat,de:deOf(e.cat),c:TINTS[custom.length%TINTS.length],subs:[],custom:true});setCats()}})}
 (async()=>{try{if(window.indexedDB)db=await openDB()}catch(e){db=null}
  try{const m=await Store.getMeta('cats');custom=(m&&m.list)||[]}catch(e){custom=[]}
- setCats();await loadConsts();await loadAll();
+ setCats();await loadConsts();await loadAll();await moveSorcier();
  try{const sc=await Store.getMeta('scribe');scribe=(sc&&sc.data)||{}}catch(e){scribe={}}delete scribe.encre;await loadEncre();if(settle().length)await saveEncre();
  await loadAvatar();
  try{history.replaceState({v:'home'},'',location.pathname+location.search+location.hash)}catch(e){}
